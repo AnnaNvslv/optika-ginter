@@ -135,6 +135,16 @@
 </footer>
 
 <script>
+// Promena jezika: korisnik ostaje na istom mestu (pozicija, filteri, otvorena kartica)
+document.querySelectorAll('.lang a:not(.active)').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const to=new URL(a.getAttribute('href'),location.href), h=document.documentElement.scrollHeight-innerHeight;
+  try{ sessionStorage.setItem('langPos',JSON.stringify({to:to.pathname,y:h>0?scrollY/h:0,st:window.CAT_STATE?window.CAT_STATE():null})); }catch(_){}
+  location.href=to.pathname+location.search+location.hash;
+}));
+window.LANG_POS=(()=>{ let p=null; try{ p=JSON.parse(sessionStorage.getItem('langPos')); sessionStorage.removeItem('langPos'); }catch(_){} return p&&p.to===location.pathname?p:null; })();
+window.langScroll=()=>{ const p=window.LANG_POS; if(p) window.scrollTo({top:p.y*(document.documentElement.scrollHeight-innerHeight),behavior:'instant'}); };
+if(window.LANG_POS){ if('scrollRestoration' in history) history.scrollRestoration='manual'; if(!/okviri/.test(location.pathname)){ langScroll(); addEventListener('load',langScroll,{once:true}); } }
 const mb=document.getElementById('menuBtn');
 const setNav=o=>{ document.body.classList.toggle('nav-open',o); mb.setAttribute('aria-expanded',o); };
 mb.addEventListener('click',()=>setNav(!document.body.classList.contains('nav-open')));
