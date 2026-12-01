@@ -34,8 +34,8 @@ const today = new Date().toISOString().slice(0, 10);
 const isNew = f => !!f.new_until && f.new_until >= today;
 const labelsHtml = f => {
   const lab = label(f);
-  if (!lab && !isNew(f)) return '';
-  return `<span class="flabels">${isNew(f) ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : ''}${lab ? `<span class="flabel">${esc(lab)}</span>` : ''}</span>`;
+  if (!lab && !isNew(f) && !f.is_antivandal) return '';
+  return `<span class="flabels">${isNew(f) ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : ''}${lab ? `<span class="flabel">${esc(lab)}</span>` : ''}${f.is_antivandal ? `<span class="flabel flabel-new">${esc(T.l_antivandal)}</span>` : ''}</span>`;
 };
 // Redosled: «Preporučeno» = sort_order iz CRM-a (pravila merčandajzinga), ostalo bira kupac
 function sorted(rows){
@@ -48,7 +48,7 @@ function sorted(rows){
 
 async function load(){
   grid.innerHTML = `<p class="cat-msg">${esc(T.cat_loading)}</p>`;
-  const cols = 'id,code,brand,model,gender,category,price,sale_price,discount_type,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru,has_clip_on,material,color,size,sun_lens_type,sun_lens_material,polarized,uv_protection,filter_category,photos,desc_sr,desc_hu,desc_en,desc_ru,new_until,created_at,sort_order';
+  const cols = 'id,code,brand,model,gender,category,price,sale_price,discount_type,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru,has_clip_on,has_strap,has_stoppers,is_antivandal,material,color,size,sun_lens_type,sun_lens_material,polarized,uv_protection,filter_category,photos,desc_sr,desc_hu,desc_en,desc_ru,new_until,created_at,sort_order';
   const url = `${C.url}/rest/v1/frames?select=${cols}&is_published=eq.true&is_sold=eq.false&deleted_at=is.null&order=sort_order.asc,created_at.desc`;
   try {
     const r = await fetch(url, { headers: { apikey: C.key } });
@@ -188,6 +188,9 @@ function specRows(f){
     if (f.filter_category != null) r.push([T.s_filter, esc(f.filter_category)]);
   }
   if (f.has_clip_on) r.push([T.s_clip, esc(T.s_yes)]);
+  const kit = [f.has_strap && T.s_strap, f.has_stoppers && T.s_stoppers].filter(Boolean);
+  if (kit.length) r.push([T.s_kit, esc(kit.join(', '))]);
+  if (f.is_antivandal) r.push([T.l_antivandal, esc(T.s_yes)]);
   return r.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('');
 }
 
