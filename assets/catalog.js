@@ -33,10 +33,12 @@ const label = f => !isSale(f) ? '' :
 const today = new Date().toISOString().slice(0, 10);
 const isNew = f => !!f.new_until && f.new_until >= today;
 const labelsHtml = f => {
+  // gore: «Novo»; dole levo: «Antivandal»; dole desno: akcija / ucenjeno — da ne prekrivaju okvir
   const lab = label(f);
+  const top = isNew(f) ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : '';
   const av = f.is_antivandal ? `<span class="flabel flabel-av">${esc(T.l_antivandal)}</span>` : '';
-  if (!lab && !isNew(f)) return av;
-  return `<span class="flabels">${isNew(f) ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : ''}${lab ? `<span class="flabel">${esc(lab)}</span>` : ''}</span>${av}`;
+  const sale = lab ? `<span class="flabel flabel-sale">${esc(lab)}</span>` : '';
+  return top + (av || sale ? `<span class="flabels-b">${av}${sale}</span>` : '');
 };
 // Redosled: «Preporučeno» = sort_order iz CRM-a (pravila merčandajzinga), ostalo bira kupac
 function sorted(rows){
