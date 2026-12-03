@@ -1,16 +1,17 @@
 # Сборка сайта: python3 build.py  -> папка OUT (4 языка + img + sitemap)
-import json, os, re, shutil, urllib.parse, html as H
+import json, os, re, shutil, unicodedata, urllib.parse, urllib.request, html as H
 from content import *
 from catalog_content import CAT, PRIV, VALUE_DICT
 from kontaktna_content import KS, KS_LENSES, KS_SLUG, KS_DRAFT, KS_PREVIEW, E404, sph_values
 from stellest_content import ST, st_prices, ST_PRICE
 from varilux_content import VX, vx_prices
+from frames_seo_content import FS, BRAND_NAME, plural
 
 DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "20"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "21"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -26,7 +27,9 @@ P = json.load(open(f"{BASE}/paths.json"))
 def ar(vb):
     _, _, w, h = map(float, vb.split()); return f"{w:.2f}/{h:.2f}"
 STYLE = open(f"{BASE}/base.css", encoding="utf-8").read()
-CF_BEACON = """<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "563f56fe2dbb4471ab8735436126e813"}'></script><!-- End Cloudflare Web Analytics -->"""
+# Cloudflare Web Analytics. Uređaji vlasnika se ne broje: jednom otvoriti sajt sa ?interno
+# (pamti se u localStorage tog pregledača); ?javno vraća brojanje.
+CF_BEACON = """<script>(function(){var k='ginter_interno',q=location.search,s;try{if(/[?&]interno(=|&|$)/.test(q)){localStorage.setItem(k,'1');s=1;}if(/[?&]javno(=|&|$)/.test(q)){localStorage.removeItem(k);s=2;}if(s){history.replaceState(null,'',location.pathname+location.hash);addEventListener('DOMContentLoaded',function(){var n=document.createElement('div');n.textContent=s===1?'Ovaj uređaj se ne broji u statistici sajta':'Ovaj uređaj se ponovo broji u statistici';n.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#12100D;color:#D2B47E;border:1px solid #B08A52;padding:12px 20px;font:14px Cabin,sans-serif';document.body.appendChild(n);setTimeout(function(){n.remove();},5000);});}if(localStorage.getItem(k))return;}catch(e){}var c=document.createElement('script');c.defer=true;c.src='https://static.cloudflareinsights.com/beacon.min.js';c.setAttribute('data-cf-beacon','{"token": "563f56fe2dbb4471ab8735436126e813"}');document.head.appendChild(c);})();</script>"""
 TPL = open(f"{BASE}/page.html", encoding="utf-8").read()
 SUB_TPL = open(f"{BASE}/sub.html", encoding="utf-8").read()
 CAT_CSS = open(f"{BASE}/catalog.css", encoding="utf-8").read()
@@ -137,6 +140,7 @@ def svc_nav(lang, v, home, slug=""):
                       + "".join(f'<li class="nav-sub"><a href="{u}">{n}<small>{sb}</small></a></li>' for u, n, sb, a in items))
 
 def render(tpl, v):
+    v.setdefault("CF_BEACON", CF_BEACON)
     out = tpl
     for _ in range(2):
         out = re.sub(r"\{\{(\w+)\}\}", lambda m: v.get(m.group(1), m.group(0)), out)
@@ -185,7 +189,7 @@ def build(lang):
         "HEAD_SEO": head_seo(lang, d), "SCHEMA": schema(lang, d), "FAQ_SCHEMA": faq_schema(d),
         "LANG_SWITCH": lang_switch(lang, root),
         "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
-        "FRAMES": "".join(brand_tile(b, root, "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
+        "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
         "LENSES": "".join(brand_tile(b, root, KS_SLUG + "/" if b in CL_BRANDS else None) for b in LENSES),
         "alt_salon": ALT[lang][0], "H1": d["title"].split(" | ")[0],
     })
@@ -196,7 +200,7 @@ def stellest_service(lang):
     t = ST[lang]
     return (t["svc_title"], t["svc_price"], f'{t["svc_text"]} <a class="link-gold" href="stellest/">{t["svc_more"]} →</a>')
 
-def sub_seo(lang, slug, title, desc, img="og-image.jpg"):
+def sub_seo(lang, slug, title, desc, img="og-image.jpg", img_url=None):
     url = lambda l: f"{DOMAIN}{PATH[l]}{slug}/"
     alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{url(l)}">' for l in LANGS)
     return f"""<link rel="canonical" href="{url(lang)}">
@@ -207,7 +211,7 @@ def sub_seo(lang, slug, title, desc, img="og-image.jpg"):
 <meta property="og:title" content="{H.escape(title)}">
 <meta property="og:description" content="{H.escape(desc)}">
 <meta property="og:url" content="{url(lang)}">
-<meta property="og:image" content="{DOMAIN}/img/{img}">
+<meta property="og:image" content="{img_url or DOMAIN + "/img/" + img}">
 <meta property="og:locale" content="{LOCALE[lang]}">
 <meta name="theme-color" content="#12100D">"""
 
@@ -769,6 +773,7 @@ def build_sub(lang, slug):
 </div></section>
 <section class="cat-grid-sec"><div class="wrap"><div class="cat-grid" id="catGrid"></div>
   <div class="cat-intro-m"><p class="lead">{d['cat_lead']}</p><p class="cat-note">{d['cat_note']}</p></div></div></section>
+{brand_links(lang, "")}
 <div class="fm" id="fm" role="dialog" aria-modal="true" aria-labelledby="fmTitle"><div class="fm-box">
   <button type="button" class="fm-close" id="fmClose" aria-label="{d['close']}">&times;</button>
   <div id="fmBody"></div>
@@ -808,6 +813,308 @@ def build_sub(lang, slug):
     svc_nav(lang, v, "../", slug)
     return render(SUB_TPL, v)
 
+# ── Statičke stranice brendova i modela (SEO) ─────────────────────────────────────────
+# Katalog /okviri/ se puni JavaScript-om, pa Google ne vidi modele. Zato se pri svakoj sborci
+# prave obične HTML stranice: /okviri/<brend>/ i /okviri/<brend>/<model>-<id6>/ na 4 jezika.
+# Izvor: Supabase (javni, objavljeni okviri). Snimak se čuva u _izvor/frames.json — ako baza
+# nije dostupna, koristi se on. FRAMES_JSON=putanja — test sa sopstvenim fajlom (ne menja snimak).
+# REQUIRE_FRAMES=1 (GitHub Actions) — bez podataka iz baze sborka pada umesto da ide dalje.
+FRAMES_CACHE = f"{BASE}/frames.json"
+FRAME_COLS = ("id,code,brand,model,gender,category,price,sale_price,discount_type,has_clip_on,has_strap,has_stoppers,"
+              "is_antivandal,material,color,size,sun_lens_type,sun_lens_material,polarized,uv_protection,filter_category,"
+              "photos,desc_sr,desc_hu,desc_en,desc_ru,new_until,created_at,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru")
+
+def load_frames():
+    src = os.environ.get("FRAMES_JSON")
+    if src:
+        return json.load(open(src, encoding="utf-8")), "fajl " + src
+    url = (f"{SUPA_URL}/rest/v1/frames?select={FRAME_COLS}&is_published=eq.true&is_sold=eq.false"
+           f"&deleted_at=is.null&order=id.asc")
+    try:
+        req = urllib.request.Request(url, headers={"apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY})
+        rows = json.load(urllib.request.urlopen(req, timeout=40))
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("baza je vratila 0 okvira")
+        with open(FRAMES_CACHE, "w", encoding="utf-8") as fh:
+            json.dump(rows, fh, ensure_ascii=False, indent=1, sort_keys=True); fh.write("\n")
+        return rows, "Supabase"
+    except Exception as e:
+        if os.environ.get("REQUIRE_FRAMES"):
+            raise
+        if os.path.exists(FRAMES_CACHE):
+            print(f"upozorenje: Supabase nedostupan ({e}) — koristim snimak frames.json")
+            return json.load(open(FRAMES_CACHE, encoding="utf-8")), "snimak frames.json"
+        print(f"upozorenje: nema podataka o okvirima ({e}) — stranice modela se ne prave")
+        return None, "nema"
+
+def ascii_slug(s):
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+def brand_name(b):
+    if b in BRAND_NAME: return BRAND_NAME[b]
+    return " ".join("-".join(p[:1].upper() + p[1:].lower() for p in w.split("-")) for w in b.split())
+
+def tv_py(v, lang):
+    """Prevod vrednosti iz CRM-a (isto kao tv() u catalog.js)."""
+    if not v: return ""
+    if lang == "sr": return str(v)
+    one = lambda w: (VALUE_DICT.get(w.strip().lower(), {}).get(lang) or w.strip())
+    out = []
+    for p in str(v).split("/"):
+        k = p.strip().lower()
+        if k in VALUE_DICT: out.append(VALUE_DICT[k].get(lang) or p.strip()); continue
+        if "-" in p: out.append("-".join(one(x) for x in p.split("-"))); continue
+        ws = p.strip().split()
+        if len(ws) == 2 and ws[0].lower() in ("tamno", "svetlo"):
+            out.append(one(ws[0]) + ("-" if lang == "ru" else "" if lang == "hu" else " ") + one(ws[1])); continue
+        out.append(" ".join(one(w) for w in ws))
+    return " / ".join(out)
+
+def prep_frames(rows):
+    """Dodaje slug, ime brenda, konačnu cenu; grupiše po brendu."""
+    used, brands = set(), {}
+    for f in sorted(rows, key=lambda r: (str(r.get("created_at") or ""), r["id"]), reverse=True):
+        if not f.get("brand") or not f.get("model") or not f.get("id"):
+            continue
+        f["price"] = float(f["price"] or 0)
+        f["sale_price"] = float(f["sale_price"]) if f.get("sale_price") not in (None, "") else None
+        f["is_sale"] = f["sale_price"] is not None and f["sale_price"] < f["price"]
+        f["final"] = f["sale_price"] if f["is_sale"] else f["price"]
+        if f["final"] <= 0:
+            continue
+        f["photos"] = [p for p in (f.get("photos") or []) if p]
+        f["bslug"] = brand_slug(f["brand"]) or "brend"
+        f["bname"] = brand_name(f["brand"])
+        slug = f"{ascii_slug(f['model']) or 'model'}-{f['id'][:6]}"
+        while slug in used: slug += "x"
+        used.add(slug); f["slug"] = slug
+        brands.setdefault(f["bslug"], []).append(f)
+    return brands
+
+FR_ROWS, FR_SRC = load_frames()
+FR_BRANDS = prep_frames(FR_ROWS) if FR_ROWS else {}
+BRAND_PAGES = set(FR_BRANDS)
+TODAY_D = __import__("datetime").date.today().isoformat()
+
+def money(n, lang):
+    return ks_price(int(round(n)), lang)
+
+def price_html(f, lang):
+    if f["is_sale"]:
+        pct = round((1 - f["sale_price"] / f["price"]) * 100)
+        return f'<s>{money(f["price"], lang)}</s>{money(f["sale_price"], lang)}<span class="pct">−{pct}%</span>'
+    return money(f["price"], lang)
+
+def fcard(f, lang, href):
+    ph = f["photos"][0] if f["photos"] else ""
+    alt = H.escape(f"{f['bname']} {f['model']}")
+    img = f'<img src="{H.escape(ph)}" alt="{alt}" loading="lazy" width="400" height="300">' if ph else ""
+    clip = " · " + H.escape(CAT[lang]["l_clip"]) if f.get("has_clip_on") and CAT[lang].get("l_clip") else ""
+    return (f'<a class="fcard" href="{href}"><span class="fcard-ph">{img}</span><span class="fcard-txt">'
+            f'<span class="fcard-brand">{H.escape(f["bname"])}</span><span class="fcard-model">{H.escape(f["model"])}{clip}</span>'
+            f'<span class="price">{price_html(f, lang)}</span></span></a>')
+
+def spec_rows(f, lang):
+    T = CAT[lang]; t = FS[lang]; r = [(T["s_code"], H.escape(str(f.get("code") or "")))]
+    if f.get("gender") in t["g"]: r.append((t["s_gender"], t["g"][f["gender"]]))
+    if f.get("material"): r.append((T["s_material"], H.escape(tv_py(f["material"], lang))))
+    if f.get("color"): r.append((T["s_color"], H.escape(tv_py(f["color"], lang))))
+    if f.get("size"): r.append((T["s_size"], f'{H.escape(f["size"])}<small>{H.escape(T["s_size_hint"])}</small>'))
+    if f.get("category") == "suncani":
+        lens = ", ".join(x for x in (tv_py(f.get("sun_lens_type"), lang), tv_py(f.get("sun_lens_material"), lang)) if x)
+        if lens: r.append((T["s_lens"], H.escape(lens)))
+        if f.get("polarized"): r.append((T["s_polar"], T["s_yes"]))
+        if f.get("uv_protection"): r.append((T["s_uv"], H.escape(f["uv_protection"])))
+        if f.get("filter_category") is not None: r.append((T["s_filter"], H.escape(str(f["filter_category"]))))
+    if f.get("has_clip_on"): r.append((T["s_clip"], T["s_yes"]))
+    kit = [x for x in (f.get("has_strap") and T["s_strap"], f.get("has_stoppers") and T["s_stoppers"]) if x]
+    if kit: r.append((T["s_kit"], H.escape(", ".join(kit))))
+    if f.get("is_antivandal") and T.get("l_antivandal"): r.append((T["l_antivandal"], T["s_yes"]))
+    return "".join(f"<tr><td>{H.escape(k)}</td><td>{v}</td></tr>" for k, v in r)
+
+def nested_vars(lang, depth, path):
+    """Promenljive za stranicu na dubini depth ispod /okviri/ (brend: 2, model: 3)."""
+    d, v = base_vars(lang); up = "../" * depth; root = ROOT[lang] + up
+    v.update({**asset_vars(root), "ROOT": root, "HOME": up, "FRAMES_URL": up + "okviri/",
+              "PRIVACY_URL": up + "privatnost/", "STELLEST_URL": up + "stellest/",
+              "VX_URL": up + "progresivne-naocare/", "KS_URL": f"{up}{KS_SLUG}/",
+              "FRAMES_ACTIVE": ' class="active"', "LANG_SWITCH": lang_switch(lang, root, path)})
+    svc_nav(lang, v, up)
+    v["SUB_CSS_LINK"] = v["SUB_CSS_LINK"] + "\n" + ST_CSS
+    return d, v, up
+
+def ld(*objs):
+    return "\n".join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("</", "<\\/") + "</script>" for o in objs)
+
+def crumbs_html(items):
+    return '<nav class="fp-crumbs" aria-label="breadcrumb">' + " <span>/</span> ".join(
+        f'<a href="{h}">{H.escape(n)}</a>' if h else f'<span aria-current="page">{H.escape(n)}</span>' for n, h in items) + "</nav>"
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]}
+
+def brand_is_sun(fr):
+    return all(f.get("category") == "suncani" for f in fr)
+
+def price_range(fr, lang):
+    t = FS[lang]; lo = min(f["final"] for f in fr); hi = max(f["final"] for f in fr)
+    return t["range_one"].format(lo=money(lo, lang)[:-4]) if lo == hi else t["range_many"].format(lo=money(lo, lang)[:-4], hi=money(hi, lang)[:-4])
+
+def brand_links(lang, cur, up=""):
+    """Blok linkova na stranice brendova (crawlable) — /okviri/ i stranice brendova."""
+    if not FR_BRANDS: return ""
+    t = FS[lang]
+    items = "".join(f'<a class="fp-chip" href="{up}{s}/">{H.escape(fr[0]["bname"])} <small>{len(fr)}</small></a>'
+                    for s, fr in sorted(FR_BRANDS.items(), key=lambda x: x[1][0]["bname"].lower()) if s != cur)
+    head = t["other_brands"] if cur else t["brands_h"]
+    return f'<section class="fp-brands"><div class="wrap"><span class="kicker">{head}</span><div class="fp-chips">{items}</div></div></section>'
+
+def build_brand(lang, bslug, fr):
+    t = FS[lang]; path = f"okviri/{bslug}"
+    d, v, up = nested_vars(lang, 2, path)
+    b = fr[0]["bname"]; sun = brand_is_sun(fr); n = len(fr)
+    fmt = dict(b=H.escape(b), n=plural(lang, n), num=n, range=price_range(fr, lang))
+    title = t["b_title_sun" if sun else "b_title_opt"].format(**fmt)
+    desc = t["b_desc"].format(**fmt)
+    url = f"{DOMAIN}{PATH[lang]}{path}/"
+    cr = [(t["crumb_home"], up), (t["crumb_cat"], "../"), (b, None)]
+    cards = "".join(fcard(f, lang, f'{f["slug"]}/') for f in fr)
+    body = f"""<section class="sub-top"><div class="wrap">
+  {crumbs_html(cr)}
+  <span class="kicker">{t['crumb_cat']}</span>
+  <h1 class="h-sec">{t['b_h_sun' if sun else 'b_h_opt'].format(**fmt)}</h1>
+  <span class="sub-rule"></span>
+  <p class="lead fp-lead">{t['b_lead_sun' if sun else 'b_lead_opt'].format(**fmt)}</p>
+</div></section>
+<section class="cat-grid-sec"><div class="wrap"><div class="cat-grid">{cards}</div>
+  <p class="fp-all"><a class="link-gold" href="../">{t['all_cat']}</a></p></div></section>
+{brand_links(lang, bslug, "../")}
+{ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, url)]),
+    {"@context": "https://schema.org", "@type": "ItemList", "name": re.sub(r"<[^>]+>", "", title.split(" | ")[0]),
+     "itemListElement": [{"@type": "ListItem", "position": i, "url": url + f["slug"] + "/"} for i, f in enumerate(fr, 1)]})}"""
+    v.update({"SUB_TITLE": title, "SUB_DESC": desc, "BODY": body, "SUB_SCRIPT": ST_JS})
+    v["SUB_SEO"] = sub_seo(lang, path, title, desc, img_url=fr[0]["photos"][0] if fr[0]["photos"] else None)
+    return render(SUB_TPL, v)
+
+def frame_text(f, lang):
+    return f.get("desc_" + lang) or f.get("desc_sr") or ""
+
+def build_frame(lang, f, fr):
+    t = FS[lang]; T = CAT[lang]; path = f"okviri/{f['bslug']}/{f['slug']}"
+    d, v, up = nested_vars(lang, 3, path)
+    sun = f.get("category") == "suncani"; kind = t["kind_sun" if sun else "kind_opt"]
+    b, m = f["bname"], f["model"]; price = money(f["final"], lang)
+    attrs = ", ".join(x for x in (tv_py(f.get("color"), lang), tv_py(f.get("material"), lang), f.get("size") or "") if x)
+    title = t["p_title"].format(b=b, m=m, kind=kind, price=price)
+    desc = t["p_desc"].format(b=b, m=m, kind=kind, price=price, attrs=(", " + attrs) if attrs else "")
+    url = f"{DOMAIN}{PATH[lang]}{path}/"
+    ph = f["photos"]; alt = H.escape(f"{b} {m}")
+    lazy = ['fetchpriority="high"'] + ['loading="lazy"'] * max(0, len(ph) - 1)
+    num = lambda i: f" — {i + 1}" if len(ph) > 1 else ""
+    photos = "".join(f'<img src="{H.escape(p)}" alt="{alt}{num(i)}" {lazy[i]} width="1200" height="900">' for i, p in enumerate(ph))
+    new = f.get("new_until") and str(f["new_until"]) >= TODAY_D
+    more = [x for x in fr if x is not f][:8]
+    more_html = (f"""<section><div class="wrap">
+  <h2 class="h-sec fp-more-h">{t['more_h'].format(b=H.escape(b))}</h2>
+  <div class="cat-grid fp-more">{''.join(fcard(x, lang, f'../{x["slug"]}/') for x in more)}</div>
+  <p class="fp-all"><a class="link-gold" href="../">{t['all_brand'].format(b=H.escape(b))}</a></p>
+</div></section>""" if more else "")
+    reason = ""
+    if f.get("discount_type") == "ucenjeno" and f.get("discount_reason"):
+        reason = f'<p class="fm-reason">{H.escape(T["s_reason"])}: {H.escape((lang != "sr" and f.get("discount_reason_" + lang)) or tv_py(f["discount_reason"], lang))}</p>'
+    tel = f"tel:{PHONE_TEL}"
+    cr = [(t["crumb_home"], up), (t["crumb_cat"], "../../"), (b, "../"), (m, None)]
+    body = f"""<section class="sub-top fp-top"><div class="wrap">
+  {crumbs_html(cr)}
+  <div class="fp-grid">
+    <div class="fp-photos">{photos}</div>
+    <div class="fp-info">
+      <span class="kicker">{H.escape(T['l_sun'] if sun else T['l_optical'])}{' · ' + t['s_new'] if new else ''}</span>
+      <h1 class="fp-h">{H.escape(b)}<span class="fm-model">{H.escape(m)}</span></h1>
+      <span class="price fp-price">{price_html(f, lang)}</span>
+      {f'<p class="fm-desc">{H.escape(frame_text(f, lang))}</p>' if frame_text(f, lang) else ''}
+      {reason}
+      <table class="spec">{spec_rows(f, lang)}</table>
+      <div class="st-btns"><a href="../../#{f['id']}" class="btn dark"><span>{t['btn_reserve']}</span></a><a href="{tel}" class="btn"><span>{t['btn_call']}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a></div>
+    </div>
+  </div>
+</div></section>
+<section class="st-panel"><div class="wrap st-text">
+  <h2 class="h-sec">{t['p_buy_h']}</h2>
+  <p>{H.escape(t['p_buy_sun' if sun else 'p_buy_opt'].format(b=b, m=m))}</p>
+</div></section>
+{more_html}
+{ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, DOMAIN + PATH[lang] + 'okviri/' + f['bslug'] + '/'), (m, url)]), frame_schema(f, lang, url, kind))}"""
+    v.update({"SUB_TITLE": title, "SUB_DESC": desc, "BODY": body, "SUB_SCRIPT": ""})
+    v["SUB_SEO"] = sub_seo(lang, path, title, desc, img_url=ph[0] if ph else None)
+    return render(SUB_TPL, v)
+
+def frame_schema(f, lang, url, kind):
+    p = {"@context": "https://schema.org", "@type": "Product", "name": f"{f['bname']} {f['model']}",
+         "sku": str(f.get("code") or f["id"][:8]), "brand": {"@type": "Brand", "name": f["bname"]},
+         "category": kind, "url": url, "description": frame_text(f, lang) or f"{f['bname']} {f['model']}",
+         "offers": {"@type": "Offer", "price": f"{f['final']:.0f}", "priceCurrency": "RSD", "url": url,
+                    "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
+                    "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"},
+                    "seller": {"@type": "Optician", "name": "Optika Ginter", "url": DOMAIN + "/"}}}
+    if f["photos"]: p["image"] = f["photos"]
+    if f.get("color"): p["color"] = tv_py(f["color"], lang)
+    if f.get("material"): p["material"] = tv_py(f["material"], lang)
+    return p
+
+def write_frame_pages():
+    """Briše stare podfoldere /okviri/*/ (prodati modeli nestaju) i pravi nove. Vraća listu putanja za sitemap."""
+    if not FR_BRANDS: return []
+    paths = []
+    for l in LANGS:
+        base = OUT + PATH[l] + "okviri/"
+        for name in os.listdir(base):
+            if os.path.isdir(base + name): shutil.rmtree(base + name)
+        for bs, fr in FR_BRANDS.items():
+            os.makedirs(base + bs, exist_ok=True)
+            open(base + bs + "/index.html", "w", encoding="utf-8").write(build_brand(l, bs, fr))
+            for f in fr:
+                os.makedirs(base + bs + "/" + f["slug"], exist_ok=True)
+                open(base + bs + "/" + f["slug"] + "/index.html", "w", encoding="utf-8").write(build_frame(l, f, fr))
+    for bs, fr in FR_BRANDS.items():
+        paths.append(f"okviri/{bs}/")
+        paths += [f"okviri/{bs}/{f['slug']}/" for f in fr]
+    return paths
+
+def write_feed():
+    """Google Merchant Center: besplatni oglasi — /products.xml (RSS 2.0, srpski, RSD)."""
+    if not FR_BRANDS: return 0
+    X = lambda s: H.escape(str(s), quote=False)
+    items = []
+    for bs, fr in sorted(FR_BRANDS.items()):
+        for f in fr:
+            sun = f.get("category") == "suncani"
+            url = f"{DOMAIN}/okviri/{bs}/{f['slug']}/"
+            title = f"{f['bname']} {f['model']} — {'sunčane naočare' if sun else 'okvir za naočare'}"
+            g = {"zenski": "female", "muski": "male"}.get(f.get("gender"), "unisex")
+            parts = [f"<g:id>{X(f.get('code') or f['id'][:8])}-{f['id'][:6]}</g:id>", f"<title>{X(title)}</title>",
+                     f"<description>{X(frame_text(f, 'sr') or title)}</description>", f"<link>{url}</link>",
+                     f"<g:availability>in_stock</g:availability>", f"<g:condition>new</g:condition>",
+                     f"<g:price>{f['price']:.0f} RSD</g:price>", f"<g:brand>{X(f['bname'])}</g:brand>",
+                     "<g:identifier_exists>no</g:identifier_exists>",
+                     f"<g:google_product_category>{X('Apparel & Accessories > Clothing Accessories > Sunglasses' if sun else 'Health & Beauty > Personal Care > Vision Care > Eyeglasses')}</g:google_product_category>",
+                     f"<g:product_type>{X(('Sunčane naočare' if sun else 'Okviri za naočare') + ' > ' + f['bname'])}</g:product_type>",
+                     f"<g:gender>{g}</g:gender>", f"<g:age_group>{'kids' if f.get('gender') == 'deciji' else 'adult'}</g:age_group>"]
+            if f["is_sale"]: parts.append(f"<g:sale_price>{f['sale_price']:.0f} RSD</g:sale_price>")
+            if f["photos"]:
+                parts.append(f"<g:image_link>{X(f['photos'][0])}</g:image_link>")
+                parts += [f"<g:additional_image_link>{X(p)}</g:additional_image_link>" for p in f["photos"][1:10]]
+            if f.get("color"): parts.append(f"<g:color>{X(f['color'])}</g:color>")
+            if f.get("material"): parts.append(f"<g:material>{X(f['material'])}</g:material>")
+            items.append("<item>" + "".join(parts) + "</item>")
+    open(OUT + "/products.xml", "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n'
+        f"<title>Optika Ginter — okviri i sunčane naočare</title><link>{DOMAIN}/</link><description>Katalog Optike Ginter, Novi Sad</description>\n"
+        + "\n".join(items) + "\n</channel></rss>\n")
+    return len(items)
+
 os.makedirs(OUT + "/assets", exist_ok=True)
 open(OUT + "/assets/site.css", "w", encoding="utf-8").write(SITE_CSS + "\n")
 open(OUT + "/assets/logos.svg", "w", encoding="utf-8").write(SPRITE)
@@ -824,7 +1131,9 @@ for l in LANGS:
         open(p + slug + "/index.html", "w", encoding="utf-8").write(build_sub(l, slug))
 import datetime
 TODAY = datetime.date.today().isoformat()
-urls = "\n".join(f"  <url><loc>{DOMAIN}{PATH[l]}{s}</loc><lastmod>{TODAY}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{PATH[a]}{s}"/>' for a in LANGS) + "</url>" for s in ["", "okviri/", "progresivne-naocare/", "stellest/", KS_SLUG + "/", "privatnost/"] for l in LANGS)
+FRAME_PATHS = write_frame_pages()
+FEED_N = write_feed()
+urls = "\n".join(f"  <url><loc>{DOMAIN}{PATH[l]}{s}</loc><lastmod>{TODAY}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{PATH[a]}{s}"/>' for a in LANGS) + "</url>" for s in ["", "okviri/", "progresivne-naocare/", "stellest/", KS_SLUG + "/", "privatnost/"] + FRAME_PATHS for l in LANGS)
 open(OUT + "/sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n')
 open(OUT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
-print("ok")
+print(f"ok — okviri: {FR_SRC}, brendova {len(FR_BRANDS)}, modela {sum(len(x) for x in FR_BRANDS.values())}, stranica modela/brendova {len(FRAME_PATHS) * len(LANGS)}, feed {FEED_N}")

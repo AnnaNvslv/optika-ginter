@@ -23,7 +23,7 @@ REF = ("Bao J. et al. Spectacle Lenses With Aspherical Lenslets for Myopia Contr
 ST = {}
 
 ST["sr"] = dict(
-    title="Stellest stakla za decu — cena, Novi Sad | Optika Ginter",
+    title="Stellest stakla za decu — cena, 10% popusta | Optika Ginter Novi Sad",
     desc="Essilor Stellest stakla za decu sa kratkovidošću: 17.640 RSD po staklu, uvek 10% ispod preporučene cene. U proseku 67% sporiji napredak miopije. Optika Ginter, Novi Sad.",
     kicker="Essilor Stellest · kontrola miopije",
     h1="Stellest stakla za decu u <em>Novom Sadu</em>",

@@ -1,0 +1,54 @@
+# Svakog dana (i posle svake izmene u _izvor/) preuzima objavljene okvire iz Supabase-a
+# i ponovo pravi sajt: stranice brendova i modela /okviri/<brend>/<model>/, sitemap.xml, products.xml.
+# Rezultat se snima u main i objavljuje u gh-pages (GitHub Pages). Bez force-push-a:
+# ako se grane razilaze, posao pada i ništa se ne menja.
+name: Katalog — obnova stranica
+
+on:
+  schedule:
+    - cron: "20 3 * * *"   # 04:20 po beogradskom (zimsko vreme), posle noćnog arrange_frames u 03:15
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["_izvor/**", ".github/workflows/katalog.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: katalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sborka sajta (podaci iz Supabase)
+        working-directory: _izvor
+        env:
+          REQUIRE_FRAMES: "1"
+        run: python build.py
+
+      - name: Snimi i objavi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet -- . ':(exclude)sitemap.xml'; then
+            echo "Katalog bez promena — ništa se ne objavljuje."
+            git reset -q
+          else
+            git commit -q -m "Katalog: automatska obnova stranica modela"
+          fi
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages

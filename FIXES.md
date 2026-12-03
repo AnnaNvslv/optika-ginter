@@ -1,5 +1,16 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-03 — SEO каталога: страницы брендов и моделей, автосборка, фид, исключение своих устройств
+- Проблема: каталог `/okviri/` грузится JavaScript-ом из Supabase, ссылки на модели через `#id` — Google не видел ни одной оправы
+- Новые статические страницы на 4 языках: `/okviri/<бренд>/` (H1, текст с числом моделей и диапазоном цен, сетка, ссылки на другие бренды; schema BreadcrumbList + ItemList) и `/okviri/<бренд>/<модель>-<id6>/` (фото, цена, описание, характеристики, «Где примерить», ещё модели бренда; schema Product + Offer + BreadcrumbList). Кнопка «Rezervišite model» → `/okviri/#id` (открывает карточку с формой брони в каталоге)
+- `/okviri/`: блок «Brendovi u katalogu» со ссылками; плитки брендов на главной ведут на страницы брендов (если бренд есть в каталоге)
+- `sitemap.xml` — все страницы брендов и моделей; `/products.xml` — фид для Google Merchant Center (бесплатные товарные объявления)
+- Данные: `build.py` берёт опубликованные оправы из Supabase (REST, публичный ключ) и сохраняет снимок `_izvor/frames.json`; без сети — из снимка; `FRAMES_JSON=путь` — тест. Проданные/снятые модели исчезают при следующей сборке
+- GitHub Actions `.github/workflows/katalog.yml`: каждый день в 04:20 (и после изменений в `_izvor/` на main) — сборка → коммит в main → push в gh-pages (без force)
+- Cloudflare Web Analytics: свои устройства не считаются — один раз открыть сайт с `?interno` (пишет `ginter_interno` в localStorage), вернуть подсчёт — `?javno`
+- Stellest SR title: «Stellest stakla za decu — cena, 10% popusta | Optika Ginter Novi Sad»
+- Код: `_izvor/frames_seo_content.py` (тексты 4 языка), раздел «Statičke stranice brendova i modela» в `build.py`, стили `fp-*` в `catalog.css`; ASSET_V 20 → 21
+
 ## 2026-12-01 — плашки на фото оправы не закрывают оправу
 - Сверху слева только «Новинка»; внизу слева «Антивандальная», внизу справа «Акция −N%» / «Уценка» (`.flabels-b`); в карточке справа отступ под кнопку лупы. ASSET_V 19 → 20
 
