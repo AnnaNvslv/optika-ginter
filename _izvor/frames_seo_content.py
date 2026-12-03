@@ -89,7 +89,7 @@ FS = {
 }
 
 # Lepši prikaz naziva brenda (u CRM-u su velikim slovima)
-BRAND_NAME = {"INVU": "INVU", "AZ": "AZ", "NATUWE&CO": "Natuwe&Co", "DSQUARED2": "Dsquared2"}
+BRAND_NAME = {"INVU": "INVU", "AZ": "AZ", "AZ KIDS": "AZ Kids", "NATUWE&CO": "Natuwe&Co", "DSQUARED2": "Dsquared2"}
 
 def plural(lang, n):
     one, few, many = FS[lang]["models"]
