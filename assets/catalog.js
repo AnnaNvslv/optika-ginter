@@ -86,6 +86,11 @@ async function load(){
     state.brand = hit || want;
     if (!hit) brands.push(want);
   }
+  // ?pol=deciji — dolazak sa stranice «Dečije naočare»
+  const pol = (new URLSearchParams(location.search).get('pol') || '').trim();
+  if (!keep && ['zenski','muski','deciji','uniseks'].includes(pol)) {
+    state.gender = pol; const g = $('#fGender'); if (g) { g.value = pol; g.classList.add('is-on'); }
+  }
   $('#fBrand').innerHTML = `<option value="">${esc(T.f_brand_all)}</option>` + brands.map(b => `<option${b === state.brand ? ' selected' : ''}>${esc(b)}</option>`).join('');
   $('#fBrand').classList.toggle('is-on', !!state.brand);
   render();
