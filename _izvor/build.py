@@ -1117,7 +1117,7 @@ def write_feed():
                 g = {"zenski": "female", "muski": "male"}.get(f.get("gender"), "unisex")
                 parts = [f"<g:id>{fid(f)}</g:id>", f"<title>{X(title)}</title>",
                          f"<description>{X(frame_text(f, lang) or title)}</description>", f"<link>{url}</link>",
-                         f"<g:availability>{'backorder' if f['is_sold'] else 'in_stock'}</g:availability>", "<g:condition>new</g:condition>",
+                         f"<g:availability>{'out_of_stock' if f['is_sold'] else 'in_stock'}</g:availability>", "<g:condition>new</g:condition>",
                          f"<g:price>{f['price']:.0f} RSD</g:price>", f"<g:brand>{X(f['bname'])}</g:brand>",
                          "<g:identifier_exists>no</g:identifier_exists>",
                          f"<g:google_product_category>{X('Apparel & Accessories > Clothing Accessories > Sunglasses' if sun else 'Health & Beauty > Personal Care > Vision Care > Eyeglasses')}</g:google_product_category>",
