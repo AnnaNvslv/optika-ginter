@@ -1084,6 +1084,8 @@ def write_frame_pages():
         paths += [f"okviri/{bs}/{f['slug']}/" for f in fr]
     return paths
 
+STORE_CODE = "GINTER1"  # mora da se poklapa sa "Store code" u Google Business Profile
+
 def write_feed():
     """Google Merchant Center: besplatni oglasi — /products.xml (RSS 2.0, srpski, RSD)."""
     if not FR_BRANDS: return 0
@@ -1111,6 +1113,19 @@ def write_feed():
             if f.get("color"): parts.append(f"<g:color>{X(f['color'])}</g:color>")
             if f.get("material"): parts.append(f"<g:material>{X(f['material'])}</g:material>")
             items.append("<item>" + "".join(parts) + "</item>")
+    # Lokalni inventar (besplatni lokalni oglasi — kupovina u salonu, bez online plaćanja)
+    loc = []
+    for bs, fr in sorted(FR_BRANDS.items()):
+        for f in fr:
+            if not f["photos"]: continue
+            lp = [f"<g:id>{X(f.get('code') or f['id'][:8])}-{f['id'][:6]}</g:id>", f"<g:store_code>{STORE_CODE}</g:store_code>",
+                  "<g:availability>in_stock</g:availability>", f"<g:price>{f['price']:.0f} RSD</g:price>"]
+            if f["is_sale"]: lp.append(f"<g:sale_price>{f['sale_price']:.0f} RSD</g:sale_price>")
+            loc.append("<item>" + "".join(lp) + "</item>")
+    open(OUT + "/local-inventory.xml", "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n'
+        f"<title>Optika Ginter — lokalni inventar</title><link>{DOMAIN}/</link><description>Dostupno u salonu, Trg Republike 25, Novi Sad</description>\n"
+        + "\n".join(loc) + "\n</channel></rss>\n")
     open(OUT + "/products.xml", "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n'
         f"<title>Optika Ginter — okviri i sunčane naočare</title><link>{DOMAIN}/</link><description>Katalog Optike Ginter, Novi Sad</description>\n"
