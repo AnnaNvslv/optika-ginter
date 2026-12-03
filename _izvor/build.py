@@ -11,7 +11,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "21"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "22"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -778,7 +778,7 @@ def build_sub(lang, slug):
   <button type="button" class="fm-close" id="fmClose" aria-label="{d['close']}">&times;</button>
   <div id="fmBody"></div>
 </div></div>"""
-        tkeys = [k for k in CAT[lang] if k.startswith(("cat_", "f_", "l_", "s_", "r_", "e_"))]
+        tkeys = [k for k in CAT[lang] if k.startswith(("cat_", "f_", "l_", "s_", "r_", "e_", "o_"))]
         cfg = {"lang": lang, "url": SUPA_URL, "key": SUPA_KEY, "fn": SUPA_URL + "/functions/v1/reserve-frame",
                "phone": PHONE_DISPLAY, "phoneTel": PHONE_TEL, "privacyUrl": "../privatnost/",
                "t": {k: CAT[lang][k] for k in tkeys}, "dict": VALUE_DICT}
@@ -822,13 +822,13 @@ def build_sub(lang, slug):
 FRAMES_CACHE = f"{BASE}/frames.json"
 FRAME_COLS = ("id,code,brand,model,gender,category,price,sale_price,discount_type,has_clip_on,has_strap,has_stoppers,"
               "is_antivandal,material,color,size,sun_lens_type,sun_lens_material,polarized,uv_protection,filter_category,"
-              "photos,desc_sr,desc_hu,desc_en,desc_ru,new_until,created_at,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru")
+              "photos,desc_sr,desc_hu,desc_en,desc_ru,new_until,created_at,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru,is_sold")
 
 def load_frames():
     src = os.environ.get("FRAMES_JSON")
     if src:
         return json.load(open(src, encoding="utf-8")), "fajl " + src
-    url = (f"{SUPA_URL}/rest/v1/frames?select={FRAME_COLS}&is_published=eq.true&is_sold=eq.false"
+    url = (f"{SUPA_URL}/rest/v1/frames?select={FRAME_COLS}&is_published=eq.true"
            f"&deleted_at=is.null&order=id.asc")
     try:
         req = urllib.request.Request(url, headers={"apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY})
@@ -889,7 +889,10 @@ def prep_frames(rows):
         slug = f"{ascii_slug(f['model']) or 'model'}-{f['id'][:6]}"
         while slug in used: slug += "x"
         used.add(slug); f["slug"] = slug
+        f["is_sold"] = bool(f.get("is_sold"))
         brands.setdefault(f["bslug"], []).append(f)
+    for b in brands:  # prodati (nema na stanju — moguće poručiti) na kraj
+        brands[b] = [f for f in brands[b] if not f["is_sold"]] + [f for f in brands[b] if f["is_sold"]]
     return brands
 
 FR_ROWS, FR_SRC = load_frames()
@@ -910,8 +913,9 @@ def fcard(f, lang, href):
     ph = f["photos"][0] if f["photos"] else ""
     alt = H.escape(f"{f['bname']} {f['model']}")
     img = f'<img src="{H.escape(ph)}" alt="{alt}" loading="lazy" width="400" height="300">' if ph else ""
+    if f.get("is_sold"): img += f'<span class="flabels-b"><span class="flabel flabel-sold">{H.escape(CAT[lang]["l_sold"])}</span></span>'
     clip = " · " + H.escape(CAT[lang]["l_clip"]) if f.get("has_clip_on") and CAT[lang].get("l_clip") else ""
-    return (f'<a class="fcard" href="{href}"><span class="fcard-ph">{img}</span><span class="fcard-txt">'
+    return (f'<a class="fcard{" fcard-sold" if f.get("is_sold") else ""}" href="{href}"><span class="fcard-ph">{img}</span><span class="fcard-txt">'
             f'<span class="fcard-brand">{H.escape(f["bname"])}</span><span class="fcard-model">{H.escape(f["model"])}{clip}</span>'
             f'<span class="price">{price_html(f, lang)}</span></span></a>')
 
@@ -974,8 +978,9 @@ def brand_links(lang, cur, up=""):
 def build_brand(lang, bslug, fr):
     t = FS[lang]; path = f"okviri/{bslug}"
     d, v, up = nested_vars(lang, 2, path)
-    b = fr[0]["bname"]; sun = brand_is_sun(fr); n = len(fr)
-    fmt = dict(b=H.escape(b), n=plural(lang, n), num=n, range=price_range(fr, lang))
+    b = fr[0]["bname"]; sun = brand_is_sun(fr)
+    stock = [f for f in fr if not f["is_sold"]] or fr; n = len(stock)
+    fmt = dict(b=H.escape(b), n=plural(lang, n), num=n, range=price_range(stock, lang))
     raw = dict(fmt, b=b)  # title/description: običan tekst, escape se radi pri umetanju
     title = t["b_title_sun" if sun else "b_title_opt"].format(**raw)
     desc = t["b_desc"].format(**raw)
@@ -1016,6 +1021,7 @@ def build_frame(lang, f, fr):
     num = lambda i: f" — {i + 1}" if len(ph) > 1 else ""
     photos = "".join(f'<img src="{H.escape(p)}" alt="{alt}{num(i)}" {lazy[i]} width="1200" height="900">' for i, p in enumerate(ph))
     new = f.get("new_until") and str(f["new_until"]) >= TODAY_D
+    sold = f["is_sold"]
     more = [x for x in fr if x is not f][:8]
     more_html = (f"""<section><div class="wrap">
   <h2 class="h-sec fp-more-h">{t['more_h'].format(b=H.escape(b))}</h2>
@@ -1032,19 +1038,19 @@ def build_frame(lang, f, fr):
   <div class="fp-grid">
     <div class="fp-photos">{photos}</div>
     <div class="fp-info">
-      <span class="kicker">{H.escape(T['l_sun'] if sun else T['l_optical'])}{' · ' + t['s_new'] if new else ''}</span>
+      <span class="kicker">{H.escape(T['l_sun'] if sun else T['l_optical'])}{' · ' + H.escape(T['l_sold']) if sold else (' · ' + t['s_new'] if new else '')}</span>
       <h1 class="fp-h">{H.escape(b)}<span class="fm-model">{H.escape(m)}</span></h1>
       <span class="price fp-price">{price_html(f, lang)}</span>
       {f'<p class="fm-desc">{H.escape(frame_text(f, lang))}</p>' if frame_text(f, lang) else ''}
       {reason}
       <table class="spec">{spec_rows(f, lang)}</table>
-      <div class="st-btns"><a href="../../#{f['id']}" class="btn dark"><span>{t['btn_reserve']}</span></a><a href="{tel}" class="btn"><span>{t['btn_call']}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a></div>
+      <div class="st-btns"><a href="../../#{f['id']}" class="btn dark"><span>{H.escape(T['o_btn']) if sold else t['btn_reserve']}</span></a><a href="{tel}" class="btn"><span>{t['btn_call']}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a></div>
     </div>
   </div>
 </div></section>
 <section class="st-panel"><div class="wrap st-text">
   <h2 class="h-sec">{t['p_buy_h']}</h2>
-  <p>{H.escape(t['p_buy_sun' if sun else 'p_buy_opt'].format(b=b, m=m))}</p>
+  <p>{H.escape(T['o_note'] + ' ' + T['o_hold']) if sold else H.escape(t['p_buy_sun' if sun else 'p_buy_opt'].format(b=b, m=m))}</p>
 </div></section>
 {more_html}
 {ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, DOMAIN + PATH[lang] + 'okviri/' + f['bslug'] + '/'), (m, url)]), frame_schema(f, lang, url, kind))}"""
@@ -1057,7 +1063,7 @@ def frame_schema(f, lang, url, kind):
          "sku": str(f.get("code") or f["id"][:8]), "brand": {"@type": "Brand", "name": f["bname"]},
          "category": kind, "url": url, "description": frame_text(f, lang) or f"{f['bname']} {f['model']}",
          "offers": {"@type": "Offer", "price": f"{f['final']:.0f}", "priceCurrency": "RSD", "url": url,
-                    "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
+                    "availability": "https://schema.org/BackOrder" if f["is_sold"] else "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                     "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"},
                     "seller": {"@type": "Optician", "name": "Optika Ginter", "url": DOMAIN + "/"}}}
     if f["photos"]: p["image"] = f["photos"]
@@ -1094,6 +1100,7 @@ def write_feed():
     for bs, fr in sorted(FR_BRANDS.items()):
         for f in fr:
             if not f["photos"]: continue  # Google odbija proizvode bez slike
+            if f["is_sold"]: continue      # u feed-u samo okviri na stanju
             sun = f.get("category") == "suncani"
             url = f"{DOMAIN}/okviri/{bs}/{f['slug']}/"
             title = f"{f['bname']} {f['model']} — {'sunčane naočare' if sun else 'okvir za naočare'}"
@@ -1117,7 +1124,7 @@ def write_feed():
     loc = []
     for bs, fr in sorted(FR_BRANDS.items()):
         for f in fr:
-            if not f["photos"]: continue
+            if not f["photos"] or f["is_sold"]: continue
             lp = [f"<g:id>{X(f.get('code') or f['id'][:8])}-{f['id'][:6]}</g:id>", f"<g:store_code>{STORE_CODE}</g:store_code>",
                   "<g:availability>in_stock</g:availability>", f"<g:price>{f['price']:.0f} RSD</g:price>"]
             if f["is_sale"]: lp.append(f"<g:sale_price>{f['sale_price']:.0f} RSD</g:sale_price>")

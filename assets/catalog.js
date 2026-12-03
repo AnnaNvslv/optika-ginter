@@ -37,7 +37,8 @@ const labelsHtml = f => {
   const lab = label(f);
   const top = isNew(f) ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : '';
   const av = f.is_antivandal ? `<span class="flabel flabel-av">${esc(T.l_antivandal)}</span>` : '';
-  const sale = lab ? `<span class="flabel flabel-sale">${esc(lab)}</span>` : '';
+  const sale = lab && !f.is_sold ? `<span class="flabel flabel-sale">${esc(lab)}</span>` : '';
+  if (f.is_sold) return `<span class="flabels-b"><span class="flabel flabel-sold">${esc(T.l_sold)}</span></span>`;
   return top + (av || sale ? `<span class="flabels-b">${av}${sale}</span>` : '');
 };
 // Redosled: «Preporučeno» = sort_order iz CRM-a (pravila merčandajzinga), ostalo bira kupac
@@ -46,14 +47,15 @@ function sorted(rows){
   if (state.sort === 'new') r.sort((a, b) => (isNew(b) - isNew(a)) || String(b.created_at).localeCompare(String(a.created_at)));
   else if (state.sort === 'asc') r.sort((a, b) => finalPrice(a) - finalPrice(b));
   else if (state.sort === 'desc') r.sort((a, b) => finalPrice(b) - finalPrice(a));
-  return r;
+  // prodati okviri (nema na stanju — moguće poručiti) uvek na kraju
+  return r.filter(f => !f.is_sold).concat(r.filter(f => f.is_sold));
 }
 
 window.CAT_STATE = () => ({ cat: state.cat, gender: state.gender, sale: state.sale, brand: state.brand, price: state.price, sort: state.sort });
 async function load(){
   grid.innerHTML = `<p class="cat-msg">${esc(T.cat_loading)}</p>`;
-  const cols = 'id,code,brand,model,gender,category,price,sale_price,discount_type,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru,has_clip_on,has_strap,has_stoppers,is_antivandal,material,color,size,sun_lens_type,sun_lens_material,polarized,uv_protection,filter_category,photos,desc_sr,desc_hu,desc_en,desc_ru,new_until,created_at,sort_order';
-  const url = `${C.url}/rest/v1/frames?select=${cols}&is_published=eq.true&is_sold=eq.false&deleted_at=is.null&order=sort_order.asc,created_at.desc`;
+  const cols = 'id,code,brand,model,gender,category,price,sale_price,discount_type,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru,has_clip_on,has_strap,has_stoppers,is_antivandal,material,color,size,sun_lens_type,sun_lens_material,polarized,uv_protection,filter_category,photos,desc_sr,desc_hu,desc_en,desc_ru,new_until,created_at,sort_order,is_sold';
+  const url = `${C.url}/rest/v1/frames?select=${cols}&is_published=eq.true&deleted_at=is.null&order=sort_order.asc,created_at.desc`;
   try {
     const r = await fetch(url, { headers: { apikey: C.key } });
     if (!r.ok) throw new Error(r.status);
@@ -119,7 +121,7 @@ function render(){
   }
   grid.innerHTML = rows.map(f => {
     const ph = f.photos && f.photos[0];
-    return `<button type="button" class="fcard" data-id="${esc(f.id)}">
+    return `<button type="button" class="fcard${f.is_sold ? ' fcard-sold' : ''}" data-id="${esc(f.id)}">
       <span class="fcard-ph">${ph ? `<img src="${esc(ph)}" alt="${esc(f.brand + ' ' + f.model)}" loading="lazy" crossorigin="anonymous">` : ''}${labelsHtml(f)}</span>
       <span class="fcard-txt">
         <span class="fcard-brand">${esc(f.brand)}</span>
@@ -368,8 +370,10 @@ addEventListener('resize', () => { if (lb.classList.contains('open')) apply(); }
 
 // ── rezervacija ──
 function formHtml(f){
+  const o = !!f.is_sold;
   return `
-    <span class="kicker">${esc(T.r_kicker)}</span>
+    ${o ? `<p class="rsold">${esc(T.o_note)}</p>` : ''}
+    <span class="kicker">${esc(o ? T.o_kicker : T.r_kicker)}</span>
     <form id="rf" novalidate>
       <div class="rrow">
         <div class="rfield"><label class="f" for="rFirst">${esc(T.r_first)}</label><input type="text" id="rFirst" autocomplete="given-name" maxlength="60" required></div>
@@ -378,10 +382,10 @@ function formHtml(f){
       <div class="rfield"><label class="f" for="rPhone">${esc(T.r_phone)}</label><input type="tel" id="rPhone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="${esc(T.r_phone_ph)}" required></div>
       <div class="hp" aria-hidden="true"><label>Website<input type="text" id="rWeb" tabindex="-1" autocomplete="off"></label></div>
       <label class="rconsent"><input type="checkbox" id="rConsent"><span>${esc(T.r_consent)} <a href="${C.privacyUrl}" target="_blank">${esc(T.r_privacy)}</a>.</span></label>
-      <button type="submit" class="btn-dark" id="rBtn">${esc(T.r_btn)}</button>
+      <button type="submit" class="btn-dark" id="rBtn">${esc(o ? T.o_btn : T.r_btn)}</button>
       <p class="rerr" id="rErr" role="alert" hidden></p>
-      <p class="rhold">${esc(T.r_hold)}</p>
-      <p class="rnote">${esc(T.r_note)}</p>
+      <p class="rhold">${esc(o ? T.o_hold : T.r_hold)}</p>
+      ${o ? '' : `<p class="rnote">${esc(T.r_note)}</p>`}
     </form>`;
 }
 
@@ -407,7 +411,7 @@ function bindForm(f){
       });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
-        $('#rbox').innerHTML = `<div class="rok"><h3>${esc(T.r_ok_h)}</h3><p>${esc(T.r_ok)}</p></div>`;
+        $('#rbox').innerHTML = `<div class="rok"><h3>${esc(T.r_ok_h)}</h3><p>${esc(f.is_sold ? T.o_ok : T.r_ok)}</p></div>`;
         return;
       }
       const code = j.error;

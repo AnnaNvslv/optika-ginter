@@ -1,5 +1,12 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-03 — prodati okviri: «nema na stanju — moguće poručiti»; lager iz programa
+- Prodati, a objavljeni okviri više ne nestaju: u katalogu uvek na kraju (i posle sortiranja po ceni), bleđa fotografija, oznaka «Nema na stanju — moguće poručiti»; u kartici forma «Porudžbina» / dugme «Poručite» (tekstovi `l_sold`, `o_*` u catalog_content.py, 4 jezika)
+- Edge funkcija `reserve-frame` (v3): za prodat okvir upisuje `frame_reservations.kind = 'porudzbina'` i šalje u Telegram «PORUDŽBINA PRODATOG OKVIRA»
+- RLS `frames.public_read`: anon vidi objavljene (i prodate) okvire
+- Statičke stranice: prodati na kraju liste brenda; stranica modela — kicker «Nema na stanju…», dugme «Poručite», schema `BackOrder`; broj modela i cene na stranici brenda — samo okviri na stanju; `products.xml` i `local-inventory.xml` — samo okviri na stanju
+- Lager: edge funkcija `lager-sync` + skripta `ginter-lager.ps1` na računaru u salonu (svaki dan 14:00, samo čita `D:\2026\BAZE\roba.dbf`; skripta sadrži tajni token i NIJE u ovom repozitorijumu). Razlike se rešavaju u CRM-u (Katalog → Razlike sa lagerom)
+
 ## 2026-12-03 — SEO каталога: страницы брендов и моделей, автосборка, фид, исключение своих устройств
 - Проблема: каталог `/okviri/` грузится JavaScript-ом из Supabase, ссылки на модели через `#id` — Google не видел ни одной оправы
 - Новые статические страницы на 4 языках: `/okviri/<бренд>/` (H1, текст с числом моделей и диапазоном цен, сетка, ссылки на другие бренды; schema BreadcrumbList + ItemList) и `/okviri/<бренд>/<модель>-<id6>/` (фото, цена, описание, характеристики, «Где примерить», ещё модели бренда; schema Product + Offer + BreadcrumbList). Кнопка «Rezervišite model» → `/okviri/#id` (открывает карточку с формой брони в каталоге)

@@ -190,3 +190,8 @@ a.fcard{ color:inherit; text-decoration:none; }
 .fp-chip{ border:1px solid var(--line); padding:9px 14px; font-size:14px; color:var(--ink); transition:border-color .2s; }
 .fp-chip:hover{ border-color:var(--gold); color:var(--gold-deep); }
 .fp-chip small{ color:var(--ink-faint); margin-left:4px; font-size:12px; }
+
+/* ── Prodat okvir: «nema na stanju — moguće poručiti» ── */
+.fcard-sold .fcard-ph img{ opacity:.55; }
+.flabel-sold{ background:var(--bg); color:var(--ink-soft); box-shadow:inset 0 0 0 1px var(--line); }
+.rsold{ background:var(--panel); border-left:2px solid var(--gold); padding:12px 16px; margin:0 0 22px; font-size:15px; }

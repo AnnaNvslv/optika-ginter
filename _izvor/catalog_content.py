@@ -43,6 +43,10 @@ CAT["sr"] = dict(
     f_p4="od 15 000",
     r_hold="Nakon rezervacije javiće vam se zaposleni iz optike da proveri i potvrdi dostupnost. Okvir rezervišemo na 2 dana.",
     r_color="Boja okvira na fotografiji može se razlikovati od stvarne.",
+    l_sold="Nema na stanju — moguće poručiti", o_kicker="Porudžbina", o_btn="Poručite",
+    o_note="Ovaj okvir je prodat. Možemo ga poručiti od dobavljača.",
+    o_hold="Proverićemo kod dobavljača da li model može da se poruči i javićemo vam se sa rokom i cenom. Zahtev ništa ne obavezuje.",
+    o_ok="Zahtev je primljen. Proverićemo kod dobavljača i javićemo vam se u radno vreme.",
 )
 
 CAT["hu"] = dict(
@@ -84,6 +88,10 @@ CAT["hu"] = dict(
     f_p4="15 000 felett",
     r_hold="A foglalás után az optika munkatársa felhívja, ellenőrzi és megerősíti az elérhetőséget. A keretet 2 napig tartjuk fenn.",
     r_color="A keret színe a fényképen eltérhet a valóságostól.",
+    l_sold="Nincs raktáron — rendelhető", o_kicker="Megrendelés", o_btn="Megrendelem",
+    o_note="Ez a keret elkelt. A beszállítótól megrendelhetjük.",
+    o_hold="Ellenőrizzük a beszállítónál, hogy a modell rendelhető-e, és felhívjuk a határidővel és az árral. A kérés semmire sem kötelez.",
+    o_ok="A kérést megkaptuk. Ellenőrizzük a beszállítónál, és nyitvatartási időben felhívjuk.",
 )
 
 CAT["en"] = dict(
@@ -125,6 +133,10 @@ CAT["en"] = dict(
     f_p4="from 15 000",
     r_hold="After you reserve, a member of our staff will contact you to check and confirm availability. We hold the frame for 2 days.",
     r_color="The colour of the frame in the photo may differ from the real one.",
+    l_sold="Out of stock — available to order", o_kicker="Order", o_btn="Order",
+    o_note="This frame has been sold. We can order it from the supplier.",
+    o_hold="We will check with the supplier whether the model can be ordered and call you with the delivery time and price. The request is not binding.",
+    o_ok="Your request has been received. We will check with the supplier and call you during opening hours.",
 )
 
 CAT["ru"] = dict(
@@ -166,6 +178,10 @@ CAT["ru"] = dict(
     f_p4="от 15 000",
     r_hold="После брони с вами свяжется сотрудник оптики, проверит и подтвердит наличие. Оправу резервируем на 2 дня.",
     r_color="Цвет оправы на фото может отличаться от реального.",
+    l_sold="Нет в наличии — можно заказать", o_kicker="Заказ", o_btn="Заказать",
+    o_note="Эта оправа продана. Мы можем заказать её у поставщика.",
+    o_hold="Мы уточним у поставщика, можно ли заказать модель, и перезвоним со сроком и ценой. Заявка ни к чему не обязывает.",
+    o_ok="Заявка получена. Уточним у поставщика и перезвоним в рабочее время.",
 )
 
 # Prevodi vrednosti iz CRM-a (upisane na srpskom) za strane jezike.
