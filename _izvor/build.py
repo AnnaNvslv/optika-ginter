@@ -976,8 +976,9 @@ def build_brand(lang, bslug, fr):
     d, v, up = nested_vars(lang, 2, path)
     b = fr[0]["bname"]; sun = brand_is_sun(fr); n = len(fr)
     fmt = dict(b=H.escape(b), n=plural(lang, n), num=n, range=price_range(fr, lang))
-    title = t["b_title_sun" if sun else "b_title_opt"].format(**fmt)
-    desc = t["b_desc"].format(**fmt)
+    raw = dict(fmt, b=b)  # title/description: običan tekst, escape se radi pri umetanju
+    title = t["b_title_sun" if sun else "b_title_opt"].format(**raw)
+    desc = t["b_desc"].format(**raw)
     url = f"{DOMAIN}{PATH[lang]}{path}/"
     cr = [(t["crumb_home"], up), (t["crumb_cat"], "../"), (b, None)]
     cards = "".join(fcard(f, lang, f'{f["slug"]}/') for f in fr)
@@ -994,7 +995,7 @@ def build_brand(lang, bslug, fr):
 {ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, url)]),
     {"@context": "https://schema.org", "@type": "ItemList", "name": re.sub(r"<[^>]+>", "", title.split(" | ")[0]),
      "itemListElement": [{"@type": "ListItem", "position": i, "url": url + f["slug"] + "/"} for i, f in enumerate(fr, 1)]})}"""
-    v.update({"SUB_TITLE": title, "SUB_DESC": desc, "BODY": body, "SUB_SCRIPT": ST_JS})
+    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ST_JS})
     v["SUB_SEO"] = sub_seo(lang, path, title, desc, img_url=fr[0]["photos"][0] if fr[0]["photos"] else None)
     return render(SUB_TPL, v)
 
@@ -1047,7 +1048,7 @@ def build_frame(lang, f, fr):
 </div></section>
 {more_html}
 {ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, DOMAIN + PATH[lang] + 'okviri/' + f['bslug'] + '/'), (m, url)]), frame_schema(f, lang, url, kind))}"""
-    v.update({"SUB_TITLE": title, "SUB_DESC": desc, "BODY": body, "SUB_SCRIPT": ""})
+    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ""})
     v["SUB_SEO"] = sub_seo(lang, path, title, desc, img_url=ph[0] if ph else None)
     return render(SUB_TPL, v)
 
