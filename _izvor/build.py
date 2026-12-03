@@ -5,6 +5,7 @@ from catalog_content import CAT, PRIV, VALUE_DICT
 from kontaktna_content import KS, KS_LENSES, KS_SLUG, KS_DRAFT, KS_PREVIEW, E404, sph_values
 from stellest_content import ST, st_prices, ST_PRICE
 from varilux_content import VX, vx_prices
+from info_content import INFO, INFO_SLUGS
 from frames_seo_content import FS, BRAND_NAME, plural
 
 DOMAIN = "https://optikaginter.rs"
@@ -38,7 +39,7 @@ CAT_JS = open(f"{BASE}/catalog.js", encoding="utf-8").read()
 # a rezervaciju šalje Edge funkciji reserve-frame (sajt nema pristup bazi).
 SUPA_URL = "https://flxewreibnkyfoccfjtg.supabase.co"
 SUPA_KEY = "sb_publishable_GtVx_U91nCREZ-fq4yfLLw_NLsvQYGQ"
-SUB_PAGES = ["okviri", "privatnost", "stellest", "progresivne-naocare", KS_SLUG, KS_PREVIEW]
+SUB_PAGES = ["okviri", "privatnost", "stellest", "progresivne-naocare", KS_SLUG, KS_PREVIEW] + INFO_SLUGS
 HIDDEN = {KS_PREVIEW}  # noindex, bez sitemap-a i linkova
 CL_BRANDS = {"Alcon", "Bausch + Lomb", "Johnson & Johnson", "CooperVision"}  # pločice → /kontaktna-sociva/
 fav = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{P["logo-og"]["vb"]}"><path d="{P["logo-og"]["d"]}"/></svg>'
@@ -122,12 +123,12 @@ def lang_switch(lang, root, slug=""):
 
 # Meni «Usluge» — padajući na desktopu, podstavke u mobilnom meniju
 SVC_SUB = {
-    "sr": [("KS_URL", None, "porudžbina sočiva"), ("VX_URL", "Varilux", "progresivna sočiva"), ("STELLEST_URL", "Stellest", "kontrola miopije kod dece")],
-    "hu": [("KS_URL", None, "lencserendelés"), ("VX_URL", "Varilux", "progresszív lencsék"), ("STELLEST_URL", "Stellest", "myopia-kontroll gyerekeknek")],
-    "en": [("KS_URL", None, "ordering"), ("VX_URL", "Varilux", "progressive lenses"), ("STELLEST_URL", "Stellest", "myopia control for children")],
-    "ru": [("KS_URL", None, "заказ линз"), ("VX_URL", "Varilux", "прогрессивные линзы"), ("STELLEST_URL", "Stellest", "контроль миопии у детей")],
+    "sr": [("KS_URL", None, "porudžbina sočiva"), ("VX_URL", "Varilux", "progresivna sočiva"), ("STELLEST_URL", "Stellest", "kontrola miopije kod dece"), ("KIDS_URL", INFO["decije-naocare"]["sr"]["nav"], INFO["decije-naocare"]["sr"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["sr"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["sr"]["nav_sub"])],
+    "hu": [("KS_URL", None, "lencserendelés"), ("VX_URL", "Varilux", "progresszív lencsék"), ("STELLEST_URL", "Stellest", "myopia-kontroll gyerekeknek"), ("KIDS_URL", INFO["decije-naocare"]["hu"]["nav"], INFO["decije-naocare"]["hu"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["hu"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["hu"]["nav_sub"])],
+    "en": [("KS_URL", None, "ordering"), ("VX_URL", "Varilux", "progressive lenses"), ("STELLEST_URL", "Stellest", "myopia control for children"), ("KIDS_URL", INFO["decije-naocare"]["en"]["nav"], INFO["decije-naocare"]["en"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["en"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["en"]["nav_sub"])],
+    "ru": [("KS_URL", None, "заказ линз"), ("VX_URL", "Varilux", "прогрессивные линзы"), ("STELLEST_URL", "Stellest", "контроль миопии у детей"), ("KIDS_URL", INFO["decije-naocare"]["ru"]["nav"], INFO["decije-naocare"]["ru"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["ru"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["ru"]["nav_sub"])],
 }
-SVC_SLUG = {"KS_URL": KS_SLUG, "VX_URL": "progresivne-naocare", "STELLEST_URL": "stellest"}
+SVC_SLUG = {"KS_URL": KS_SLUG, "VX_URL": "progresivne-naocare", "STELLEST_URL": "stellest", "KIDS_URL": "decije-naocare", "SUN_URL": "suncane-naocare-sa-dioptrijom"}
 
 def svc_nav(lang, v, home, slug=""):
     items = [(v[k], name or v["ks_nav"], sub, SVC_SLUG[k] == slug) for k, name, sub in SVC_SUB[lang]]
@@ -188,7 +189,7 @@ def build(lang):
         **asset_vars(root), "ROOT": root, "HOME": root or "./", "FRAMES_URL": "okviri/", "PRIVACY_URL": "privatnost/",
         "HEAD_SEO": head_seo(lang, d), "SCHEMA": schema(lang, d), "FAQ_SCHEMA": faq_schema(d),
         "LANG_SWITCH": lang_switch(lang, root),
-        "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
+        "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "KIDS_URL": "decije-naocare/", "SUN_URL": "suncane-naocare-sa-dioptrijom/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
         "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
         "LENSES": "".join(brand_tile(b, root, KS_SLUG + "/" if b in CL_BRANDS else None) for b in LENSES),
         "alt_salon": ALT[lang][0], "H1": d["title"].split(" | ")[0],
@@ -743,6 +744,64 @@ body{{ background:var(--black); color:var(--white); display:flex; flex-direction
 </html>
 """
 
+def info_vals(lang):
+    """Brojke za info stranice iz kataloga (dečiji okviri na stanju)."""
+    kids = [f for fr in (FR_BRANDS or {}).values() for f in fr if f.get("gender") == "deciji" and not f.get("is_sold")]
+    mn = min((f["final"] for f in kids), default=3900)
+    sep = {"sr": ".", "hu": " ", "en": ",", "ru": " "}[lang]
+    n = lambda x: f"{x:,.0f}".replace(",", sep)
+    brands = sorted({f["bname"] for f in kids})
+    return {"kids_min": n(mn), "kids_full": n(mn + 2000), "kids_brands": ", ".join(brands) or "—"}
+
+def info_page(lang, slug, d, v, root):
+    t = {k: (x.format(**info_vals(lang)) if isinstance(x, str) else x) for k, x in INFO[slug][lang].items()}
+    F = lambda x: x.format(**info_vals(lang))
+    tel = f"tel:{PHONE_TEL}"
+    more = "../okviri/?pol=deciji" if slug == "decije-naocare" else "../okviri/"
+    link = "../stellest/" if slug == "decije-naocare" else "../progresivne-naocare/"
+    btns = (f'<div class="st-btns"><a href="{tel}" class="btn dark"><span>{t["btn_call"]}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a>'
+            f'<a href="{more}" class="btn"><span>{t["btn_more"]}</span></a></div>')
+    pts = "".join(f'<div class="st-tip"><span class="why-mark"></span><h3>{a}</h3><p>{F(b)}</p></div>' for a, b in t["pts"])
+    prices = "".join(f'<div class="why-item"><span class="why-mark dash"></span><h3>{a}</h3><p>{F(b)}</p></div>' for a, b in t["prices"])
+    faq_l = [(q, F(a)) for q, a in t["faq"]]
+    faq = "\n".join(f'<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">{q}</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">{a}</div></div></div>' for q, a in faq_l)
+    url = f"{DOMAIN}{PATH[lang]}{slug}/"
+    plain = lambda x: re.sub(r"<[^>]+>", "", x)
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": plain(t["h1"]), "description": t["desc"], "url": url,
+           "areaServed": "Novi Sad",
+           "provider": {"@type": "Optician", "name": "Optika Ginter", "url": DOMAIN + "/", "telephone": PHONE_TEL,
+                        "address": {"@type": "PostalAddress", "streetAddress": ADDRESS, "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}}}
+    fq = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_l]}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": DOMAIN + PATH[lang]},
+        {"@type": "ListItem", "position": 2, "name": t["nav"], "item": url}]}
+    schema_js = "\n".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in (svc, fq, crumbs))
+    body = f"""<section class="sub-top"><div class="wrap">
+  <span class="kicker">{t['kicker']}</span>
+  <h1 class="h-sec">{t['h1']}</h1>
+  <span class="sub-rule"></span>
+  <p class="lead" style="max-width:720px">{t['lead']}</p>
+  {btns}
+</div></section>
+<section><div class="wrap">
+  <span class="kicker">{t['pts_kicker']}</span><h2 class="h-sec">{t['pts_h']}</h2>
+  <div class="st-tips">{pts}</div>
+</div></section>
+<section class="st-panel"><div class="wrap">
+  <span class="kicker">{t['price_kicker']}</span><h2 class="h-sec">{t['price_h']}</h2>
+  <div class="why-grid" style="margin-top:48px">{prices}</div>
+  <p class="ks-pay-note">{t['price_note']}</p>
+  <p style="margin-top:20px"><a class="link-gold" href="{link}">{t['link_txt']}</a></p>
+</div></section>
+<section class="st-faq"><div class="wrap" style="max-width:1000px">
+  <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
+  <div class="accordion">{faq}</div>
+</div></section>
+{schema_js}"""
+    v.update({"SUB_TITLE": t["title"], "SUB_DESC": t["desc"], "BODY": body, "SUB_SCRIPT": ST_JS,
+              "SUB_CSS_LINK": v["SUB_CSS_LINK"] + "\n" + ST_CSS + "\n" + KS_CSS})
+
 def build_sub(lang, slug):
     d, v = base_vars(lang)
     root = ROOT[lang] + "../"          # od /okviri/ ili /ru/okviri/ do korena sajta
@@ -751,6 +810,8 @@ def build_sub(lang, slug):
               "STELLEST_URL": "../stellest/" if slug != "stellest" else "./",
               "VX_URL": "../progresivne-naocare/" if slug != "progresivne-naocare" else "./",
               "KS_URL": f"../{KS_SLUG}/" if slug != KS_SLUG else "./",
+              "KIDS_URL": "../decije-naocare/" if slug != "decije-naocare" else "./",
+              "SUN_URL": "../suncane-naocare-sa-dioptrijom/" if slug != "suncane-naocare-sa-dioptrijom" else "./",
               "FRAMES_ACTIVE": ' class="active" aria-current="page"' if slug == "okviri" else "",
               "LANG_SWITCH": lang_switch(lang, root, slug)})
     if slug == "okviri":
@@ -789,6 +850,8 @@ def build_sub(lang, slug):
         stellest_page(lang, d, v, root)
     elif slug == "progresivne-naocare":
         vx_page(lang, d, v, root)
+    elif slug in INFO_SLUGS:
+        info_page(lang, slug, d, v, root)
     elif slug in (KS_SLUG, KS_PREVIEW):
         ks_page(lang, d, v, root, preview=slug == KS_PREVIEW)
     else:
@@ -943,6 +1006,7 @@ def nested_vars(lang, depth, path):
     v.update({**asset_vars(root), "ROOT": root, "HOME": up, "FRAMES_URL": up + "okviri/",
               "PRIVACY_URL": up + "privatnost/", "STELLEST_URL": up + "stellest/",
               "VX_URL": up + "progresivne-naocare/", "KS_URL": f"{up}{KS_SLUG}/",
+              "KIDS_URL": up + "decije-naocare/", "SUN_URL": up + "suncane-naocare-sa-dioptrijom/",
               "FRAMES_ACTIVE": ' class="active"', "LANG_SWITCH": lang_switch(lang, root, path)})
     svc_nav(lang, v, up)
     v["SUB_CSS_LINK"] = v["SUB_CSS_LINK"] + "\n" + ST_CSS
@@ -1167,7 +1231,7 @@ import datetime
 TODAY = datetime.date.today().isoformat()
 FRAME_PATHS = write_frame_pages()
 FEED_N = write_feed()
-urls = "\n".join(f"  <url><loc>{DOMAIN}{PATH[l]}{s}</loc><lastmod>{TODAY}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{PATH[a]}{s}"/>' for a in LANGS) + "</url>" for s in ["", "okviri/", "progresivne-naocare/", "stellest/", KS_SLUG + "/", "privatnost/"] + FRAME_PATHS for l in LANGS)
+urls = "\n".join(f"  <url><loc>{DOMAIN}{PATH[l]}{s}</loc><lastmod>{TODAY}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{PATH[a]}{s}"/>' for a in LANGS) + "</url>" for s in ["", "okviri/", "progresivne-naocare/", "stellest/", KS_SLUG + "/", "privatnost/"] + [s + "/" for s in INFO_SLUGS] + FRAME_PATHS for l in LANGS)
 open(OUT + "/sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n')
 open(OUT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 print(f"ok — okviri: {FR_SRC}, brendova {len(FR_BRANDS)}, modela {sum(len(x) for x in FR_BRANDS.values())}, stranica modela/brendova {len(FRAME_PATHS) * len(LANGS)}, feed {FEED_N}")
