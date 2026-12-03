@@ -1092,40 +1092,54 @@ def write_frame_pages():
 
 STORE_CODE = "GINTER1"  # mora da se poklapa sa "Store code" u Google Business Profile
 
+FEED_TXT = {
+    "sr": {"sun": "sunčane naočare", "opt": "okvir za naočare", "pt_sun": "Sunčane naočare", "pt_opt": "Okviri za naočare",
+           "title": "Optika Ginter — okviri i sunčane naočare", "desc": "Katalog Optike Ginter, Novi Sad"},
+    "en": {"sun": "sunglasses", "opt": "eyeglass frame", "pt_sun": "Sunglasses", "pt_opt": "Eyeglass frames",
+           "title": "Optika Ginter — frames and sunglasses", "desc": "Optika Ginter catalogue, Novi Sad"},
+}
+FEED_FILES = {"sr": "products.xml", "en": "products-en.xml"}
+
 def write_feed():
-    """Google Merchant Center: besplatni oglasi — /products.xml (RSS 2.0, srpski, RSD)."""
+    """Google Merchant Center: besplatni oglasi — /products.xml (sr) i /products-en.xml (en; Merchant Center ne nudi srpski)."""
     if not FR_BRANDS: return 0
     X = lambda s: H.escape(str(s), quote=False)
-    items = []
-    for bs, fr in sorted(FR_BRANDS.items()):
-        for f in fr:
-            if not f["photos"]: continue  # Google odbija proizvode bez slike
-            if f["is_sold"]: continue      # u feed-u samo okviri na stanju
-            sun = f.get("category") == "suncani"
-            url = f"{DOMAIN}/okviri/{bs}/{f['slug']}/"
-            title = f"{f['bname']} {f['model']} — {'sunčane naočare' if sun else 'okvir za naočare'}"
-            g = {"zenski": "female", "muski": "male"}.get(f.get("gender"), "unisex")
-            parts = [f"<g:id>{X(f.get('code') or f['id'][:8])}-{f['id'][:6]}</g:id>", f"<title>{X(title)}</title>",
-                     f"<description>{X(frame_text(f, 'sr') or title)}</description>", f"<link>{url}</link>",
-                     f"<g:availability>in_stock</g:availability>", f"<g:condition>new</g:condition>",
-                     f"<g:price>{f['price']:.0f} RSD</g:price>", f"<g:brand>{X(f['bname'])}</g:brand>",
-                     "<g:identifier_exists>no</g:identifier_exists>",
-                     f"<g:google_product_category>{X('Apparel & Accessories > Clothing Accessories > Sunglasses' if sun else 'Health & Beauty > Personal Care > Vision Care > Eyeglasses')}</g:google_product_category>",
-                     f"<g:product_type>{X(('Sunčane naočare' if sun else 'Okviri za naočare') + ' > ' + f['bname'])}</g:product_type>",
-                     f"<g:gender>{g}</g:gender>", f"<g:age_group>{'kids' if f.get('gender') == 'deciji' else 'adult'}</g:age_group>"]
-            if f["is_sale"]: parts.append(f"<g:sale_price>{f['sale_price']:.0f} RSD</g:sale_price>")
-            if f["photos"]:
+    fid = lambda f: f"{X(f.get('code') or f['id'][:8])}-{f['id'][:6]}"
+    n = 0
+    for lang, fname in FEED_FILES.items():
+        T = FEED_TXT[lang]; items = []
+        for bs, fr in sorted(FR_BRANDS.items()):
+            for f in fr:
+                if not f["photos"]: continue  # Google odbija proizvode bez slike
+                sun = f.get("category") == "suncani"
+                url = f"{DOMAIN}{PATH[lang]}okviri/{bs}/{f['slug']}/"
+                title = f"{f['bname']} {f['model']} — {T['sun'] if sun else T['opt']}"
+                g = {"zenski": "female", "muski": "male"}.get(f.get("gender"), "unisex")
+                parts = [f"<g:id>{fid(f)}</g:id>", f"<title>{X(title)}</title>",
+                         f"<description>{X(frame_text(f, lang) or title)}</description>", f"<link>{url}</link>",
+                         "<g:availability>in_stock</g:availability>", "<g:condition>new</g:condition>",
+                         f"<g:price>{f['price']:.0f} RSD</g:price>", f"<g:brand>{X(f['bname'])}</g:brand>",
+                         "<g:identifier_exists>no</g:identifier_exists>",
+                         f"<g:google_product_category>{X('Apparel & Accessories > Clothing Accessories > Sunglasses' if sun else 'Health & Beauty > Personal Care > Vision Care > Eyeglasses')}</g:google_product_category>",
+                         f"<g:product_type>{X((T['pt_sun'] if sun else T['pt_opt']) + ' > ' + f['bname'])}</g:product_type>",
+                         f"<g:gender>{g}</g:gender>", f"<g:age_group>{'kids' if f.get('gender') == 'deciji' else 'adult'}</g:age_group>"]
+                if f["is_sale"]: parts.append(f"<g:sale_price>{f['sale_price']:.0f} RSD</g:sale_price>")
                 parts.append(f"<g:image_link>{X(f['photos'][0])}</g:image_link>")
                 parts += [f"<g:additional_image_link>{X(p)}</g:additional_image_link>" for p in f["photos"][1:10]]
-            if f.get("color"): parts.append(f"<g:color>{X(f['color'])}</g:color>")
-            if f.get("material"): parts.append(f"<g:material>{X(f['material'])}</g:material>")
-            items.append("<item>" + "".join(parts) + "</item>")
+                if f.get("color"): parts.append(f"<g:color>{X(tv_py(f['color'], lang))}</g:color>")
+                if f.get("material"): parts.append(f"<g:material>{X(tv_py(f['material'], lang))}</g:material>")
+                items.append("<item>" + "".join(parts) + "</item>")
+        open(OUT + "/" + fname, "w", encoding="utf-8").write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n'
+            f"<title>{X(T['title'])}</title><link>{DOMAIN}{PATH[lang]}</link><description>{X(T['desc'])}</description>\n"
+            + "\n".join(items) + "\n</channel></rss>\n")
+        n = len(items)
     # Lokalni inventar (besplatni lokalni oglasi — kupovina u salonu, bez online plaćanja)
     loc = []
     for bs, fr in sorted(FR_BRANDS.items()):
         for f in fr:
-            if not f["photos"] or f["is_sold"]: continue
-            lp = [f"<g:id>{X(f.get('code') or f['id'][:8])}-{f['id'][:6]}</g:id>", f"<g:store_code>{STORE_CODE}</g:store_code>",
+            if not f["photos"]: continue
+            lp = [f"<g:id>{fid(f)}</g:id>", f"<g:store_code>{STORE_CODE}</g:store_code>",
                   "<g:availability>in_stock</g:availability>", f"<g:price>{f['price']:.0f} RSD</g:price>"]
             if f["is_sale"]: lp.append(f"<g:sale_price>{f['sale_price']:.0f} RSD</g:sale_price>")
             loc.append("<item>" + "".join(lp) + "</item>")
@@ -1133,11 +1147,7 @@ def write_feed():
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n'
         f"<title>Optika Ginter — lokalni inventar</title><link>{DOMAIN}/</link><description>Dostupno u salonu, Trg Republike 25, Novi Sad</description>\n"
         + "\n".join(loc) + "\n</channel></rss>\n")
-    open(OUT + "/products.xml", "w", encoding="utf-8").write(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n'
-        f"<title>Optika Ginter — okviri i sunčane naočare</title><link>{DOMAIN}/</link><description>Katalog Optike Ginter, Novi Sad</description>\n"
-        + "\n".join(items) + "\n</channel></rss>\n")
-    return len(items)
+    return n
 
 os.makedirs(OUT + "/assets", exist_ok=True)
 open(OUT + "/assets/site.css", "w", encoding="utf-8").write(SITE_CSS + "\n")
