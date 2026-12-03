@@ -1091,6 +1091,7 @@ def write_feed():
     items = []
     for bs, fr in sorted(FR_BRANDS.items()):
         for f in fr:
+            if not f["photos"]: continue  # Google odbija proizvode bez slike
             sun = f.get("category") == "suncani"
             url = f"{DOMAIN}/okviri/{bs}/{f['slug']}/"
             title = f"{f['bname']} {f['model']} — {'sunčane naočare' if sun else 'okvir za naočare'}"
