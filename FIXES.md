@@ -1,10 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
 ## 2026-12-04 — plašna «Deca» na dečijim okvirima (Ana)
-- Katalog `/okviri/`: na fotografiji dečijeg okvira (`gender = deciji`) gore levo zlatna plašna «Deca / Gyerek / Kids / Дети» (iznad «Novo»); ostaje i kod prodatih
-- Kartica okvira: ista plašna na fotografiji + kicker «Optički okvir · Deca»
-- Statičke stranice brendova/modela: plašna na sličicama i «· Deca» u kickeru stranice modela
-- `l_kids` u catalog_content.py, `.flabel-kids` u catalog.css; ASSET_V 22 → 23
+- Zlatna plašna «Deca / Gyerek / Kids / Дети» za `gender = deciji` — NE na fotografiji (prekrivala je okvir), već desno u tekstu ispod fotografije, pored naziva brenda (katalog `/okviri/`, stranice brendova); ostaje i kod prodatih
+- Kartica okvira i stranica modela: plašna desno gore u bloku sa tekstom + kicker «Optički okvir · Deca»
+- `kidsTag()` u catalog.js, `l_kids` u catalog_content.py, `.flabel-kids` (float desno) u catalog.css; ASSET_V 22 → 24
 
 ## 2026-12-04 — «Dečije naočare»: okviri na stanju, nove cene i tekstovi (Ana)
 - Novi blok «Dečiji okviri u salonu»: do 8 dečijih okvira na stanju (brendovi naizmenično) sa linkovima na stranice modela + «Svi dečiji okviri (N)» (`kids_frames_section` u build.py)
