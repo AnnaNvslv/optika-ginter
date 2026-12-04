@@ -33,12 +33,14 @@ const label = f => !isSale(f) ? '' :
 const today = new Date().toISOString().slice(0, 10);
 const isNew = f => !!f.new_until && f.new_until >= today;
 const labelsHtml = f => {
-  // gore: «Novo»; dole levo: «Antivandal»; dole desno: akcija / ucenjeno — da ne prekrivaju okvir
+  // gore: «Deca» + «Novo»; dole levo: «Antivandal»; dole desno: akcija / ucenjeno — da ne prekrivaju okvir
   const lab = label(f);
-  const top = isNew(f) ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : '';
+  const kids = f.gender === 'deciji' ? `<span class="flabel flabel-kids">${esc(T.l_kids)}</span>` : '';
+  const nw = isNew(f) && !f.is_sold ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : '';
+  const top = kids || nw ? `<span class="flabels">${kids}${nw}</span>` : '';
   const av = f.is_antivandal ? `<span class="flabel flabel-av">${esc(T.l_antivandal)}</span>` : '';
   const sale = lab && !f.is_sold ? `<span class="flabel flabel-sale">${esc(lab)}</span>` : '';
-  if (f.is_sold) return `<span class="flabels-b"><span class="flabel flabel-sold">${esc(T.l_sold)}</span></span>`;
+  if (f.is_sold) return top + `<span class="flabels-b"><span class="flabel flabel-sold">${esc(T.l_sold)}</span></span>`;
   return top + (av || sale ? `<span class="flabels-b">${av}${sale}</span>` : '');
 };
 // Redosled: «Preporučeno» = sort_order iz CRM-a (pravila merčandajzinga), ostalo bira kupac
@@ -225,7 +227,7 @@ function openFrame(id, push = true){
   if (!f) return;
   const photos = (f.photos || []).filter(Boolean);
   const desc = f['desc_' + L] || f.desc_sr || '';
-  const kind = f.category === 'suncani' ? T.l_sun : T.l_optical;
+  const kind = (f.category === 'suncani' ? T.l_sun : T.l_optical) + (f.gender === 'deciji' ? ' · ' + T.l_kids : '');
   fmBody.innerHTML = `
     <div class="fm-grid">
       <div>

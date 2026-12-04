@@ -12,7 +12,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "22"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "23"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -1002,6 +1002,7 @@ def fcard(f, lang, href):
     ph = f["photos"][0] if f["photos"] else ""
     alt = H.escape(f"{f['bname']} {f['model']}")
     img = f'<img src="{H.escape(ph)}" alt="{alt}" loading="lazy" width="400" height="300">' if ph else ""
+    if f.get("gender") == "deciji": img += f'<span class="flabels"><span class="flabel flabel-kids">{H.escape(CAT[lang]["l_kids"])}</span></span>'
     if f.get("is_sold"): img += f'<span class="flabels-b"><span class="flabel flabel-sold">{H.escape(CAT[lang]["l_sold"])}</span></span>'
     clip = " · " + H.escape(CAT[lang]["l_clip"]) if f.get("has_clip_on") and CAT[lang].get("l_clip") else ""
     return (f'<a class="fcard{" fcard-sold" if f.get("is_sold") else ""}" href="{href}"><span class="fcard-ph">{img}</span><span class="fcard-txt">'
@@ -1128,7 +1129,7 @@ def build_frame(lang, f, fr):
   <div class="fp-grid">
     <div class="fp-photos">{photos}</div>
     <div class="fp-info">
-      <span class="kicker">{H.escape(T['l_sun'] if sun else T['l_optical'])}{' · ' + H.escape(T['l_sold']) if sold else (' · ' + t['s_new'] if new else '')}</span>
+      <span class="kicker">{H.escape(T['l_sun'] if sun else T['l_optical'])}{' · ' + H.escape(T['l_kids']) if f.get('gender') == 'deciji' else ''}{' · ' + H.escape(T['l_sold']) if sold else (' · ' + t['s_new'] if new else '')}</span>
       <h1 class="fp-h">{H.escape(b)}<span class="fm-model">{H.escape(m)}</span></h1>
       <span class="price fp-price">{price_html(f, lang)}</span>
       {f'<p class="fm-desc">{H.escape(frame_text(f, lang))}</p>' if frame_text(f, lang) else ''}
