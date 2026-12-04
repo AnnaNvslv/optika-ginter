@@ -1,5 +1,10 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-04 — «Dečije naočare»: okviri na stanju, nove cene i tekstovi (Ana)
+- Novi blok «Dečiji okviri u salonu»: do 8 dečijih okvira na stanju (brendovi naizmenično) sa linkovima na stranice modela + «Svi dečiji okviri (N)» (`kids_frames_section` u build.py)
+- Cene: stakla bez slojeva od 2.000 / sa antirefleksnim slojem od 3.200 RSD par; složena korekcija (cilindar > 2,00 D) od 2.400 RSD po staklu; izrada od 1 dana. Bez naziva brendova stakala (osim Stellest)
+- Za decu: naočare po receptu dečijeg oftalmologa (bez «besplatno određivanje dioptrije» na ovoj stranici); stakla po receptu 3–14 radnih dana; popravke besplatne, ako ne može — porudžbina okvira i premeštanje stakala; uklonjena «kompletne naočare od …» i nabrajanje brendova okvira
+
 ## 2026-12-03 — prodati okviri: «nema na stanju — moguće poručiti»; lager iz programa
 - Prodati, a objavljeni okviri više ne nestaju: u katalogu uvek na kraju (i posle sortiranja po ceni), bleđa fotografija, oznaka «Nema na stanju — moguće poručiti»; u kartici forma «Porudžbina» / dugme «Poručite» (tekstovi `l_sold`, `o_*` u catalog_content.py, 4 jezika)
 - Edge funkcija `reserve-frame` (v3): za prodat okvir upisuje `frame_reservations.kind = 'porudzbina'` i šalje u Telegram «PORUDŽBINA PRODATOG OKVIRA»

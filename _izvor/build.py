@@ -753,6 +753,31 @@ def info_vals(lang):
     brands = sorted({f["bname"] for f in kids})
     return {"kids_min": n(mn), "kids_full": n(mn + 2000), "kids_brands": ", ".join(brands) or "—"}
 
+KIDS_H = {"sr": ("Na stanju", "Dečiji okviri <em>u salonu</em>", "Svi dečiji okviri ({n}) →"),
+          "hu": ("Raktáron", "Gyerekkeretek <em>az üzletben</em>", "Összes gyerekkeret ({n}) →"),
+          "en": ("In stock", "Children's frames <em>in our shop</em>", "All children's frames ({n}) →"),
+          "ru": ("В наличии", "Детские оправы <em>в салоне</em>", "Все детские оправы ({n}) →")}
+
+def kids_frames_section(lang):
+    """Dečiji okviri na stanju (iz kataloga) — linkovi na stranice modela; najnoviji prvi, do 8."""
+    kids = [f for fr in FR_BRANDS.values() for f in fr if f.get("gender") == "deciji" and not f["is_sold"]]
+    if not kids: return ""
+    kids.sort(key=lambda f: (str(f.get("created_at") or ""), f["id"]), reverse=True)
+    by = {}
+    for f in kids: by.setdefault(f["bslug"], []).append(f)
+    pick, i = [], 0   # brendovi naizmenično, da ne bude 8 istih
+    while len(pick) < min(8, len(kids)):
+        for b in sorted(by):
+            if i < len(by[b]) and len(pick) < 8: pick.append(by[b][i])
+        i += 1
+    k, h, more = KIDS_H[lang]
+    cards = "".join(fcard(f, lang, f'../okviri/{f["bslug"]}/{f["slug"]}/') for f in pick)
+    return f"""<section><div class="wrap">
+  <span class="kicker">{k}</span><h2 class="h-sec">{h}</h2>
+  <div class="cat-grid" style="margin-top:40px">{cards}</div>
+  <p class="fp-all"><a class="link-gold" href="../okviri/?pol=deciji">{more.format(n=len(kids))}</a></p>
+</div></section>"""
+
 def info_page(lang, slug, d, v, root):
     t = {k: (x.format(**info_vals(lang)) if isinstance(x, str) else x) for k, x in INFO[slug][lang].items()}
     F = lambda x: x.format(**info_vals(lang))
@@ -788,10 +813,11 @@ def info_page(lang, slug, d, v, root):
   <span class="kicker">{t['pts_kicker']}</span><h2 class="h-sec">{t['pts_h']}</h2>
   <div class="st-tips">{pts}</div>
 </div></section>
+{kids_frames_section(lang) if slug == "decije-naocare" else ""}
 <section class="st-panel"><div class="wrap">
   <span class="kicker">{t['price_kicker']}</span><h2 class="h-sec">{t['price_h']}</h2>
   <div class="why-grid" style="margin-top:48px">{prices}</div>
-  <p class="ks-pay-note">{t['price_note']}</p>
+  {f'<p class="ks-pay-note">{t["price_note"]}</p>' if t['price_note'] else ''}
   <p style="margin-top:20px"><a class="link-gold" href="{link}">{t['link_txt']}</a></p>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
