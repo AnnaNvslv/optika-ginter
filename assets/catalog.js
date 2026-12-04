@@ -32,12 +32,12 @@ const label = f => !isSale(f) ? '' :
 // «Novo» — do datuma new_until (postavlja se u CRM-u, podrazumevano 30 dana)
 const today = new Date().toISOString().slice(0, 10);
 const isNew = f => !!f.new_until && f.new_until >= today;
+// «Deca» — u tekstu ispod fotografije (desno), da ne prekriva okvir
+const kidsTag = f => f.gender === 'deciji' ? `<span class="flabel flabel-kids">${esc(T.l_kids)}</span>` : '';
 const labelsHtml = f => {
-  // gore: «Deca» + «Novo»; dole levo: «Antivandal»; dole desno: akcija / ucenjeno — da ne prekrivaju okvir
+  // gore: «Novo»; dole levo: «Antivandal»; dole desno: akcija / ucenjeno — da ne prekrivaju okvir
   const lab = label(f);
-  const kids = f.gender === 'deciji' ? `<span class="flabel flabel-kids">${esc(T.l_kids)}</span>` : '';
-  const nw = isNew(f) && !f.is_sold ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : '';
-  const top = kids || nw ? `<span class="flabels">${kids}${nw}</span>` : '';
+  const top = isNew(f) && !f.is_sold ? `<span class="flabel flabel-new">${esc(T.l_new)}</span>` : '';
   const av = f.is_antivandal ? `<span class="flabel flabel-av">${esc(T.l_antivandal)}</span>` : '';
   const sale = lab && !f.is_sold ? `<span class="flabel flabel-sale">${esc(lab)}</span>` : '';
   if (f.is_sold) return top + `<span class="flabels-b"><span class="flabel flabel-sold">${esc(T.l_sold)}</span></span>`;
@@ -130,7 +130,7 @@ function render(){
     const ph = f.photos && f.photos[0];
     return `<button type="button" class="fcard${f.is_sold ? ' fcard-sold' : ''}" data-id="${esc(f.id)}">
       <span class="fcard-ph">${ph ? `<img src="${esc(ph)}" alt="${esc(f.brand + ' ' + f.model)}" loading="lazy" crossorigin="anonymous">` : ''}${labelsHtml(f)}</span>
-      <span class="fcard-txt">
+      <span class="fcard-txt">${kidsTag(f)}
         <span class="fcard-brand">${esc(f.brand)}</span>
         <span class="fcard-model">${esc(f.model)}${f.has_clip_on ? ' · ' + esc(T.l_clip) : ''}</span>
         <span class="price">${priceHtml(f)}</span>
@@ -235,7 +235,7 @@ function openFrame(id, push = true){
         ${photos.length > 1 ? `<div class="fm-thumbs">${photos.map((p, i) => `<button type="button" data-i="${i}" aria-current="${i === 0}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
       </div>
       <div>
-        <span class="kicker" style="margin-bottom:0">${esc(kind)}</span>
+        ${kidsTag(f)}<span class="kicker" style="margin-bottom:0">${esc(kind)}</span>
         <h2 id="fmTitle">${esc(f.brand)}<span class="fm-model">${esc(f.model)}</span></h2>
         <span class="price">${priceHtml(f)}</span>
         ${desc ? `<p class="fm-desc">${esc(desc)}</p>` : ''}
