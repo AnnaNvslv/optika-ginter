@@ -12,7 +12,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "24"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "25"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -986,6 +986,66 @@ def prep_frames(rows):
 
 FR_ROWS, FR_SRC = load_frames()
 FR_BRANDS = prep_frames(FR_ROWS) if FR_ROWS else {}
+
+# ── Sličice za katalog (/img/k/<id okvira>/<ime fajla>-480.webp i -960.webp) ─────────────
+# Pregled u katalogu ranije se smanjivao u pregledaču (canvas) — mutno ili zrnasto. Sada se
+# prva fotografija svakog okvira jednom smanjuje ovde (Lanczos + blago izoštravanje, WebP)
+# i čuva u repozitorijumu; pregledač bira veličinu po ekranu (srcset). Postojeće se ne prave
+# ponovo; nova fotografija u CRM-u = novo ime fajla = nova sličica. Otvorena kartica — original.
+# catalog.js pravi istu putanju (thumbSrc); dok sličica ne postoji — original (onerror).
+THUMB_W = (480, 960)
+THUMB_DIR = OUT + "/img/k"
+
+def thumb_path(fid, url, w):
+    name = re.sub(r"\.[a-z0-9]+$", "", url.rsplit("/", 1)[-1].split("?")[0], flags=re.I)
+    return f"/img/k/{fid}/{name}-{w}.webp"
+
+def make_thumbs(brands, live):
+    try:
+        from PIL import Image, ImageOps, ImageFilter
+    except ImportError:
+        print("upozorenje: nema Pillow — sličice se ne prave"); return
+    from concurrent.futures import ThreadPoolExecutor
+    jobs, keep = [], set()
+    for fr in brands.values():
+        for f in fr:
+            if not f["photos"]: continue
+            keep.add(f["id"])
+            outs = [OUT + thumb_path(f["id"], f["photos"][0], w) for w in THUMB_W]
+            if not all(os.path.exists(o) for o in outs): jobs.append((f["photos"][0], outs))
+    def one(job):
+        url, outs = job
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ginter-build"}), timeout=60).read()
+            im = ImageOps.exif_transpose(Image.open(__import__("io").BytesIO(data)))
+            im = im.convert("RGB")
+            for w, o in zip(THUMB_W, outs):
+                t = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+                if t is not im: t = t.filter(ImageFilter.UnsharpMask(radius=0.6, percent=45, threshold=2))
+                os.makedirs(os.path.dirname(o), exist_ok=True)
+                t.save(o, "WEBP", quality=88, method=6)
+            return 1
+        except Exception as e:
+            print(f"upozorenje: sličica {url}: {e}"); return 0
+    with ThreadPoolExecutor(8) as ex:
+        made = sum(ex.map(one, jobs))
+    removed = 0
+    if live and os.path.isdir(THUMB_DIR):  # okviri kojih više nema — brišu se njihove sličice
+        import shutil
+        for d in os.listdir(THUMB_DIR):
+            if d not in keep:
+                shutil.rmtree(os.path.join(THUMB_DIR, d)); removed += 1
+    print(f"sličice: novih {made} od {len(jobs)}, obrisano {removed}")
+
+make_thumbs(FR_BRANDS, FR_SRC == "Supabase")
+
+def thumb_attrs(f):
+    """src/srcset za karticu u listi: sličica ako postoji, inače original."""
+    ph = f["photos"][0]
+    t = [thumb_path(f["id"], ph, w) for w in THUMB_W]
+    if all(os.path.exists(OUT + x) for x in t):
+        return f'src="{t[0]}" srcset="{t[0]} 480w, {t[1]} 960w" sizes="(max-width: 760px) 94vw, 300px"'
+    return f'src="{H.escape(ph)}"'
 BRAND_PAGES = set(FR_BRANDS)
 TODAY_D = __import__("datetime").date.today().isoformat()
 
@@ -1001,7 +1061,7 @@ def price_html(f, lang):
 def fcard(f, lang, href):
     ph = f["photos"][0] if f["photos"] else ""
     alt = H.escape(f"{f['bname']} {f['model']}")
-    img = f'<img src="{H.escape(ph)}" alt="{alt}" loading="lazy" width="400" height="300">' if ph else ""
+    img = f'<img {thumb_attrs(f)} alt="{alt}" loading="lazy" width="400" height="300">' if ph else ""
     if f.get("is_sold"): img += f'<span class="flabels-b"><span class="flabel flabel-sold">{H.escape(CAT[lang]["l_sold"])}</span></span>'
     kids = f'<span class="flabel flabel-kids">{H.escape(CAT[lang]["l_kids"])}</span>' if f.get("gender") == "deciji" else ""
     clip = " · " + H.escape(CAT[lang]["l_clip"]) if f.get("has_clip_on") and CAT[lang].get("l_clip") else ""

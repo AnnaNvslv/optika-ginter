@@ -129,7 +129,7 @@ function render(){
   grid.innerHTML = rows.map(f => {
     const ph = f.photos && f.photos[0];
     return `<button type="button" class="fcard${f.is_sold ? ' fcard-sold' : ''}" data-id="${esc(f.id)}">
-      <span class="fcard-ph">${ph ? `<img src="${esc(ph)}" alt="${esc(f.brand + ' ' + f.model)}" loading="lazy" crossorigin="anonymous">` : ''}${labelsHtml(f)}</span>
+      <span class="fcard-ph">${ph ? `<img src="${esc(thumbSrc(f.id, ph, 480))}" srcset="${esc(thumbSrc(f.id, ph, 480))} 480w, ${esc(thumbSrc(f.id, ph, 960))} 960w" sizes="(max-width: 760px) 94vw, 300px" data-orig="${esc(ph)}" alt="${esc(f.brand + ' ' + f.model)}" loading="lazy">` : ''}${labelsHtml(f)}</span>
       <span class="fcard-txt">${kidsTag(f)}
         <span class="fcard-brand">${esc(f.brand)}</span>
         <span class="fcard-model">${esc(f.model)}${f.has_clip_on ? ' · ' + esc(T.l_clip) : ''}</span>
@@ -137,8 +137,13 @@ function render(){
       </span>
     </button>`;
   }).join('');
-  grid.querySelectorAll('.fcard-ph img').forEach(softThumb);
+  // sličica sa servera (build.py → /img/k/); ako je još nema (nov okvir do noćne sborke) — original, smanjen u pregledaču
+  grid.querySelectorAll('.fcard-ph img').forEach(img => img.addEventListener('error', () => {
+    if (img.dataset.fb) return; img.dataset.fb = '1';
+    img.removeAttribute('srcset'); img.crossOrigin = 'anonymous'; img.src = img.dataset.orig; softThumb(img);
+  }, { once: true }));
 }
+const thumbSrc = (id, url, w) => `/img/k/${id}/${String(url).split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i, '')}-${w}.webp`;
 
 // ── meke minijature za listu ──
 // Sličica: original se smanjuje u koracima po pola (svaki korak usrednjava piksele — nema zrna),

@@ -1,5 +1,11 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-04 — oštre sličice u katalogu (Ana: pregledi mutni/zrnasti)
+- Uzrok: pregled u listi se smanjivao u pregledaču (canvas) iz originala
+- Sada `build.py` (`make_thumbs`) za prvu fotografiju svakog okvira pravi `/img/k/<id>/<ime>-480.webp` i `-960.webp` (Lanczos + blago izoštravanje, WebP 88); postojeće se ne prave ponovo, sličice obrisanih okvira se brišu (samo kad podaci dolaze iz Supabase-a)
+- Lista u `/okviri/` (catalog.js `thumbSrc`) i statičke stranice (`thumb_attrs`): `srcset` 480w/960w; ako sličice još nema (nov okvir do noćne sborke u 04:20) — original kao ranije (`softThumb`). Otvorena kartica — originali bez promena
+- Workflow: `pip install pillow`; ASSET_V → 25
+
 ## 2026-12-04 — plašna «Deca» na dečijim okvirima (Ana)
 - Zlatna plašna «Deca / Gyerek / Kids / Дети» za `gender = deciji` — NE na fotografiji (prekrivala je okvir), već desno u tekstu ispod fotografije, pored naziva brenda (katalog `/okviri/`, stranice brendova); ostaje i kod prodatih
 - Kartica okvira i stranica modela: plašna desno gore u bloku sa tekstom + kicker «Optički okvir · Deca»

@@ -33,6 +33,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Pillow (sličice za katalog)
+        run: pip install --quiet pillow
+
       - name: Sborka sajta (podaci iz Supabase)
         working-directory: _izvor
         env:
