@@ -1,4 +1,4 @@
-# Jednokratno (2026-12-03): generator tehničkih opisa okvira, primenjen u Supabase (frames.desc_*). Za CRM generator vidi ginter-crm js/catalog-desc.js.
+# ZASTARELO (2026-12-04): veličina, lice, most, drške, preporuke stakala i težina se više NE pišu u opis (Anna). Važeća pravila: ginter-crm js/catalog-desc.js. Ne pokretati ponovo.
 # Nova, tehnička opisa okvira (4 jezika). Ulaz: frames.json (snimak iz sajta). Izlaz: desc_new.json
 # Struktura: uvod (brend, model, za koga, materijal) + svojstva materijala + veličina + postojeći dodaci
 # (sunčana sočiva, klip, traka, stoperi, antivandal — iz starog opisa, bez prvog rečenice).
