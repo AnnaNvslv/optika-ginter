@@ -139,8 +139,10 @@ function render(){
   }).join('');
   // sličica sa servera (build.py → /img/k/); ako je još nema (nov okvir do noćne sborke) — original, smanjen u pregledaču
   grid.querySelectorAll('.fcard-ph img').forEach(img => img.addEventListener('error', () => {
-    if (img.dataset.fb) return; img.dataset.fb = '1';
-    img.removeAttribute('srcset'); img.crossOrigin = 'anonymous'; img.src = img.dataset.orig; softThumb(img);
+    if (img.dataset.fb) return;
+    // nova <img> bez srcset: inače Chrome zadrži gustinu iz srcset (480w/300px = 1.6) i naturalWidth je pogrešan → izrez uvećan
+    const n = new Image(); n.crossOrigin = 'anonymous'; n.alt = img.alt; n.dataset.fb = '1'; n.dataset.orig = img.dataset.orig;
+    n.src = img.dataset.orig; img.replaceWith(n); softThumb(n);
   }, { once: true }));
 }
 const thumbSrc = (id, url, w) => `/img/k/${id}/${String(url).split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i, '')}-${w}.webp`;
