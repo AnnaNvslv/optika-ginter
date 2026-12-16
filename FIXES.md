@@ -9,6 +9,10 @@
 ## 2026-12-16 — prelaz sa starih adresa (404 u Search Console)
 - `OLD_URLS` u `build.py`: `/okviri/az/…` → `/okviri/az-kids/…`, stari Ray-Ban RB7199 5204 → nova kartica (4 jezika). Kad se promeni adresa modela ili brenda, dodati ovde
 
+## 2026-12-16 — dečiji okviri «od 3.900», sočiva bez obećanja obuke (Ana)
+- Dečiji okviri: «od 3.900 RSD» na početnoj i na `/decije-naocare/` (`KIDS_FROM` u `build.py` + `content.py`)
+- Kontaktna sočiva: ponovo uklonjeno obećanje da učimo stavljanje i skidanje sočiva (4 jezika) — ne vraćati
+
 ## 2026-12-04 — oštre sličice u katalogu (Ana: pregledi mutni/zrnasti)
 - Uzrok: pregled u listi se smanjivao u pregledaču (canvas) iz originala
 - Sada `build.py` (`make_thumbs`) za prvu fotografiju svakog okvira pravi `/img/k/<id>/<ime>-480.webp` i `-960.webp` (Lanczos + blago izoštravanje, WebP 88); postojeće se ne prave ponovo, sličice obrisanih okvira se brišu (samo kad podaci dolaze iz Supabase-a)

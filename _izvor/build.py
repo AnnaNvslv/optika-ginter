@@ -744,10 +744,12 @@ body{{ background:var(--black); color:var(--white); display:flex; flex-direction
 </html>
 """
 
+KIDS_FROM = 3900  # Ana, 16.12.2026: dečiji okviri «od 3.900»; isto i u content.py (početna)
+
 def info_vals(lang):
     """Brojke za info stranice iz kataloga (dečiji okviri na stanju)."""
     kids = [f for fr in (FR_BRANDS or {}).values() for f in fr if f.get("gender") == "deciji" and not f.get("is_sold")]
-    mn = min((f["final"] for f in kids), default=3900)
+    mn = max(KIDS_FROM, min((f["final"] for f in kids), default=KIDS_FROM))
     sep = {"sr": ".", "hu": " ", "en": ",", "ru": " "}[lang]
     n = lambda x: f"{x:,.0f}".replace(",", sep)
     brands = sorted({f["bname"] for f in kids})
