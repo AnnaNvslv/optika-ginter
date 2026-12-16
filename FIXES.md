@@ -13,6 +13,9 @@
 - Dečiji okviri: «od 3.900 RSD» na početnoj i na `/decije-naocare/` (`KIDS_FROM` u `build.py` + `content.py`)
 - Kontaktna sočiva: ponovo uklonjeno obećanje da učimo stavljanje i skidanje sočiva (4 jezika) — ne vraćati
 
+## 2026-12-16 — početna: sunčane naočare «akcija: od 4.800 RSD» (Ana)
+- Upisano ručno u `content.py` (4 jezika). Kad se akcija INVU završi ili se modeli prodaju — vratiti redovnu cenu (bilo: od 7.000 RSD)
+
 ## 2026-12-04 — oštre sličice u katalogu (Ana: pregledi mutni/zrnasti)
 - Uzrok: pregled u listi se smanjivao u pregledaču (canvas) iz originala
 - Sada `build.py` (`make_thumbs`) za prvu fotografiju svakog okvira pravi `/img/k/<id>/<ime>-480.webp` i `-960.webp` (Lanczos + blago izoštravanje, WebP 88); postojeće se ne prave ponovo, sličice obrisanih okvira se brišu (samo kad podaci dolaze iz Supabase-a)
