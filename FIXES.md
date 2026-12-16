@@ -19,7 +19,7 @@
 ## 2026-12-16 — stranica modela na telefonu: rezervacija bez traženja forme (Ana)
 - Telefon (do 759px): naziv i cena iznad fotografija, fotografije se listaju u stranu, dugmad «Rezervišite» / «Pozovite» uvek na dnu ekrana (`.fp-bar`); prodat okvir — «Poručite». Računar: izgled isti
 - Dugme vodi na `/okviri/?rez#<id>`: kartica se otvara odmah na formi, sa malom fotografijom, nazivom i cenom (`.rsum`, `openFrame(id, push, rez)`); `?rez` se odmah briše iz adrese
-- ASSET_V 26 → 27
+- ASSET_V 26 → 28 (28: fokus na «×» bez pomeranja kartice)
 
 ## 2026-12-04 — oštre sličice u katalogu (Ana: pregledi mutni/zrnasti)
 - Uzrok: pregled u listi se smanjivao u pregledaču (canvas) iz originala

@@ -264,7 +264,7 @@ function openFrame(id, push = true, rez = false){
     toForm(); if (im && !im.complete) im.addEventListener('load', toForm, { once: true });
   }
   if (push) history.replaceState(null, '', '#' + f.id);
-  $('#fmClose').focus();
+  $('#fmClose').focus({ preventScroll: true }); // inače na računaru vraća karticu na vrh (dugme «Rezervišite»)
 }
 
 // ── karusel fotografija: prevlačenje (scroll-snap) na telefonu, strelice i tastatura na računaru ──
