@@ -1241,6 +1241,29 @@ def write_frame_pages():
         paths += [f"okviri/{bs}/{f['slug']}/" for f in fr]
     return paths
 
+# Stare adrese → nove (putanje posle /okviri/). GitHub Pages nema serversku 301, pa je ovo stranica sa trenutnim prelazom.
+OLD_URLS = {
+    "az/": "az-kids/",
+    "az/9926b-60ab6d/": "az-kids/9926b-60ab6d/",
+    "ray-ban/rb7199-5204-75bf39/": "ray-ban/rb-7199-5204-e745b6/",
+}
+
+def write_redirects():
+    """Ako novog modela više nema — vodi na stranicu brenda, pa na ceo katalog. Nije u sitemap-u."""
+    if not FR_BRANDS: return
+    for l in LANGS:
+        base = OUT + PATH[l] + "okviri/"
+        for old, new in OLD_URLS.items():
+            if os.path.exists(base + old + "index.html"): continue
+            while new and not os.path.exists(base + new + "index.html"):
+                new = new.rstrip("/").rpartition("/")[0]; new = new + "/" if new else ""
+            url = f"{DOMAIN}{PATH[l]}okviri/{new}"
+            os.makedirs(base + old, exist_ok=True)
+            open(base + old + "index.html", "w", encoding="utf-8").write(
+                f'<!DOCTYPE html>\n<html lang="{l}"><head><meta charset="utf-8"><title>Optika Ginter</title>'
+                f'<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}"></head>'
+                f'<body><a href="{url}">{url}</a></body></html>\n')
+
 STORE_CODE = "GINTER1"  # mora da se poklapa sa "Store code" u Google Business Profile
 
 FEED_TXT = {
@@ -1317,6 +1340,7 @@ for l in LANGS:
 import datetime
 TODAY = datetime.date.today().isoformat()
 FRAME_PATHS = write_frame_pages()
+write_redirects()
 FEED_N = write_feed()
 urls = "\n".join(f"  <url><loc>{DOMAIN}{PATH[l]}{s}</loc><lastmod>{TODAY}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{PATH[a]}{s}"/>' for a in LANGS) + "</url>" for s in ["", "okviri/", "progresivne-naocare/", "stellest/", KS_SLUG + "/", "privatnost/"] + [s + "/" for s in INFO_SLUGS] + FRAME_PATHS for l in LANGS)
 open(OUT + "/sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n')
