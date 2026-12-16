@@ -16,6 +16,11 @@
 ## 2026-12-16 — početna: sunčane naočare «akcija: od 4.800 RSD» (Ana)
 - Upisano ručno u `content.py` (4 jezika). Kad se akcija INVU završi ili se modeli prodaju — vratiti redovnu cenu (bilo: od 7.000 RSD)
 
+## 2026-12-16 — stranica modela na telefonu: rezervacija bez traženja forme (Ana)
+- Telefon (do 759px): naziv i cena iznad fotografija, fotografije se listaju u stranu, dugmad «Rezervišite» / «Pozovite» uvek na dnu ekrana (`.fp-bar`); prodat okvir — «Poručite». Računar: izgled isti
+- Dugme vodi na `/okviri/?rez#<id>`: kartica se otvara odmah na formi, sa malom fotografijom, nazivom i cenom (`.rsum`, `openFrame(id, push, rez)`); `?rez` se odmah briše iz adrese
+- ASSET_V 26 → 27
+
 ## 2026-12-04 — oštre sličice u katalogu (Ana: pregledi mutni/zrnasti)
 - Uzrok: pregled u listi se smanjivao u pregledaču (canvas) iz originala
 - Sada `build.py` (`make_thumbs`) za prvu fotografiju svakog okvira pravi `/img/k/<id>/<ime>-480.webp` i `-960.webp` (Lanczos + blago izoštravanje, WebP 88); postojeće se ne prave ponovo, sličice obrisanih okvira se brišu (samo kad podaci dolaze iz Supabase-a)

@@ -12,7 +12,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "26"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "27"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -1189,7 +1189,7 @@ def build_frame(lang, f, fr):
     body = f"""<section class="sub-top fp-top"><div class="wrap">
   {crumbs_html(cr)}
   <div class="fp-grid">
-    <div class="fp-photos">{photos}</div>
+    <div class="fp-photos{" fp-multi" if len(ph) > 1 else ""}">{photos}</div>
     <div class="fp-info">
       {f'<span class="flabel flabel-kids">{H.escape(T["l_kids"])}</span>' if f.get('gender') == 'deciji' else ''}<span class="kicker">{H.escape(T['l_sun'] if sun else T['l_optical'])}{' · ' + H.escape(T['l_kids']) if f.get('gender') == 'deciji' else ''}{' · ' + H.escape(T['l_sold']) if sold else (' · ' + t['s_new'] if new else '')}</span>
       <h1 class="fp-h">{H.escape(b)} <span class="fm-model">{H.escape(m)}</span></h1>
@@ -1197,7 +1197,7 @@ def build_frame(lang, f, fr):
       {f'<p class="fm-desc">{H.escape(frame_text(f, lang))}</p>' if frame_text(f, lang) else ''}
       {reason}
       <table class="spec">{spec_rows(f, lang)}</table>
-      <div class="st-btns"><a href="../../#{f['id']}" class="btn dark"><span>{H.escape(T['o_btn']) if sold else t['btn_reserve']}</span></a><a href="{tel}" class="btn"><span>{t['btn_call']}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a></div>
+      <div class="st-btns"><a href="../../?rez#{f['id']}" rel="nofollow" class="btn dark"><span>{H.escape(T['o_btn']) if sold else t['btn_reserve']}</span></a><a href="{tel}" class="btn"><span>{t['btn_call']}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a></div>
     </div>
   </div>
 </div></section>
@@ -1205,6 +1205,7 @@ def build_frame(lang, f, fr):
   <h2 class="h-sec">{t['p_buy_h']}</h2>
   <p>{H.escape(T['o_note'] + ' ' + T['o_hold']) if sold else H.escape(t['p_buy_sun' if sun else 'p_buy_opt'].format(b=b, m=m))}</p>
 </div></section>
+<div class="fp-bar"><a href="../../?rez#{f['id']}" rel="nofollow" class="fp-bar-r">{H.escape(T['o_btn']) if sold else t['btn_reserve']}</a><a href="{tel}" class="fp-bar-c">{t['btn_call']}</a></div>
 {more_html}
 {ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, DOMAIN + PATH[lang] + 'okviri/' + f['bslug'] + '/'), (m, url)]), frame_schema(f, lang, url, kind))}"""
     v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ""})

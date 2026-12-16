@@ -229,7 +229,7 @@ function specRows(f){
   return r.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('');
 }
 
-function openFrame(id, push = true){
+function openFrame(id, push = true, rez = false){
   const f = state.frames.find(x => x.id === id);
   if (!f) return;
   const photos = (f.photos || []).filter(Boolean);
@@ -256,6 +256,13 @@ function openFrame(id, push = true){
   bindForm(f);
   fm.classList.add('open'); document.body.classList.add('fm-open');
   fm.scrollTop = 0;
+  if (rez) {
+    // Dugme «Rezervišite» sa stranice modela: odmah forma, uz kratak podsetnik koji je okvir
+    $('#rbox').insertAdjacentHTML('afterbegin', `<div class="rsum">${photos[0] ? `<img src="${esc(photos[0])}" alt="">` : ''}<div><strong>${esc(f.brand)}</strong><span>${esc(f.model)}</span><span class="price">${priceHtml(f)}</span></div></div>`);
+    const toForm = () => { fm.scrollTop += $('#rbox').getBoundingClientRect().top - fm.getBoundingClientRect().top - 64; };
+    const im = fmBody.querySelector('.fm-track img');
+    toForm(); if (im && !im.complete) im.addEventListener('load', toForm, { once: true });
+  }
   if (push) history.replaceState(null, '', '#' + f.id);
   $('#fmClose').focus();
 }
@@ -302,7 +309,11 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') fm._carGo(-1);
   else if (e.key === 'ArrowRight') fm._carGo(1);
 });
-function openFromHash(){ const id = location.hash.slice(1); if (/^[0-9a-f-]{36}$/i.test(id)) openFrame(id, false); }
+function openFromHash(){ const id = location.hash.slice(1); if (/^[0-9a-f-]{36}$/i.test(id)) {
+  const q = new URLSearchParams(location.search), rez = q.has('rez');
+  if (rez) { q.delete('rez'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+  openFrame(id, false, rez);
+} }
 
 // ── uvećanje fotografije ──
 const lb = document.createElement('div');
