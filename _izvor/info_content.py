@@ -11,7 +11,7 @@ INFO = {s: {} for s in INFO_SLUGS}
 INFO["decije-naocare"]["sr"] = dict(
     nav="Dečije naočare", nav_sub="okviri i stakla za decu", crumb_home="Početna",
     title="Dečije naočare sa dioptrijom, Novi Sad — cene | Optika Ginter",
-    desc='Dečiji okviri od {kids_min} RSD, stakla od 2.000 RSD par, izrada od 1 dana. Naočare po receptu dečijeg oftalmologa, Stellest stakla za decu sa miopijom uz 10% popusta. Trg Republike 25, Novi Sad.',
+    desc='Dečiji okviri od {kids_min} RSD, stakla od 2.000 RSD par, izrada od 1 dana. Po receptu dečijeg oftalmologa. Stellest stakla uz 10% popusta. Trg Republike 25.',
     kicker="Za decu", h1="Dečije naočare u <em>Novom Sadu</em>",
     lead='Okviri u veličinama za decu, pažljivo odabrana stakla i strpljivo podešavanje, da dete rado nosi svoje naočare. Za decu naočare izrađujemo po receptu dečijeg oftalmologa.',
     btn_call="Pozovite nas", btn_more="Dečiji okviri u katalogu",
@@ -44,7 +44,7 @@ INFO["decije-naocare"]["sr"] = dict(
 INFO["decije-naocare"]["hu"] = dict(
     nav="Gyerekszemüveg", nav_sub="keretek és lencsék gyerekeknek", crumb_home="Főoldal",
     title="Dioptriás gyerekszemüveg, Újvidék — árak | Optika Ginter",
-    desc='Gyerekkeretek {kids_min} RSD-től, lencsék 2000 RSD/pártól, elkészítés 1 naptól. Szemüveg gyermekszemész receptje alapján, Stellest lencsék myopiás gyerekeknek 10% kedvezménnyel. Trg Republike 25, Újvidék.',
+    desc='Gyerekkeretek {kids_min} RSD-től, lencsék 2000 RSD/pártól, elkészítés 1 naptól. Gyermekszemész receptje alapján. Stellest lencsék 10% kedvezménnyel.',
     kicker="Gyerekeknek", h1="Gyerekszemüveg <em>Újvidéken</em>",
     lead='Gyerekméretű keretek, gondosan kiválasztott lencsék és türelmes beállítás, hogy a gyerek szívesen viselje a szemüvegét. Gyerekeknek a szemüveget gyermekszemész receptje alapján készítjük.',
     btn_call="Hívjon minket", btn_more="Gyerekkeretek a katalógusban",
@@ -77,7 +77,7 @@ INFO["decije-naocare"]["hu"] = dict(
 INFO["decije-naocare"]["en"] = dict(
     nav="Kids' glasses", nav_sub="frames and lenses for children", crumb_home="Home",
     title="Children's prescription glasses, Novi Sad — prices | Optika Ginter",
-    desc="Kids' frames from {kids_min} RSD, lenses from 2,000 RSD a pair, ready from 1 day. Glasses made to a paediatric ophthalmologist's prescription, Stellest lenses for children with myopia at 10% off. Trg Republike 25, Novi Sad.",
+    desc="Kids' frames from {kids_min} RSD, lenses from 2,000 RSD a pair, ready from 1 day. Made to a paediatric ophthalmologist's prescription. Stellest lenses at 10% off.",
     kicker="For children", h1="Children's glasses in <em>Novi Sad</em>",
     lead="Frames in children's sizes, carefully chosen lenses and patient fitting, so your child is happy to wear their glasses. For children we make glasses to a paediatric ophthalmologist's prescription.",
     btn_call="Call us", btn_more="Kids' frames in the catalogue",
@@ -110,7 +110,7 @@ INFO["decije-naocare"]["en"] = dict(
 INFO["decije-naocare"]["ru"] = dict(
     nav="Детские очки", nav_sub="оправы и линзы для детей", crumb_home="Главная",
     title="Детские очки с диоптриями, Нови-Сад — цены | Optika Ginter",
-    desc='Детские оправы от {kids_min} RSD, линзы от 2 000 RSD за пару, изготовление от 1 дня. Очки по рецепту детского офтальмолога, линзы Stellest для детей с миопией со скидкой 10%. Trg Republike 25, Нови-Сад.',
+    desc='Детские оправы от {kids_min} RSD, линзы от 2 000 RSD за пару, изготовление от 1 дня. По рецепту детского офтальмолога. Линзы Stellest со скидкой 10%.',
     kicker="Для детей", h1="Детские очки в <em>Нови-Саде</em>",
     lead='Оправы детских размеров, тщательно подобранные линзы и терпеливая подгонка, чтобы ребёнок с удовольствием носил очки. Детям очки изготавливаем по рецепту детского офтальмолога.',
     btn_call="Позвоните нам", btn_more="Детские оправы в каталоге",
@@ -145,7 +145,7 @@ INFO["decije-naocare"]["ru"] = dict(
 INFO["suncane-naocare-sa-dioptrijom"]["sr"] = dict(
     nav="Sunčane sa dioptrijom", nav_sub="zatamnjena, polarizovana, fotoosetljiva", crumb_home="Početna",
     title="Sunčane naočare sa dioptrijom, Novi Sad | Optika Ginter",
-    desc="Sunčane naočare sa dioptrijom u Novom Sadu: zatamnjena, polarizovana (Essilor Xperio) i fotoosetljiva (Transitions) stakla, i progresivna. Besplatno određivanje dioptrije. Trg Republike 25.",
+    desc="Zatamnjena, polarizovana i fotoosetljiva stakla po vašoj dioptriji, i progresivna. Besplatno određivanje dioptrije. Trg Republike 25, Novi Sad.",
     kicker="Za sunce", h1="Sunčane naočare <em>sa dioptrijom</em>",
     lead="Jasan vid i zaštita od sunca u jednim naočarama, za vožnju, more, skijanje i svaki dan. Izrađujemo sunčana stakla po vašoj dioptriji, i jednožarišna i progresivna.",
     btn_call="Pozovite nas", btn_more="Okviri u katalogu",
@@ -177,7 +177,7 @@ INFO["suncane-naocare-sa-dioptrijom"]["sr"] = dict(
 INFO["suncane-naocare-sa-dioptrijom"]["hu"] = dict(
     nav="Dioptriás napszemüveg", nav_sub="színezett, polarizált, fotokróm", crumb_home="Főoldal",
     title="Dioptriás napszemüveg, Újvidék | Optika Ginter",
-    desc="Dioptriás napszemüveg Újvidéken: színezett, polarizált (Essilor Xperio) és fotokróm (Transitions) lencsék, progresszív kivitelben is. Ingyenes dioptria-meghatározás. Trg Republike 25.",
+    desc="Színezett, polarizált és fotokróm lencsék az Ön dioptriájával, progresszív is. Ingyenes dioptria-meghatározás. Trg Republike 25, Újvidék.",
     kicker="Napra", h1="Napszemüveg <em>dioptriával</em>",
     lead="Éles látás és napvédelem egy szemüvegben, vezetéshez, tengerhez, síeléshez és minden naphoz. Napszemüveglencséket az Ön dioptriájára készítünk, egyfókuszút és progresszívet is.",
     btn_call="Hívjon minket", btn_more="Keretek a katalógusban",
@@ -209,7 +209,7 @@ INFO["suncane-naocare-sa-dioptrijom"]["hu"] = dict(
 INFO["suncane-naocare-sa-dioptrijom"]["en"] = dict(
     nav="Prescription sunglasses", nav_sub="tinted, polarised, photochromic", crumb_home="Home",
     title="Prescription sunglasses, Novi Sad | Optika Ginter",
-    desc="Prescription sunglasses in Novi Sad: tinted, polarised (Essilor Xperio) and photochromic (Transitions) lenses, also progressive. Free eye refraction. Trg Republike 25.",
+    desc="Tinted, polarised and photochromic lenses in your prescription, also progressive. Free eye refraction. Trg Republike 25, Novi Sad.",
     kicker="For the sun", h1="Sunglasses <em>with your prescription</em>",
     lead="Clear vision and sun protection in one pair, for driving, the sea, skiing and every day. We make sun lenses to your prescription, single vision and progressive.",
     btn_call="Call us", btn_more="Frames in the catalogue",
@@ -241,7 +241,7 @@ INFO["suncane-naocare-sa-dioptrijom"]["en"] = dict(
 INFO["suncane-naocare-sa-dioptrijom"]["ru"] = dict(
     nav="Солнцезащитные с диоптриями", nav_sub="тонированные, поляризационные, фотохромные", crumb_home="Главная",
     title="Солнцезащитные очки с диоптриями, Нови-Сад | Optika Ginter",
-    desc="Солнцезащитные очки с диоптриями в Нови-Саде: тонированные, поляризационные (Essilor Xperio) и фотохромные (Transitions) линзы, в том числе прогрессивные. Бесплатное определение диоптрий. Trg Republike 25.",
+    desc="Тонированные, поляризационные и фотохромные линзы с вашими диоптриями, есть прогрессивные. Бесплатное определение диоптрий. Нови-Сад, центр.",
     kicker="От солнца", h1="Солнцезащитные очки <em>с диоптриями</em>",
     lead="Чёткое зрение и защита от солнца в одних очках: за рулём, на море, на лыжах и каждый день. Изготовим солнцезащитные линзы под ваши диоптрии, однофокальные и прогрессивные.",
     btn_call="Позвоните нам", btn_more="Оправы в каталоге",

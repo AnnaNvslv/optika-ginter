@@ -1,5 +1,11 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-16 — SEO: title/description po podacima iz Search Console (Ana)
+- Progresivne i Stellest: cena odmah u title (12.500 / 17.640 RSD po staklu), 4 jezika. Pri promeni cena ispraviti i title/desc u `varilux_content.py` i `stellest_content.py` (upisane su ručno)
+- Description na glavnim stranicama skraćen na ~150 znakova, da se ne seče u rezultatima
+- «provera vida / provera dioptrije» → «određivanje dioptrije» (i HU/EN/RU): progresivne, kontaktna sočiva, početna
+- Stranice modela: kraći title (bez «Novi Sad» na kraju); razmak između brenda i modela u H1 i karticama («Pavli 6373», ranije «Pavli6373»)
+
 ## 2026-12-04 — oštre sličice u katalogu (Ana: pregledi mutni/zrnasti)
 - Uzrok: pregled u listi se smanjivao u pregledaču (canvas) iz originala
 - Sada `build.py` (`make_thumbs`) za prvu fotografiju svakog okvira pravi `/img/k/<id>/<ime>-480.webp` i `-960.webp` (Lanczos + blago izoštravanje, WebP 88); postojeće se ne prave ponovo, sličice obrisanih okvira se brišu (samo kad podaci dolaze iz Supabase-a)

@@ -23,8 +23,8 @@ REF = ("Bao J. et al. Spectacle Lenses With Aspherical Lenslets for Myopia Contr
 ST = {}
 
 ST["sr"] = dict(
-    title="Stellest stakla za decu — cena, 10% popusta | Optika Ginter Novi Sad",
-    desc="Essilor Stellest stakla za decu sa kratkovidošću: 17.640 RSD po staklu, uvek 10% ispod preporučene cene. U proseku 67% sporiji napredak miopije. Optika Ginter, Novi Sad.",
+    title="Stellest stakla za decu, 17.640 RSD po staklu | Optika Ginter",
+    desc="Essilor Stellest stakla za decu sa kratkovidošću u Novom Sadu. Uvek 10% ispod preporučene cene. U proseku 67% sporiji napredak miopije.",
     kicker="Essilor Stellest · kontrola miopije",
     h1="Stellest stakla za decu u <em>Novom Sadu</em>",
     lead="Stellest stakla koriguju kratkovidost i istovremeno usporavaju njeno napredovanje — u proseku za 67% u poređenju sa običnim staklima, kada ih dete nosi 12 sati dnevno.¹ Optika Ginter radi sa Essilor staklima i Stellest izrađuje sa stalnim popustom od 10%.",
@@ -104,8 +104,8 @@ ST["sr"] = dict(
 )
 
 ST["hu"] = dict(
-    title="Stellest gyerekszemüveg, Újvidék | Optika Ginter",
-    desc="Essilor Stellest lencsék rövidlátó (myopiás) gyerekeknek Újvidéken. Átlagosan 67%-kal lassabb myopia-progresszió. Az Optika Ginterben mindig 10% kedvezmény, Trg Republike 25.",
+    title="Stellest gyereklencse, 17 640 RSD lencsénként | Optika Ginter",
+    desc="Essilor Stellest lencsék rövidlátó (myopiás) gyerekeknek Újvidéken. Mindig 10% kedvezmény. Átlagosan 67%-kal lassabb myopia-progresszió.",
     kicker="Essilor Stellest · myopia-kontroll",
     h1="Stellest szemüveg gyerekeknek <em>Újvidéken</em>",
     lead="A Stellest lencsék korrigálják a rövidlátást, és közben lassítják annak romlását — átlagosan 67%-kal a hagyományos lencsékhez képest, ha a gyermek napi 12 órát viseli.¹ Az Optika Ginter Essilor lencsékkel dolgozik, a Stellest lencséket állandó 10% kedvezménnyel készíti.",
@@ -185,8 +185,8 @@ ST["hu"] = dict(
 )
 
 ST["en"] = dict(
-    title="Stellest myopia control glasses, Novi Sad | Optika Ginter",
-    desc="Essilor Stellest lenses for myopic children in Novi Sad. Slow down myopia progression by 67% on average. Always 10% off at Optika Ginter, Trg Republike 25.",
+    title="Stellest lenses for children, 17,640 RSD each | Optika Ginter",
+    desc="Essilor Stellest lenses for myopic children in Novi Sad. Always 10% off the recommended price. Slow down myopia progression by 67% on average.",
     kicker="Essilor Stellest · myopia control",
     h1="Stellest glasses for children in <em>Novi Sad</em>",
     lead="Stellest lenses correct myopia and at the same time slow down its progression — by 67% on average compared with single-vision lenses, when worn 12 hours a day.¹ Optika Ginter works with Essilor lenses and makes Stellest glasses with a permanent 10% discount.",
@@ -266,8 +266,8 @@ ST["en"] = dict(
 )
 
 ST["ru"] = dict(
-    title="Очки Stellest для детей, Нови-Сад | Optika Ginter",
-    desc="Линзы Essilor Stellest для детей с миопией в Нови-Саде. Замедляют прогрессирование миопии в среднем на 67%. В Optika Ginter всегда скидка 10%, Trg Republike 25.",
+    title="Линзы Stellest для детей, 17 640 RSD за линзу | Optika Ginter",
+    desc="Линзы Essilor Stellest для детей с миопией в Нови-Саде. Всегда скидка 10%. Замедляют прогрессирование миопии в среднем на 67%.",
     kicker="Essilor Stellest · контроль миопии",
     h1="Очки Stellest для детей в <em>Нови-Саде</em>",
     lead="Линзы Stellest корригируют миопию и одновременно замедляют её прогрессирование — в среднем на 67% по сравнению с обычными однофокальными линзами при ношении 12 часов в день.¹ Optika Ginter работает с линзами Essilor и изготавливает Stellest с постоянной скидкой 10%.",

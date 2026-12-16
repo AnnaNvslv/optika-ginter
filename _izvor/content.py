@@ -18,7 +18,7 @@ C = {}
 
 C["sr"] = dict(
     title="Optika Novi Sad centar — Optika Ginter, Trg Republike 25",
-    desc="Optika u centru Novog Sada, Trg Republike 25. Besplatno određivanje dioptrije, izrada naočara sa dioptrijom od 1 dana, progresivne i Stellest naočare, kontaktna sočiva. Govorimo i ruski.",
+    desc="Optika u centru Novog Sada: besplatno određivanje dioptrije, naočare od 1 dana, progresivna i Stellest stakla, kontaktna sočiva. Trg Republike 25.",
     menu="Meni", nav_about="O nama", nav_services="Usluge i cene", nav_team="Tim", nav_faq="Pitanja", nav_contacts="Kontakt",
     hero_tag="Dobar vid može biti dostupan.",
     btn_book="Zakažite termin", btn_call="Pozovite", scroll="Skrolujte",
@@ -28,7 +28,7 @@ C["sr"] = dict(
     stat1_b="2019", stat1="Osnovani", stat2_b="od 1 dana", stat2="Izrada naočara", stat3_b="4", stat3="Jezika: SR · HU · EN · RU",
     quote1="Radimo da biste dobro videli.",
     svc_kicker="Usluge i cene", svc_h="Sve za vaš <em>vid</em>",
-    svc_lead="Cene su orijentacione. Tačnu cenu za vaše naočare dobićete u optici, posle provere dioptrije.",
+    svc_lead="Cene su orijentacione. Tačnu cenu za vaše naočare dobićete u optici, posle određivanja dioptrije.",
     services=[
         ("Određivanje dioptrije", "besplatno", "Određivanje dioptrije je besplatno. Dioptriju određujemo na licu mesta, recept lekara nije potreban. Preporučujemo da zakažete termin, kako bi optometrista bio slobodan i posvetio vam se u potpunosti."),
         ("Izrada naočara sa dioptrijom", "od 1 dana", "Stakla obično stižu za 1 do 5 dana, a naočare su najčešće gotove već sledećeg dana. Izrada u našem okviru je besplatna. Ugradnja stakala u vaš okvir: 500 RSD (okvir klijenta preuzimamo bez garancije)."),
@@ -58,7 +58,7 @@ C["sr"] = dict(
     brands_frames="Okviri", brands_lenses="Stakla i sočiva",
     faq_kicker="Česta pitanja", faq_h="Pitajte <em>nas</em>",
     faq=[
-        ("Da li mogu da proverim dioptriju kod vas ili mi treba recept lekara?", "Dioptriju možete uvek proveriti kod nas, recept lekara nije obavezan. Preporučujemo da zakažete termin, kako bi optometrista bio slobodan i posvetio vam se u potpunosti."),
+        ("Da li možete da mi odredite dioptriju ili mi treba recept lekara?", "Dioptriju uvek možemo da odredimo kod nas, recept lekara nije obavezan. Preporučujemo da zakažete termin, kako bi optometrista bio slobodan i posvetio vam se u potpunosti."),
         ("Šta ako imam složenu dioptriju?", "Nije problem — biramo i izrađujemo naočare bilo koje složenosti."),
         ("Za koliko dana su naočare gotove?", "Stakla obično stižu za 1 do 5 dana. Najčešće su naočare gotove već sledećeg dana. Rok isporuke složenih stakala može biti nešto duži."),
         ("Koliko košta izrada?", "Izrada u našem okviru je besplatna."),
@@ -78,7 +78,7 @@ C["sr"] = dict(
 
 C["hu"] = dict(
     title="Optika Ginter — optika Újvidék központjában | Trg Republike 25",
-    desc="Családi optika Újvidéken, a Trg Republike 25. alatt. Ingyenes dioptria-ellenőrzés, szemüveg akár 1 nap alatt, kontaktlencse, napszemüveg. Ray-Ban, Armani Exchange, Guess.",
+    desc="Családi optika Újvidék központjában: ingyenes dioptria-meghatározás, szemüveg akár 1 nap alatt, kontaktlencse, napszemüveg. Trg Republike 25.",
     menu="Menü", nav_about="Rólunk", nav_services="Szolgáltatások és árak", nav_team="Csapat", nav_faq="Kérdések", nav_contacts="Kapcsolat",
     hero_tag="A jó látás lehet megfizethető.",
     btn_book="Időpontfoglalás", btn_call="Hívás", scroll="Görgessen",
@@ -138,7 +138,7 @@ C["hu"] = dict(
 
 C["en"] = dict(
     title="Optika Ginter — optician in central Novi Sad | Trg Republike 25",
-    desc="Family-run optician at Trg Republike 25, Novi Sad. Free prescription check, glasses ready from 1 day, contact lenses, sunglasses. Ray-Ban, Armani Exchange, Guess.",
+    desc="Family-run optician in central Novi Sad: free eye refraction, glasses ready from 1 day, contact lenses, sunglasses. Trg Republike 25.",
     menu="Menu", nav_about="About", nav_services="Services & prices", nav_team="Team", nav_faq="FAQ", nav_contacts="Contact",
     hero_tag="Good vision can be affordable.",
     btn_book="Book an appointment", btn_call="Call", scroll="Scroll",
@@ -198,7 +198,7 @@ C["en"] = dict(
 
 C["ru"] = dict(
     title="Оптика в Нови-Саде, говорим по-русски | Optika Ginter",
-    desc="Оптика в центре Нови-Сада с русскоговорящим оптометристом, Trg Republike 25. Бесплатное определение диоптрий, очки от 1 дня, контактные линзы, солнцезащитные очки. Ray-Ban, Armani Exchange, Guess.",
+    desc="Бесплатно определим диоптрии, сделаем очки от 1 дня, подберём контактные линзы. Оптометрист говорит по-русски. Центр Нови-Сада, Trg Republike 25.",
     menu="Меню", nav_about="О нас", nav_services="Услуги и цены", nav_team="Команда", nav_faq="Вопросы", nav_contacts="Контакты",
     hero_tag="Хорошее зрение может быть доступным.",
     btn_book="Записаться", btn_call="Позвонить", scroll="Листайте",

@@ -1066,7 +1066,7 @@ def fcard(f, lang, href):
     kids = f'<span class="flabel flabel-kids">{H.escape(CAT[lang]["l_kids"])}</span>' if f.get("gender") == "deciji" else ""
     clip = " · " + H.escape(CAT[lang]["l_clip"]) if f.get("has_clip_on") and CAT[lang].get("l_clip") else ""
     return (f'<a class="fcard{" fcard-sold" if f.get("is_sold") else ""}" href="{href}"><span class="fcard-ph">{img}</span><span class="fcard-txt">{kids}'
-            f'<span class="fcard-brand">{H.escape(f["bname"])}</span><span class="fcard-model">{H.escape(f["model"])}{clip}</span>'
+            f'<span class="fcard-brand">{H.escape(f["bname"])}</span> <span class="fcard-model">{H.escape(f["model"])}{clip}</span>'
             f'<span class="price">{price_html(f, lang)}</span></span></a>')
 
 def spec_rows(f, lang):
@@ -1190,7 +1190,7 @@ def build_frame(lang, f, fr):
     <div class="fp-photos">{photos}</div>
     <div class="fp-info">
       {f'<span class="flabel flabel-kids">{H.escape(T["l_kids"])}</span>' if f.get('gender') == 'deciji' else ''}<span class="kicker">{H.escape(T['l_sun'] if sun else T['l_optical'])}{' · ' + H.escape(T['l_kids']) if f.get('gender') == 'deciji' else ''}{' · ' + H.escape(T['l_sold']) if sold else (' · ' + t['s_new'] if new else '')}</span>
-      <h1 class="fp-h">{H.escape(b)}<span class="fm-model">{H.escape(m)}</span></h1>
+      <h1 class="fp-h">{H.escape(b)} <span class="fm-model">{H.escape(m)}</span></h1>
       <span class="price fp-price">{price_html(f, lang)}</span>
       {f'<p class="fm-desc">{H.escape(frame_text(f, lang))}</p>' if frame_text(f, lang) else ''}
       {reason}
