@@ -256,6 +256,19 @@ def sub_seo(lang, slug, title, desc, img="og-image.jpg", img_url=None):
 <meta name="theme-color" content="#12100D">"""
 
 ST_CSS = """<style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
 .lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
 .lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
 .lp-r span{ color:var(--ink-soft); font-size:15.5px; }
@@ -372,9 +385,15 @@ def stellest_page(lang, d, v, root):
   </div>
   <div class="st-frame"><img src="{img}stellest-hero-1200.webp" srcset="{img}stellest-hero-800.webp 800w, {img}stellest-hero-1200.webp 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="630" alt="{t['img_alt']}"></div>
 </div></section>
-<section class="st-panel"><div class="wrap st-text">
-  <h2 class="h-sec">{t['why_h']}</h2>
-  {''.join(f'<p>{p}</p>' for p in t['why_p'])}
+<section class="st-panel"><div class="wrap st-stat st-why">
+  <div class="st-text">
+    <h2 class="h-sec">{t['why_h']}</h2>
+    {''.join(f'<p>{p}</p>' for p in t['why_p'])}
+  </div>
+  <div class="st-why-v">
+    <div class="st-frame"><img src="{img}stellest-boy-900.webp" srcset="{img}stellest-boy-600.webp 600w, {img}stellest-boy-900.webp 900w" sizes="(min-width:960px) 40vw, 100vw" width="900" height="900" alt="{t['img2_alt']}" loading="lazy"></div>
+    <div class="st-why-stat"><div class="st-num">{t['stat_b']}</div><p class="st-num-t">{t['stat']}</p></div>
+  </div>
 </div></section>
 <section class="st-panel"><div class="wrap">
   <span class="kicker">{t['steps_kicker']}</span><h2 class="h-sec">{t['steps_h']}</h2>
@@ -451,14 +470,14 @@ def vx_page(lang, d, v, root):
     <span class="st-badge">{t['badge']}</span>
     {btns}
   </div>
-  <div class="st-frame"><img src="{img}varilux-hero-1200.webp" srcset="{img}varilux-hero-800.webp 800w, {img}varilux-hero-1200.webp 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="630" alt="{t['img_alt']}"></div>
+  <div class="st-frame"><img src="{img}varilux-reading-900.webp" srcset="{img}varilux-reading-600.webp 600w, {img}varilux-reading-900.webp 900w" sizes="(min-width:960px) 50vw, 100vw" width="900" height="900" alt="{t['img2_alt']}"></div>
 </div></section>
 <section class="st-panel"><div class="wrap st-stat">
   <div class="st-text">
     <h2 class="h-sec">{t['what_h']}</h2>
     {''.join(f'<p>{p}</p>' for p in t['what_p'])}
   </div>
-  <div class="st-frame"><img src="{img}varilux-reading-900.webp" srcset="{img}varilux-reading-600.webp 600w, {img}varilux-reading-900.webp 900w" sizes="(min-width:960px) 45vw, 100vw" width="900" height="900" alt="{t['img2_alt']}" loading="lazy"></div>
+  <div class="lz" aria-hidden="true"><div class="lz-lens">{''.join(f'<div class="lz-z lz-{i}"><b>{a}</b><span>{b.split(":")[-1].strip()}</span></div>' for i, (a, b) in enumerate(t["zones"][:3]))}</div></div>
 </div></section>
 <section id="cena"><div class="wrap">
   <span class="kicker">{t['lines_kicker']}</span><h2 class="h-sec">{t['lines_h']}</h2>
