@@ -62,7 +62,9 @@ form.addEventListener('submit', async ev => {
     });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok) {
-      document.getElementById('rxBox').innerHTML = `<div class="rok"><h3>${esc(T.ok_h)}</h3><p>${esc(T.ok)}</p></div>`;
+      const box = document.getElementById('rxBox');
+      box.innerHTML = `<div class="rok"><h3>${esc(T.ok_h)}</h3><p>${esc(T.ok)}</p></div>`;
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
     if (j.error === 'rate') show(T.e_rate);

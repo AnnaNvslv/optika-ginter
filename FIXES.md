@@ -7,7 +7,7 @@
 - `/decije-naocare/`: blok «Stakla za astigmatizam» (cilindar do 2,00 D od 2.000/3.200 RSD par, preko 2,00 D od 2.400 po staklu; rok 1 dan / 3–15 r. dana) + forma recepta; FAQ rok 3–14 → 3–15
 - Nova stranica `/cena-stakala/` (4 jezika, u sitemap-u): forma recepta OD/OS — sfera, cilindar, osa, adicija, prizma+baza (prikaz po potrebi), PD; odgovor na e-mail ili Viber, bez poziva; objašnjenja «šta gde upisati»
 - Forma → Edge funkcija `lens-inquiry` → tabela `lens_inquiries` (RLS staff_only) + Telegram Ani. U CRM-u još nema prikaza — upiti su u bazi i u Telegramu
-- `assets/recept.js`; ASSET_V 28 → 29
+- `assets/recept.js`; ASSET_V 28 → 30
 
 ## 2026-12-16 — SEO: title/description po podacima iz Search Console (Ana)
 - Progresivne i Stellest: cena odmah u title (12.500 / 17.640 RSD po staklu), 4 jezika. Pri promeni cena ispraviti i title/desc u `varilux_content.py` i `stellest_content.py` (upisane su ručno)
