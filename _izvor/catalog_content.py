@@ -249,7 +249,7 @@ PRIV["sr"] = dict(
     priv_desc="Kako Optika Ginter obrađuje lične podatke iz rezervacija na sajtu.",
     priv_kicker="Zaštita podataka",
     priv_h="Politika <em>privatnosti</em>",
-    priv_updated="Poslednja izmena: 28.10.2026.",
+    priv_updated="Poslednja izmena: 18.12.2026.",
     priv_sections=[
         ("Ko obrađuje podatke", "Rukovalac podacima je Optika Ginter, {ADDRESS}, {CITY}, PIB {PIB}, MB {MB}. Za sva pitanja o podacima pišite na <a href=\"mailto:{EMAIL}\">{EMAIL}</a> ili pozovite {PHONE}."),
         ("Koje podatke prikupljamo", "Kada rezervišete okvir na sajtu: ime, prezime, broj telefona, izabrani model i vreme rezervacije. Za rezervaciju ne koristimo kolačiće ni reklamne alate."),
@@ -257,6 +257,7 @@ PRIV["sr"] = dict(
         ("Pravni osnov", "Vaš pristanak, koji dajete označavanjem polja u formi za rezervaciju (Zakon o zaštiti podataka o ličnosti, član 12, stav 1, tačka 1). Pristanak možete povući u bilo kom trenutku, bez uticaja na ranije zakonitu obradu."),
         ("Gde se podaci čuvaju i ko ih vidi", "Podaci se čuvaju u zaštićenoj bazi na serverima Supabase u Evropskoj uniji (Frankfurt). Pristup imaju samo zaposleni u Optici Ginter. Obaveštenje o novoj rezervaciji (ime, telefon, model) šalje se zaposlenima putem aplikacije Telegram."),
         ("Koliko dugo ih čuvamo", "Do 12 meseci od rezervacije. Ako kupite okvir, podaci se prenose u evidenciju kupaca salona i čuvaju se onoliko koliko propisi zahtevaju."),
+        ("Statistika posete sajta", "Da bismo poboljšali sajt, koristimo Cloudflare Web Analytics (broj poseta, bez kolačića) i Microsoft Clarity (anonimni zapis kretanja po stranici i mape klikova; Clarity koristi kolačiće). Unosi u forme se ne snimaju. Podaci se ne koriste za reklame. Više: <a href=\"https://privacy.microsoft.com/privacystatement\">izjava o privatnosti Microsoft-a</a>."),
         ("Vaša prava", "Imate pravo da zatražite uvid u svoje podatke, ispravku, brisanje, ograničenje obrade i da povučete pristanak — dovoljno je da nam pišete ili nas pozovete. Ako smatrate da su vaša prava povređena, možete podneti pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti (<a href=\"https://www.poverenik.rs\" target=\"_blank\" rel=\"noopener\">poverenik.rs</a>)."),
     ],
 )
@@ -266,7 +267,7 @@ PRIV["hu"] = dict(
     priv_desc="Hogyan kezeli az Optika Ginter a weboldalon leadott foglalások személyes adatait.",
     priv_kicker="Adatvédelem",
     priv_h="Adatvédelmi <em>szabályzat</em>",
-    priv_updated="Utolsó módosítás: 2026.10.28.",
+    priv_updated="Utolsó módosítás: 2026.12.18.",
     priv_sections=[
         ("Ki kezeli az adatokat", "Az adatkezelő az Optika Ginter, {ADDRESS}, {CITY}, adószám (PIB) {PIB}, cégjegyzékszám (MB) {MB}. Adatokkal kapcsolatos kérdésekkel írjon a <a href=\"mailto:{EMAIL}\">{EMAIL}</a> címre, vagy hívja a {PHONE} számot."),
         ("Milyen adatokat gyűjtünk", "Ha keretet foglal a weboldalon: keresztnév, vezetéknév, telefonszám, a kiválasztott modell és a foglalás ideje. A foglaláshoz nem használunk sütiket vagy hirdetési eszközöket."),
@@ -274,6 +275,7 @@ PRIV["hu"] = dict(
         ("Jogalap", "Az Ön hozzájárulása, amelyet a foglalási űrlap jelölőnégyzetének bejelölésével ad meg (a szerbiai személyesadat-védelmi törvény 12. cikk 1. bekezdés 1. pont). Hozzájárulását bármikor visszavonhatja; ez nem érinti a korábbi jogszerű adatkezelést."),
         ("Hol tároljuk és ki látja", "Az adatokat védett adatbázisban, a Supabase európai uniós (frankfurti) szerverein tároljuk. Hozzáférése csak az Optika Ginter munkatársainak van. Az új foglalásról szóló értesítést (név, telefon, modell) a munkatársak a Telegram alkalmazáson keresztül kapják."),
         ("Meddig tároljuk", "A foglalástól számított legfeljebb 12 hónapig. Ha megvásárolja a keretet, adatai az üzlet vásárlói nyilvántartásába kerülnek, és a jogszabályok által előírt ideig őrizzük őket."),
+        ("Látogatási statisztika", "A weboldal fejlesztéséhez a Cloudflare Web Analytics (látogatásszám, sütik nélkül) és a Microsoft Clarity (névtelen oldalmozgás-felvétel és kattintási térkép; a Clarity sütiket használ) szolgáltatást használjuk. Az űrlapokba írt adatokat nem rögzítjük. Az adatokat nem használjuk hirdetésre. Bővebben: <a href=\"https://privacy.microsoft.com/privacystatement\">a Microsoft adatvédelmi nyilatkozata</a>."),
         ("Az Ön jogai", "Kérheti adatai megismerését, helyesbítését, törlését, a kezelés korlátozását, és visszavonhatja hozzájárulását — elég, ha ír vagy telefonál. Ha úgy véli, hogy jogai sérültek, panaszt tehet a Közérdekű Információk és Személyes Adatok Védelméért Felelős Biztosnál (<a href=\"https://www.poverenik.rs\" target=\"_blank\" rel=\"noopener\">poverenik.rs</a>)."),
     ],
 )
@@ -283,7 +285,7 @@ PRIV["en"] = dict(
     priv_desc="How Optika Ginter processes personal data from website reservations.",
     priv_kicker="Data protection",
     priv_h="Privacy <em>policy</em>",
-    priv_updated="Last updated: 28 October 2026.",
+    priv_updated="Last updated: 18 December 2026.",
     priv_sections=[
         ("Who processes the data", "The data controller is Optika Ginter, {ADDRESS}, {CITY}, tax ID (PIB) {PIB}, registration no. (MB) {MB}. For any questions about your data, write to <a href=\"mailto:{EMAIL}\">{EMAIL}</a> or call {PHONE}."),
         ("What we collect", "When you reserve a frame on the website: first name, last name, phone number, the selected model and the time of the reservation. We do not use cookies or advertising tools for reservations."),
@@ -291,6 +293,7 @@ PRIV["en"] = dict(
         ("Legal basis", "Your consent, given by ticking the box in the reservation form (Serbian Law on Personal Data Protection, Article 12(1)(1)). You may withdraw consent at any time; this does not affect processing carried out before withdrawal."),
         ("Where it is stored and who sees it", "Data is kept in a protected database on Supabase servers in the European Union (Frankfurt). Only Optika Ginter staff have access. A notification about a new reservation (name, phone, model) is sent to staff via the Telegram app."),
         ("How long we keep it", "Up to 12 months from the reservation. If you buy the frame, your details are transferred to the store's customer records and kept for as long as the law requires."),
+        ("Website statistics", "To improve the website we use Cloudflare Web Analytics (visit counts, no cookies) and Microsoft Clarity (anonymous recordings of page movement and click maps; Clarity uses cookies). Text typed into forms is not recorded. The data is not used for advertising. More: <a href=\"https://privacy.microsoft.com/privacystatement\">Microsoft privacy statement</a>."),
         ("Your rights", "You may request access to your data, correction, deletion or restriction of processing, and withdraw your consent — just write or call us. If you believe your rights have been infringed, you may lodge a complaint with the Commissioner for Information of Public Importance and Personal Data Protection (<a href=\"https://www.poverenik.rs\" target=\"_blank\" rel=\"noopener\">poverenik.rs</a>)."),
     ],
 )
@@ -300,7 +303,7 @@ PRIV["ru"] = dict(
     priv_desc="Как Optika Ginter обрабатывает персональные данные из бронирований на сайте.",
     priv_kicker="Защита данных",
     priv_h="Политика <em>конфиденциальности</em>",
-    priv_updated="Последнее изменение: 28.10.2026.",
+    priv_updated="Последнее изменение: 18.12.2026.",
     priv_sections=[
         ("Кто обрабатывает данные", "Оператор персональных данных — Optika Ginter, {ADDRESS}, {CITY}, PIB {PIB}, MB {MB}. По любым вопросам о данных пишите на <a href=\"mailto:{EMAIL}\">{EMAIL}</a> или звоните {PHONE}."),
         ("Какие данные мы собираем", "При бронировании оправы на сайте: имя, фамилия, номер телефона, выбранная модель и время бронирования. Для бронирования мы не используем cookie и рекламные инструменты."),
@@ -308,6 +311,7 @@ PRIV["ru"] = dict(
         ("Правовое основание", "Ваше согласие, которое вы даёте, отмечая поле в форме бронирования (Закон Сербии о защите персональных данных, ст. 12, ч. 1, п. 1). Согласие можно отозвать в любой момент; это не влияет на законность обработки до отзыва."),
         ("Где хранятся данные и кто их видит", "Данные хранятся в защищённой базе на серверах Supabase в Европейском союзе (Франкфурт). Доступ есть только у сотрудников Optika Ginter. Уведомление о новой брони (имя, телефон, модель) приходит сотрудникам в приложение Telegram."),
         ("Сколько мы их храним", "До 12 месяцев с момента бронирования. Если вы покупаете оправу, данные переходят в учёт покупателей салона и хранятся столько, сколько требует закон."),
+        ("Статистика посещений сайта", "Чтобы улучшать сайт, мы используем Cloudflare Web Analytics (число посещений, без cookie) и Microsoft Clarity (анонимные записи перемещения по странице и карты кликов; Clarity использует cookie). Введённое в формы не записывается. Данные не используются для рекламы. Подробнее: <a href=\"https://privacy.microsoft.com/privacystatement\">заявление Microsoft о конфиденциальности</a>."),
         ("Ваши права", "Вы можете запросить доступ к своим данным, их исправление, удаление, ограничение обработки и отозвать согласие — достаточно написать или позвонить нам. Если вы считаете, что ваши права нарушены, можно подать жалобу Уполномоченному по информации общественного значения и защите персональных данных (<a href=\"https://www.poverenik.rs\" target=\"_blank\" rel=\"noopener\">poverenik.rs</a>)."),
     ],
 )

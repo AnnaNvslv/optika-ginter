@@ -1,5 +1,10 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 (9) — Microsoft Clarity (Ana)
+- Clarity (projekat `zuzodvkke1`): zapisi poseta i toplotne mape; učitava se u `CF_BEACON` uz Cloudflare Web Analytics, isto se isključuje sa `?interno`
+- Privatnost: odeljak «Statistika posete sajta» (Cloudflare + Clarity, kolačići Clarity-ja, forme se ne snimaju), 4 jezika, datum 18.12.2026
+- Ubačeno direktno u postojeće HTML (Supabase nije bio dostupan za pun build)
+
 ## 2026-12-18 (8) — bez kratkih zlatnih crtica; tekst o staklima; Essilor (Ana)
 - Kratke zlatne crtice (`.why-mark`) iznad naslova uklonjene na celom sajtu (base.css, na kraju); BRENDBUK ažuriran
 - Izrada naočara: «od povoljnih stakala bez slojeva do vrhunskih … za složenu korekciju»; «Stakla Essilor (Francuska) — od 9.200 RSD par, garancija 2 godine» (4 jezika). ASSET_V → 37
