@@ -207,3 +207,28 @@ PROMO['en'].update({'rx_title': 'Lens price for your prescription | Optika Ginte
 PROMO['ru'].update({'rx_title': 'Цена линз по рецепту | Optika Ginter Нови-Сад', 'rx_desc': 'Впишите данные рецепта (SPH, CYL, AX) — пришлём цены линз и срок изготовления на e-mail, в Viber, Telegram или WhatsApp. Линзы от 2 000 RSD пара.', 'rx_lead': 'Впишите данные из рецепта — пришлём цены линз и срок изготовления удобным вам способом.', 'f_sph': 'SPH', 'f_cyl': 'CYL', 'f_ax': 'AX', 'f_add': 'ADD', 'plan': '0 (план)', 'f_reply': 'Куда ответить', 'reply_o': [('email', 'E-mail'), ('viber', 'Viber'), ('telegram', 'Telegram'), ('whatsapp', 'WhatsApp'), ('poziv', 'Звонок')], 'c_lab': {'email': 'E-mail', 'viber': 'Номер Viber', 'telegram': 'Telegram: @имя или номер', 'whatsapp': 'Номер WhatsApp', 'poziv': 'Номер телефона'}, 'no_call': 'Не звоните — только сообщение', 'ok': 'Пришлём цены линз и срок изготовления выбранным способом.', 'e_contact': 'Укажите, куда вам ответить.', 'ast_p': 'Линзы с цилиндром у нас стоят столько же, сколько обычные: от 2 000 RSD за пару без покрытий и от 3 200 RSD за пару с антибликовым покрытием.', 'help': [('OD и OS', 'OD (D, R) — правый глаз, OS (L) — левый. Если написано OU — одинаково для обоих глаз.'), ('SPH, sph — сфера', 'Основная диоптрия, всегда со знаком: минус при миопии, плюс при гиперметропии. Например, −1,75. Ноль или «план» — без диоптрий.'), ('CYL, cyl — цилиндр', 'Астигматизм. Если в рецепте его нет — оставьте пустым. Знак (+ или −) перепишите как есть.'), ('AX, ax — ось', 'Число от 0 до 180 рядом с цилиндром, иногда со знаком °. Без цилиндра оси нет.'), ('ADD — аддидация', 'Добавка для близи в прогрессивных очках и очках для чтения. У детей обычно нет.'), ('Призма — Δ, pr', 'Редко. Вписывайте, только если её назначил врач, вместе с базой: вверх, вниз, к носу или к виску.'), ('Что-то непонятно?', 'Впишите, что получается, остальное — в комментарий. Или <a class="link-in" href="{tg}" target="_blank" rel="noopener">пришлите фото рецепта в Telegram</a>.')], 'hero_rx': 'Узнать цену линз', 'rx_sub': 'цена по вашему рецепту', 'team_tg': 'Написать в Telegram'})
 for _l in PROMO:
     PROMO[_l]['help'] = [(a, b.replace('{tg}', TELEGRAM)) for a, b in PROMO[_l]['help']]
+
+# ── Slajder v3 (Ana, 18.12.2026): kratko, jedna kuka po slajdu; redosled akcija → novo → deca → cena po receptu ──
+_SL = {
+ "sr": dict(sl_sale_k="Akcija", sl_sale_h="Sunčane naočare do −{pct}%", sl_sale_p="Broj modela je ograničen.", sl_sale_cta="Izaberite sa popustom",
+            sl_new_k="Novo", sl_new_h="Novi okviri su stigli", sl_new_p="Isprobajte ih prvi.", sl_new_cta="Pogledajte novitete",
+            sl_kids_k="Za decu", sl_kids_h="Dečiji okviri od {kids_min} RSD", sl_kids_p="Stakla od 2.000 RSD par · gotovo od 1 dana", sl_kids_cta="Izaberite dečiji okvir", sl_kids_more="Cena po receptu",
+            sl_rx_k="Bez poziva i čekanja", sl_rx_h="Saznajte cenu naočara od kuće", sl_rx_p="Upišite recept — cenu stakala i rok šaljemo na Viber, Telegram ili e-mail.", sl_rx_cta="Saznajte cenu",
+            sl_rx_rows=[("Stakla", "od 2.000 RSD par"), ("Sa antirefleksnim slojem", "od 3.200 RSD par"), ("Gotovo", "od 1 dana")]),
+ "hu": dict(sl_sale_k="Akció", sl_sale_h="Napszemüvegek akár −{pct}%", sl_sale_p="Korlátozott számú modell.", sl_sale_cta="Válasszon kedvezménnyel",
+            sl_new_k="Újdonság", sl_new_h="Megérkeztek az új keretek", sl_new_p="Próbálja fel elsőként.", sl_new_cta="Újdonságok",
+            sl_kids_k="Gyerekeknek", sl_kids_h="Gyerekkeretek {kids_min} RSD-től", sl_kids_p="Lencsék 2000 RSD/pártól · elkészítés 1 naptól", sl_kids_cta="Gyerekkeret választása", sl_kids_more="Ár recept alapján",
+            sl_rx_k="Hívás és sorban állás nélkül", sl_rx_h="Tudja meg a szemüveg árát otthonról", sl_rx_p="Írja be a receptet — a lencsék árát és határidejét Viberen, Telegramon vagy e-mailben küldjük.", sl_rx_cta="Ár lekérése",
+            sl_rx_rows=[("Lencsék", "2000 RSD/pártól"), ("Tükröződésmentes bevonattal", "3200 RSD/pártól"), ("Elkészítés", "1 naptól")]),
+ "en": dict(sl_sale_k="Sale", sl_sale_h="Sunglasses up to −{pct}%", sl_sale_p="Limited number of models.", sl_sale_cta="Shop the sale",
+            sl_new_k="New in", sl_new_h="New frames just arrived", sl_new_p="Be the first to try them on.", sl_new_cta="See what's new",
+            sl_kids_k="For kids", sl_kids_h="Kids' frames from {kids_min} RSD", sl_kids_p="Lenses from 2,000 RSD a pair · ready from 1 day", sl_kids_cta="Choose a kids' frame", sl_kids_more="Price for your prescription",
+            sl_rx_k="No calls, no queues", sl_rx_h="Get your glasses price from home", sl_rx_p="Enter your prescription — we'll send the lens price and lead time via Viber, Telegram or e-mail.", sl_rx_cta="Get a price",
+            sl_rx_rows=[("Lenses", "from 2,000 RSD a pair"), ("Anti-reflective", "from 3,200 RSD a pair"), ("Ready", "from 1 day")]),
+ "ru": dict(sl_sale_k="Акция", sl_sale_h="Солнцезащитные очки до −{pct}%", sl_sale_p="Количество моделей ограничено.", sl_sale_cta="Выбрать со скидкой",
+            sl_new_k="Новинки", sl_new_h="Новые оправы уже в салоне", sl_new_p="Примерьте первыми.", sl_new_cta="Смотреть новинки",
+            sl_kids_k="Для детей", sl_kids_h="Детские оправы от {kids_min} RSD", sl_kids_p="Линзы от 2 000 RSD за пару · готово от 1 дня", sl_kids_cta="Выбрать детскую оправу", sl_kids_more="Цена по рецепту",
+            sl_rx_k="Без звонков и очередей", sl_rx_h="Узнайте цену очков, не выходя из дома", sl_rx_p="Впишите рецепт — пришлём цену линз и срок в Viber, Telegram или на почту.", sl_rx_cta="Узнать цену",
+            sl_rx_rows=[("Линзы", "от 2 000 RSD пара"), ("С антибликовым покрытием", "от 3 200 RSD пара"), ("Готово", "от 1 дня")]),
+}
+for _l in PROMO: PROMO[_l].update(_SL[_l])

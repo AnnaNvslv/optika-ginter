@@ -77,7 +77,7 @@
 .hs-slide::before{ content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(160deg,rgba(18,16,13,.72),rgba(18,16,13,.38) 60%,rgba(18,16,13,.6)); }
 .hs-in{ position:relative; z-index:2; }
 .hs-k{ display:inline-block; font-size:12px; letter-spacing:.26em; text-transform:uppercase; font-weight:600; color:var(--black); background:var(--gold-light); padding:7px 12px; }
-.hs-h{ font-family:var(--serif); font-weight:400; font-size:clamp(34px,3.8vw,56px); line-height:1.04; margin-top:16px; color:#fff; }
+.hs-h{ font-family:var(--serif); font-weight:400; font-size:clamp(36px,4.2vw,62px); line-height:1.04; margin-top:16px; color:#fff; }
 .hs-lead{ margin-top:12px; color:rgba(255,255,255,.9); font-size:17px; max-width:560px; }
 .hs-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px; }
 @media(min-width:900px){ .hs-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; } .hs-grid .hs-f:nth-child(4){ display:none; } }
@@ -92,6 +92,14 @@
 .hs-b{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); }
 .hs-p{ margin-top:3px; font-family:var(--serif); font-size:22px; color:var(--ink); }
 .hs-p s{ display:block; font-size:14px; color:var(--ink-faint); }
+.hs-rx{ margin-top:24px; background:#fff; color:var(--ink); max-width:460px; padding:18px 22px 8px; box-shadow:0 14px 40px rgba(0,0,0,.35); }
+.hs-rx-top{ display:grid; grid-template-columns:38px repeat(3,1fr); gap:8px; align-items:center; font-size:13.5px; padding:7px 0; border-bottom:1px solid var(--line); }
+.hs-rx-top span{ font-family:var(--serif); font-size:18px; }
+.hs-rx-top i{ font-style:normal; background:var(--bg); border:1px solid var(--line); padding:6px 8px; text-align:center; color:var(--ink-soft); }
+.hs-rx-r{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:9px 0; border-bottom:1px solid var(--line); font-size:14.5px; color:var(--ink-soft); }
+.hs-rx-r:last-child{ border-bottom:0; }
+@media(max-width:599px){ .hs-rx-top{ display:none; } .hs-rx{ padding:8px 16px 4px; } .hs-rx-r b{ font-size:19px; } }
+.hs-rx-r b{ font-family:var(--serif); font-weight:400; font-size:22px; color:var(--ink); white-space:nowrap; }
 .hs-steps{ list-style:none; padding:0; margin:20px 0 0; display:flex; flex-wrap:wrap; gap:10px; }
 .hs-steps li{ background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(4px); padding:9px 14px; font-size:15px; color:#fff; }
 .hs-ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }

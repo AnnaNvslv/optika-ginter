@@ -1,5 +1,10 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 (5) — slajder v3: marketinški tekstovi i fotografije salona (Ana)
+- Redosled: akcija sunčanih (ako postoji) → novi okviri → dečiji okviri od X RSD → «Saznajte cenu naočara od kuće» (kartica sa primerom recepta i cenama, link na /cena-stakala/)
+- Kratki naslovi sa cenom/popustom, jedna rečenica ispod; tekstovi u `promo_content.py` (_SL), 4 jezika
+- Pozadine: img/hs-new (zid sa okvirima, Ginter), hs-sun (sunčane), hs-wall (zid sa ogledalom, Ginter), hs-salon (deca — čeka fotografiju dečije vitrine). Obrisane hs-guess, hs-frames. ASSET_V → 34
+
 ## 2026-12-18 (4) — provera celog sajta
 - 52 stranice × telefon/tablet/računar: bez horizontalnog skrola, bez JS grešaka, svih 264 internih linkova rade
 - Forma recepta: kvačica «Ne zovite» se sada krije kad je izabran «Poziv» (`[hidden]` vs `.rconsent{display:flex}`)

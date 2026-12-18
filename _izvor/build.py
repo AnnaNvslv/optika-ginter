@@ -13,7 +13,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "33"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "34"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -878,28 +878,35 @@ def _hs_bg(name, root):
 def hero_slides(lang, root):
     P = PROMO[lang]; iv = info_vals(lang); allf = _fr_all(); slides = []
     today = TODAY_D
-    new = sorted(allf, key=lambda f: (bool(f.get("new_until") and f["new_until"] >= today), str(f.get("created_at") or "")), reverse=True)
-    if new:
-        cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(new[:16], 4))
-        slides.append(("new", "guess", P["sl_new_k"], P["sl_new_h"], f'<p class="hs-lead">{P["sl_new_p"]}</p><div class="hs-grid">{cards}</div>',
-                       f'<a class="hs-cta" href="{root}okviri/?sort=new">{P["sl_new_cta"]} <span aria-hidden="true">→</span></a>'))
+    arrow = ' <span aria-hidden="true">→</span>'
     sun = [f for f in allf if f.get("category") == "suncani" and f["is_sale"]]
     if sun:
         pct = max(round((1 - f["sale_price"] / f["price"]) * 100) for f in sun)
         cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(sorted(sun, key=lambda f: f["final"]), 4))
-        slides.append(("sale", "frames", P["sl_sale_k"], P["sl_sale_h"], f'<p class="hs-lead">{P["sl_sale_p"].format(pct=pct)}</p><div class="hs-grid">{cards}</div>',
-                       f'<a class="hs-cta" href="{root}okviri/?vrsta=suncani&amp;akcija=1">{P["sl_sale_cta"]} <span aria-hidden="true">→</span></a>'))
+        slides.append(("sale", "sun", P["sl_sale_k"], P["sl_sale_h"].format(pct=pct), P["sl_sale_p"], f'<div class="hs-grid">{cards}</div>',
+                       f'<a class="hs-cta" href="{root}okviri/?vrsta=suncani&amp;akcija=1">{P["sl_sale_cta"]}{arrow}</a>'))
+    new = sorted(allf, key=lambda f: (bool(f.get("new_until") and f["new_until"] >= today), str(f.get("created_at") or "")), reverse=True)
+    if new:
+        cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(new[:16], 4))
+        slides.append(("new", "new", P["sl_new_k"], P["sl_new_h"], P["sl_new_p"], f'<div class="hs-grid">{cards}</div>',
+                       f'<a class="hs-cta" href="{root}okviri/?sort=new">{P["sl_new_cta"]}{arrow}</a>'))
     kids = sorted([f for f in allf if f.get("gender") == "deciji"], key=lambda f: str(f.get("created_at") or ""), reverse=True)
-    steps = "".join(f'<li>{s.format(**iv)}</li>' for s in P["sl_kids_steps"])
     cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(kids, 4))
-    slides.append(("kids", "salon", P["sl_kids_k"], P["sl_kids_h"], f'<ul class="hs-steps">{steps}</ul><div class="hs-grid">{cards}</div>',
-                   f'<a class="hs-cta" href="{root}{RX_SLUG}/?za=dete">{P["sl_kids_cta"]} <span aria-hidden="true">→</span></a>'
-                   f'<a class="hs-cta hs-cta-2" href="{root}decije-naocare/">{P["sl_kids_more"]} <span aria-hidden="true">→</span></a>'))
+    slides.append(("kids", "salon", P["sl_kids_k"], P["sl_kids_h"].format(**iv), P["sl_kids_p"], f'<div class="hs-grid">{cards}</div>',
+                   f'<a class="hs-cta" href="{root}okviri/?pol=deciji">{P["sl_kids_cta"]}{arrow}</a>'
+                   f'<a class="hs-cta hs-cta-2" href="{root}{RX_SLUG}/?za=dete">{P["sl_kids_more"]}{arrow}</a>'))
+    rows = "".join(f'<div class="hs-rx-r"><span>{a}</span><b>{b}</b></div>' for a, b in P["sl_rx_rows"])
+    rxcard = (f'<div class="hs-rx"><div class="hs-rx-top"><span>OD</span><i>SPH −1,75</i><i>CYL −0,50</i><i>AX 180</i></div>'
+              f'{rows}</div>')
+    slides.append(("rx", "wall", P["sl_rx_k"], P["sl_rx_h"], P["sl_rx_p"], rxcard,
+                   f'<a class="hs-cta" href="{root}{RX_SLUG}/">{P["sl_rx_cta"]}{arrow}</a>'))
     out = []
-    for i, (k, bg, kick, h, body, cta) in enumerate(slides):
+    nb = lambda t: re.sub(r"(\d) (?=\d|RSD)", "\\1\u00a0", t)
+    for i, (k, bg, kick, h, lead, body, cta) in enumerate(slides):
+        h, lead = nb(h), nb(lead)
         hid = "" if not i else ' aria-hidden="true"'
         out.append(f'<div class="hs-slide hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>'
-                   f'{_hs_bg(bg, root)}<div class="hs-in"><span class="hs-k">{kick}</span><h2 class="hs-h">{h}</h2>{body}<div class="hs-ctas">{cta}</div></div></div>')
+                   f'{_hs_bg(bg, root)}<div class="hs-in"><span class="hs-k">{kick}</span><h2 class="hs-h">{h}</h2><p class="hs-lead">{lead}</p>{body}<div class="hs-ctas">{cta}</div></div></div>')
     bars = "".join(f'<button type="button" class="hs-dot{" is-on" if not i else ""}" aria-label="{s[3]}"><i></i></button>' for i, s in enumerate(slides))
     nav = (f'<div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="{P["sl_prev"]}">←</button><div class="hs-bars">{bars}</div>'
            f'<button type="button" class="hs-arr" data-d="1" aria-label="{P["sl_next"]}">→</button></div>') if len(slides) > 1 else ""
