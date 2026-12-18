@@ -49,7 +49,7 @@ C["sr"] = dict(
     team_kicker="Tim", team_h="Ljudi iza <em>Optike Ginter</em>",
     team=[
         ("bojana", "Bojana Ginter", "Suosnivač · medicinski optičar i optometrista", "Idejni inspirator optike i iskusan majstor — glava, ruke i srce Optike Ginter."),
-        ("ervin", "Ervin Ginter", "Suosnivač · medicinski optičar", "Veliko iskustvo u izboru naočara i složenoj korekciji. Govori srpski, mađarski i engleski."),
+        ("ervin", "Ervin Ginter", "Suosnivač · medicinski optičar i optometrista", "Veliko iskustvo u izboru naočara i složenoj korekciji: astigmatizam, prizmatska korekcija, progresivna stakla. Govori srpski, mađarski i engleski."),
         ("anna", "Anna Novoselova", "Medicinski optičar i optometrista", "Iskustvo u optici više od 18 godina. Govori srpski i ruski. Pitanje možete postaviti u Telegramu."),
     ],
     team_q="„Kvalitetan vid može biti dostupan. Radimo da biste dobro videli.”",
@@ -109,7 +109,7 @@ C["hu"] = dict(
     team_kicker="Csapat", team_h="Az <em>Optika Ginter</em> csapata",
     team=[
         ("bojana", "Bojana Ginter", "Társalapító · látszerész és optometrista", "Az optika ötletgazdája és tapasztalt mester — az Optika Ginter feje, keze és szíve."),
-        ("ervin", "Ervin Ginter", "Társalapító · látszerész", "Nagy tapasztalat a szemüvegválasztásban és az összetett korrekcióban. Szerbül, magyarul és angolul beszél."),
+        ("ervin", "Ervin Ginter", "Társalapító · látszerész és optometrista", "Nagy tapasztalat a szemüvegválasztásban és az összetett korrekcióban: asztigmia, prizmás korrekció, progresszív lencsék. Szerbül, magyarul és angolul beszél."),
         ("anna", "Anna Novoselova", "Látszerész és optometrista", "Több mint 18 év tapasztalat az optikában. Szerbül és oroszul beszél. Kérdését Telegramon is felteheti."),
     ],
     team_q="„A minőségi látás lehet megfizethető. Azért dolgozunk, hogy Ön jól lásson.”",
@@ -169,7 +169,7 @@ C["en"] = dict(
     team_kicker="Team", team_h="The people behind <em>Optika Ginter</em>",
     team=[
         ("bojana", "Bojana Ginter", "Co-founder · dispensing optician & optometrist", "The inspiration behind the store and an experienced master — the head, hands and heart of Optika Ginter."),
-        ("ervin", "Ervin Ginter", "Co-founder · dispensing optician", "Extensive experience in fitting glasses and complex correction. Speaks Serbian, Hungarian and English."),
+        ("ervin", "Ervin Ginter", "Co-founder · dispensing optician & optometrist", "Extensive experience in fitting glasses and complex correction: astigmatism, prismatic correction, progressive lenses. Speaks Serbian, Hungarian and English."),
         ("anna", "Anna Novoselova", "Dispensing optician & optometrist", "More than 18 years of experience in optics. Speaks Serbian and Russian. You can ask her a question on Telegram."),
     ],
     team_q="“Good vision can be affordable. We work so that you see well.”",
@@ -229,7 +229,7 @@ C["ru"] = dict(
     team_kicker="Команда", team_h="Люди <em>Optika Ginter</em>",
     team=[
         ("bojana", "Бояна Гинтер", "Сооснователь · медицинский оптик и оптометрист", "Идейный вдохновитель оптики, опытный мастер — голова, руки и сердце Optika Ginter."),
-        ("ervin", "Эрвин Гинтер", "Сооснователь · медицинский оптик", "Большой опыт в подборе очков и сложной коррекции. Говорит на сербском, венгерском и английском."),
+        ("ervin", "Эрвин Гинтер", "Сооснователь · медицинский оптик и оптометрист", "Большой опыт в подборе очков и сложной коррекции: астигматизм, призматическая коррекция, прогрессивные линзы. Говорит на сербском, венгерском и английском."),
         ("anna", "Анна Новоселова", "Медицинский оптик и оптометрист", "Опыт работы в оптике более 18 лет. Говорит на сербском и русском. Задать вопрос можно, написав в Telegram."),
     ],
     team_q="«Качественное зрение может быть доступным. Мы трудимся, чтобы вы хорошо видели.»",
