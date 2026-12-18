@@ -38,7 +38,7 @@ INFO["decije-naocare"]["sr"] = dict(
         ("Šta su Stellest stakla?", "Essilor Stellest su stakla za decu sa miopijom: koriguju vid i istovremeno usporavaju napredak miopije. Kod nas su uvek 10% ispod preporučene cene: 17.640 RSD po staklu."),
         ('Možemo li doneti recept oftalmologa?', 'Da, naravno! Pomoći ćemo da izaberete okvir, dogovorićemo se oko stakala i izradićemo naočare po receptu lekara.'),
         ('Šta ako dete polomi naočare?', 'Podešavanje i sitne popravke naočara kupljenih kod nas (zavrtnji, jastučići za nos) su besplatni. Ako naočare ne mogu da se poprave, možemo da poručimo okvir od dobavljača i premestimo stakla u novi okvir.'),
-        ('Koliko se čeka na naočare?', 'Izrada naočara je od 1 dana, u zavisnosti od izabranih stakala i recepta. Stakla po receptu izrađuju se od 3 do 14 radnih dana.'),
+        ('Koliko se čeka na naočare?', 'Izrada naočara je od 1 dana, u zavisnosti od izabranih stakala i recepta. Stakla po receptu izrađuju se od 3 do 15 radnih dana.'),
     ],
 )
 INFO["decije-naocare"]["hu"] = dict(
@@ -71,7 +71,7 @@ INFO["decije-naocare"]["hu"] = dict(
         ("Mik azok a Stellest lencsék?", "Az Essilor Stellest myopiás gyerekeknek készült lencse: korrigálja a látást, és közben lassítja a myopia romlását. Nálunk mindig 10%-kal az ajánlott ár alatt: 17 640 RSD/lencse."),
         ('Hozhatunk szemész receptet?', 'Igen, természetesen! Segítünk kiválasztani a keretet, megbeszéljük a lencséket, és elkészítjük a szemüveget az orvosi recept alapján.'),
         ('Mi van, ha a gyerek eltöri a szemüveget?', 'A nálunk vásárolt szemüvegek beállítása és apró javítása (csavarok, orrpárnák) ingyenes. Ha a szemüveg nem javítható, megrendelhetjük a keretet a beszállítótól, és a lencséket áttesszük az új keretbe.'),
-        ('Mennyit kell várni a szemüvegre?', 'A szemüveg elkészítése 1 naptól, a választott lencsétől és a recepttől függően. A recept szerint gyártott lencsék elkészítése 3–14 munkanap.'),
+        ('Mennyit kell várni a szemüvegre?', 'A szemüveg elkészítése 1 naptól, a választott lencsétől és a recepttől függően. A recept szerint gyártott lencsék elkészítése 3–15 munkanap.'),
     ],
 )
 INFO["decije-naocare"]["en"] = dict(
@@ -104,7 +104,7 @@ INFO["decije-naocare"]["en"] = dict(
         ("What are Stellest lenses?", "Essilor Stellest are lenses for children with myopia: they correct vision and slow the progression of myopia. With us they are always 10% below the recommended price: 17,640 RSD per lens."),
         ("Can we bring an ophthalmologist's prescription?", "Yes, of course! We will help you choose the frame, agree on the lenses and make the glasses to the doctor's prescription."),
         ('What if my child breaks the glasses?', 'Adjustments and small repairs (screws, nose pads) for glasses bought from us are free. If the glasses cannot be repaired, we can order the frame from the supplier and move the lenses into the new frame.'),
-        ('How long do the glasses take?', 'Glasses are ready from 1 day, depending on the lenses chosen and the prescription. Lenses made to prescription take 3 to 14 working days.'),
+        ('How long do the glasses take?', 'Glasses are ready from 1 day, depending on the lenses chosen and the prescription. Lenses made to prescription take 3 to 15 working days.'),
     ],
 )
 INFO["decije-naocare"]["ru"] = dict(
@@ -137,7 +137,7 @@ INFO["decije-naocare"]["ru"] = dict(
         ("Что такое линзы Stellest?", "Essilor Stellest — линзы для детей с миопией: корригируют зрение и одновременно замедляют прогрессирование миопии. У нас всегда на 10% ниже рекомендованной цены: 17 640 RSD за линзу."),
         ('Можно прийти с рецептом офтальмолога?', 'Да, конечно! Поможем подобрать оправу, определимся с линзами и изготовим очки по рецепту от врача.'),
         ('Что если ребёнок сломает очки?', 'Подгонка и мелкий ремонт очков, купленных у нас (винты, носоупоры), бесплатны. Если очки невозможно починить, можно заказать оправу у поставщика и переставить линзы в новую оправу.'),
-        ('Сколько ждать очки?', 'Изготовление очков от 1 дня, в зависимости от выбранных линз и рецепта. Рецептурные линзы изготавливаются от 3 до 14 рабочих дней.'),
+        ('Сколько ждать очки?', 'Изготовление очков от 1 дня, в зависимости от выбранных линз и рецепта. Рецептурные линзы изготавливаются от 3 до 15 рабочих дней.'),
     ],
 )
 

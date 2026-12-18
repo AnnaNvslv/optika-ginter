@@ -1,5 +1,14 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 — slajder akcija, Telegram, astigmatizam, forma «cena po receptu» (Ana)
+- Početna: desna fotografija u hero → slajder iz kataloga (`hero_slides` u build.py, tekstovi `promo_content.py`): «Novo» (oznaka Novo, pa poslednji dodati, 4 okvira), «Akcija sunčanih» (samo dok sunčani imaju akcijsku cenu u CRM-u — skine se popust → slajd nestaje sam pri sledećoj sborci), «Deca» (2 okvira + kako poručiti). Menja se na 7 s, strelice/tačke/swipe
+- Katalog razume `?vrsta=suncani`, `?akcija=1`, `?sort=new` (linkovi iz slajdera)
+- Blok «Pitanja na ruskom — pišite Ani» (#telegram) sa fotografijom i dugmetom na t.me/AnnaNvslv (4 jezika)
+- `/decije-naocare/`: blok «Stakla za astigmatizam» (cilindar do 2,00 D od 2.000/3.200 RSD par, preko 2,00 D od 2.400 po staklu; rok 1 dan / 3–15 r. dana) + forma recepta; FAQ rok 3–14 → 3–15
+- Nova stranica `/cena-stakala/` (4 jezika, u sitemap-u): forma recepta OD/OS — sfera, cilindar, osa, adicija, prizma+baza (prikaz po potrebi), PD; odgovor na e-mail ili Viber, bez poziva; objašnjenja «šta gde upisati»
+- Forma → Edge funkcija `lens-inquiry` → tabela `lens_inquiries` (RLS staff_only) + Telegram Ani. U CRM-u još nema prikaza — upiti su u bazi i u Telegramu
+- `assets/recept.js`; ASSET_V 28 → 29
+
 ## 2026-12-16 — SEO: title/description po podacima iz Search Console (Ana)
 - Progresivne i Stellest: cena odmah u title (12.500 / 17.640 RSD po staklu), 4 jezika. Pri promeni cena ispraviti i title/desc u `varilux_content.py` i `stellest_content.py` (upisane su ručno)
 - Description na glavnim stranicama skraćen na ~150 znakova, da se ne seče u rezultatima

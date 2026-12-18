@@ -7,12 +7,13 @@ from stellest_content import ST, st_prices, ST_PRICE
 from varilux_content import VX, vx_prices
 from info_content import INFO, INFO_SLUGS
 from frames_seo_content import FS, BRAND_NAME, plural
+from promo_content import PROMO, TELEGRAM, RX_SLUG
 
 DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "28"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "29"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -39,7 +40,7 @@ CAT_JS = open(f"{BASE}/catalog.js", encoding="utf-8").read()
 # a rezervaciju šalje Edge funkciji reserve-frame (sajt nema pristup bazi).
 SUPA_URL = "https://flxewreibnkyfoccfjtg.supabase.co"
 SUPA_KEY = "sb_publishable_GtVx_U91nCREZ-fq4yfLLw_NLsvQYGQ"
-SUB_PAGES = ["okviri", "privatnost", "stellest", "progresivne-naocare", KS_SLUG, KS_PREVIEW] + INFO_SLUGS
+SUB_PAGES = ["okviri", "privatnost", "stellest", "progresivne-naocare", KS_SLUG, KS_PREVIEW, RX_SLUG] + INFO_SLUGS
 HIDDEN = {KS_PREVIEW}  # noindex, bez sitemap-a i linkova
 CL_BRANDS = {"Alcon", "Bausch + Lomb", "Johnson & Johnson", "CooperVision"}  # pločice → /kontaktna-sociva/
 fav = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{P["logo-og"]["vb"]}"><path d="{P["logo-og"]["d"]}"/></svg>'
@@ -193,6 +194,7 @@ def build(lang):
         "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
         "LENSES": "".join(brand_tile(b, root, KS_SLUG + "/" if b in CL_BRANDS else None) for b in LENSES),
         "alt_salon": ALT[lang][0], "H1": d["title"].split(" | ")[0],
+        "HERO_SLIDES": hero_slides(lang, root), "RU_BLOCK": ru_block(lang, root),
     })
     svc_nav(lang, v, "")
     return render(TPL, v)
@@ -822,13 +824,187 @@ def info_page(lang, slug, d, v, root):
   {f'<p class="ks-pay-note">{t["price_note"]}</p>' if t['price_note'] else ''}
   <p style="margin-top:20px"><a class="link-gold" href="{link}">{t['link_txt']}</a></p>
 </div></section>
+{(ast_block(lang) + rx_form(lang, "dete").replace("{{PRIV}}", "../privatnost/")) if slug == "decije-naocare" else ""}
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
   <div class="accordion">{faq}</div>
 </div></section>
 {schema_js}"""
-    v.update({"SUB_TITLE": t["title"], "SUB_DESC": t["desc"], "BODY": body, "SUB_SCRIPT": ST_JS,
-              "SUB_CSS_LINK": v["SUB_CSS_LINK"] + "\n" + ST_CSS + "\n" + KS_CSS})
+    kids = slug == "decije-naocare"
+    v.update({"SUB_TITLE": t["title"], "SUB_DESC": t["desc"], "BODY": body,
+              "SUB_SCRIPT": (rx_script(lang, root, slug) + "\n" if kids else "") + ST_JS,
+              "SUB_CSS_LINK": v["SUB_CSS_LINK"] + "\n" + ST_CSS + "\n" + KS_CSS + ("\n" + RX_CSS if kids else "")})
+
+
+# ── Akcije na početnoj, Telegram, astigmatizam, forma recepta (Ana, 18.12.2026) ─────────
+# Slajder na početnoj se puni iz kataloga pri svakoj sborci (svaki dan u 04:20):
+#  «Novo» — okviri sa oznakom «Novo» (new_until), pa najnoviji dodati; «Akcija» — sunčani sa
+#  akcijskom cenom (slajd nestaje kad se skine popust u CRM-u); «Deca» — dečiji okviri + kako poručiti.
+def _fr_all():
+    return [f for fr in (FR_BRANDS or {}).values() for f in fr if not f.get("is_sold") and f.get("photos")]
+
+def _pick_brands(fs, n):
+    """Do n okvira, brendovi naizmenično (da ne bude 4 ista)."""
+    by, out, i = {}, [], 0
+    for f in fs: by.setdefault(f["bslug"], []).append(f)
+    order = list(dict.fromkeys(f["bslug"] for f in fs))
+    while len(out) < min(n, len(fs)):
+        for b in order:
+            if i < len(by[b]) and len(out) < n: out.append(by[b][i])
+        i += 1
+    return out
+
+def _hs_card(f, lang, root):
+    t = thumb_attrs(f).replace('sizes="(max-width: 760px) 94vw, 300px"', 'sizes="(min-width:900px) 18vw, 45vw"')
+    return (f'<a class="hs-f" href="{root}okviri/{f["bslug"]}/{f["slug"]}/"><span class="hs-ph"><img {t} alt="{H.escape(f["bname"] + " " + f["model"])}" loading="lazy" width="400" height="300"></span>'
+            f'<span class="hs-b">{H.escape(f["bname"])}</span><span class="hs-p">{price_html(f, lang)}</span></a>')
+
+def hero_slides(lang, root):
+    P = PROMO[lang]; iv = info_vals(lang); allf = _fr_all(); slides = []
+    today = TODAY_D
+    new = sorted(allf, key=lambda f: (bool(f.get("new_until") and f["new_until"] >= today), str(f.get("created_at") or "")), reverse=True)
+    if new:
+        cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(new[:16], 4))
+        slides.append(("new", P["sl_new_k"], P["sl_new_h"], f'<p class="hs-lead">{P["sl_new_p"]}</p><div class="hs-grid">{cards}</div>',
+                       f'<a class="hs-cta" href="{root}okviri/?sort=new">{P["sl_new_cta"]} <span aria-hidden="true">→</span></a>'))
+    sun = [f for f in allf if f.get("category") == "suncani" and f["is_sale"]]
+    if sun:
+        pct = max(round((1 - f["sale_price"] / f["price"]) * 100) for f in sun)
+        cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(sorted(sun, key=lambda f: f["final"]), 4))
+        slides.append(("sale", P["sl_sale_k"], P["sl_sale_h"], f'<p class="hs-lead">{P["sl_sale_p"].format(pct=pct)}</p><div class="hs-grid">{cards}</div>',
+                       f'<a class="hs-cta" href="{root}okviri/?vrsta=suncani&amp;akcija=1">{P["sl_sale_cta"]} <span aria-hidden="true">→</span></a>'))
+    kids = sorted([f for f in allf if f.get("gender") == "deciji"], key=lambda f: str(f.get("created_at") or ""), reverse=True)
+    steps = "".join(f'<li><span class="why-mark dash"></span>{s.format(**iv)}</li>' for s in P["sl_kids_steps"])
+    cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(kids, 2))
+    slides.append(("kids", P["sl_kids_k"], P["sl_kids_h"], f'<div class="hs-kids"><ul class="hs-steps">{steps}</ul><div class="hs-grid hs-grid-2">{cards}</div></div>',
+                   f'<a class="hs-cta" href="{root}{RX_SLUG}/?za=dete">{P["sl_kids_cta"]} <span aria-hidden="true">→</span></a>'
+                   f'<a class="hs-cta hs-cta-2" href="{root}decije-naocare/">{P["sl_kids_more"]} <span aria-hidden="true">→</span></a>'))
+    out = []
+    for i, (k, kick, h, body, cta) in enumerate(slides):
+        hid = "" if not i else ' aria-hidden="true"'
+        out.append(f'<div class="hs-slide hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>'
+                   f'<span class="kicker">{kick}</span><h2 class="hs-h">{h}</h2>{body}<div class="hs-ctas">{cta}</div></div>')
+    dots = "".join(f'<button type="button" class="hs-dot{" is-on" if not i else ""}" aria-label="{s[2]}"></button>' for i, s in enumerate(slides))
+    nav = (f'<div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="{P["sl_prev"]}">←</button>{dots}'
+           f'<button type="button" class="hs-arr" data-d="1" aria-label="{P["sl_next"]}">→</button></div>') if len(slides) > 1 else ""
+    return f'<div class="hs" id="heroSlider" aria-roledescription="carousel">{"".join(out)}{nav}</div>'
+
+def ru_block(lang, root):
+    P = PROMO[lang]
+    ph = (f'<img src="{root}img/anna-600.webp" srcset="{root}img/anna-600.webp 600w, {root}img/anna-1000.webp 1000w" sizes="(min-width:900px) 34vw, 100vw" alt="{P["ru_alt"]}" loading="lazy">'
+          if os.path.exists(f"{OUT}/img/anna-600.webp") else "")
+    ru = f'<p class="ru-ru" lang="ru">{P["ru_ru"]}</p>' if P["ru_ru"] else ""
+    return f"""<section class="ru-sec" id="telegram"><div class="wrap ru-grid">
+  <div class="ru-ph reveal">{ph}</div>
+  <div class="ru-txt reveal">
+    <span class="kicker">{P['ru_k']}</span><h2 class="h-sec">{P['ru_h']}</h2>
+    <p class="lead">{P['ru_p']}</p>{ru}
+    <div class="btn-row"><a class="btn dark" href="{TELEGRAM}" target="_blank" rel="noopener"><span>{P['ru_btn']}<span class="hide-sm"> · @AnnaNvslv</span></span></a></div>
+    <p style="margin-top:22px"><a class="link-gold" href="{root}{RX_SLUG}/">{P['ru_rx']}</a></p>
+  </div>
+</div></section>"""
+
+def ast_block(lang):
+    P = PROMO[lang]
+    rows = "".join(f'<div class="why-item"><span class="why-mark dash"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["ast_rows"])
+    return f"""<section id="astigmatizam"><div class="wrap">
+  <span class="kicker">{P['ast_k']}</span><h2 class="h-sec">{P['ast_h']}</h2>
+  <p class="lead" style="max-width:760px;margin-top:22px">{P['ast_p']}</p>
+  <div class="why-grid" style="margin-top:40px">{rows}</div>
+  <p style="margin-top:30px"><a class="btn dark" href="#recept"><span>{P['ast_cta']}</span></a></p>
+</div></section>"""
+
+def rx_form(lang, who=""):
+    P = PROMO[lang]
+    opt = lambda o, sel="": "".join(f'<option value="{a}"{" selected" if a == sel else ""}>{b}</option>' for a, b in o)
+    def eye(k):
+        s = lambda n, lab, rx, cls="": f'<div class="rfield{cls}"><label class="f" for="rx_{k}_{n}">{lab}</label><select id="rx_{k}_{n}" name="{k}_{n}" data-rx="{rx}"></select></div>'
+        return (f'<fieldset class="ks-eye"><legend>{P[k]}</legend><div class="rx-params">'
+                + s("sph", P["f_sph"], "sph") + s("cyl", P["f_cyl"], "cyl")
+                + f'<div class="rfield"><label class="f" for="rx_{k}_ax">{P["f_ax"]}</label><input type="text" id="rx_{k}_ax" name="{k}_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div>'
+                + s("add", P["f_add"], "add", " rx-add")
+                + s("pr", P["f_pr"], "pr", " rx-pr")
+                + f'<div class="rfield rx-pr"><label class="f" for="rx_{k}_base">{P["f_base"]}</label><select id="rx_{k}_base" name="{k}_base">{opt(P["base_o"])}</select></div>'
+                + '</div></fieldset>')
+    reply = "".join(f'<label class="rx-radio"><input type="radio" name="reply" value="{a}"{" checked" if not i else ""}><span>{b}</span></label>' for i, (a, b) in enumerate(P["reply_o"]))
+    help_ = "".join(f'<div class="ks-term"><span class="why-mark"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["help"])
+    return f"""<section class="st-panel" id="recept"><div class="wrap ks-order">
+  <div>
+    <span class="kicker">{P['rx_form_k']}</span><h2 class="h-sec">{P['rx_form_h']}</h2>
+    <div id="rxBox" style="margin-top:36px"><form id="rxForm" class="rform ks-form" novalidate>
+      <div class="rrow">
+        <div class="rfield"><label class="f" for="rxWho">{P['rx_who']}</label><select id="rxWho" name="who">{opt(P['rx_who_o'], who)}</select></div>
+        <div class="rfield"><label class="f" for="rxType">{P['rx_type']}</label><select id="rxType" name="glasses">{opt(P['rx_type_o'], 'ne_znam')}</select></div>
+      </div>
+      {eye('od')}{eye('os')}
+      <label class="rconsent rx-pron"><input type="checkbox" id="rxPrOn"><span>{P['f_prism_show']}</span></label>
+      <div class="rfield"><label class="f" for="rxPd">{P['f_pd']}</label><input type="text" id="rxPd" name="pd" inputmode="decimal" maxlength="12" placeholder="62"></div>
+      <div class="rfield" style="margin-top:18px"><label class="f" for="rxName">{P['f_name']}</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
+      <div class="rfield"><span class="f rx-lab">{P['f_reply']}</span><div class="rx-radios">{reply}</div></div>
+      <div class="rfield" id="rxEmailF"><label class="f" for="rxEmail">{P['f_email']}</label><input type="email" id="rxEmail" name="email" autocomplete="email" maxlength="120"></div>
+      <div class="rfield" id="rxViberF" hidden><label class="f" for="rxViber">{P['f_viber']}</label><input type="tel" id="rxViber" name="viber" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="{P['f_phone_ph']}"></div>
+      <div class="rfield"><label class="f" for="rxComment">{P['f_comment']}</label><textarea id="rxComment" name="comment" maxlength="1000" placeholder="{H.escape(P['f_comment_ph'])}"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="rconsent"><input type="checkbox" id="rxConsent"><span>{P['consent']} <a href="{{{{PRIV}}}}" target="_blank">{P['privacy']}</a>.</span></label>
+      <button type="submit" class="btn-dark" id="rxBtn">{P['btn_send']}</button>
+      <p class="rerr" id="rxErr" role="alert" hidden></p>
+      <p class="rnote">{P['rx_note']}</p>
+    </form></div>
+  </div>
+  <div>
+    <span class="kicker">{P['help_k']}</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">{P['help_h']}</h2>
+    <div class="ks-terms" style="margin-top:32px">{help_}</div>
+    <p style="margin-top:22px"><a class="link-gold" href="{TELEGRAM}" target="_blank" rel="noopener">{P['help_tg']}</a></p>
+  </div>
+</div></section>"""
+
+RX_CSS = """<style>
+.rx-params{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.ks-form input[type=text]{ width:100%; height:44px; border:1px solid var(--line); background:var(--white); border-radius:0; padding:0 12px; font-family:var(--sans); font-size:16px; color:var(--ink); }
+#rxForm:not(.rx-has-add) .rx-add, #rxForm:not(.rx-has-pr) .rx-pr{ display:none; }
+.rx-pron{ margin:4px 0 14px; }
+.rx-lab{ display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+.rx-radios{ display:flex; gap:10px; }
+.rx-radio{ flex:1; cursor:pointer; }
+.rx-radio input{ position:absolute; opacity:0; }
+.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:12px; font-size:14px; letter-spacing:.06em; }
+.rx-radio input:checked + span{ border-color:var(--black); background:var(--black); color:var(--gold-light); }
+.rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
+#rxForm textarea::placeholder{ color:var(--ink-faint); }
+</style>"""
+
+def rx_script(lang, root, page):
+    P = PROMO[lang]
+    t = {k: P[k] for k in P if k.startswith(("e_", "ok"))}
+    cfg = {"lang": lang, "fn": SUPA_URL + "/functions/v1/lens-inquiry", "phone": PHONE_DISPLAY, "phoneTel": PHONE_TEL, "t": t, "page": page}
+    return ("<script>window.RX_CFG=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
+            f'<script src="{root}assets/recept.js?v={ASSET_V}"></script>\n'
+            "<script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>")
+
+def rx_page(lang, d, v, root):
+    P = PROMO[lang]; tel = f"tel:{PHONE_TEL}"
+    url = f"{DOMAIN}{PATH[lang]}{RX_SLUG}/"
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": INFO["decije-naocare"][lang]["crumb_home"], "item": DOMAIN + PATH[lang]},
+        {"@type": "ListItem", "position": 2, "name": P["rx_nav"], "item": url}]}
+    body = f"""<section class="sub-top"><div class="wrap">
+  <span class="kicker">{P['rx_kicker']}</span>
+  <h1 class="h-sec">{P['rx_h1']}</h1>
+  <span class="sub-rule"></span>
+  <p class="lead" style="max-width:720px">{P['rx_lead']}</p>
+  <div class="st-btns"><a href="#recept" class="btn dark"><span>{P['btn_send']}</span></a><a href="{TELEGRAM}" class="btn" target="_blank" rel="noopener"><span>Telegram · @AnnaNvslv</span></a></div>
+</div></section>
+{rx_form(lang).replace("{{PRIV}}", "../privatnost/")}
+<section><div class="wrap">
+  <span class="kicker">{P['ast_k']}</span><h2 class="h-sec">{P['ast_h']}</h2>
+  <p class="lead" style="max-width:760px;margin-top:22px">{P['ast_p']}</p>
+  <div class="why-grid" style="margin-top:40px">{"".join(f'<div class="why-item"><span class="why-mark dash"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["ast_rows"])}</div>
+</div></section>
+<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>"""
+    v.update({"SUB_TITLE": P["rx_title"], "SUB_DESC": P["rx_desc"], "BODY": body,
+              "SUB_SCRIPT": rx_script(lang, root, "cena-stakala") + "\n" + ST_JS,
+              "SUB_CSS_LINK": v["SUB_CSS_LINK"] + "\n" + ST_CSS + "\n" + KS_CSS + "\n" + RX_CSS})
+
 
 def build_sub(lang, slug):
     d, v = base_vars(lang)
@@ -880,6 +1056,8 @@ def build_sub(lang, slug):
         vx_page(lang, d, v, root)
     elif slug in INFO_SLUGS:
         info_page(lang, slug, d, v, root)
+    elif slug == RX_SLUG:
+        rx_page(lang, d, v, root)
     elif slug in (KS_SLUG, KS_PREVIEW):
         ks_page(lang, d, v, root, preview=slug == KS_PREVIEW)
     else:
@@ -1334,6 +1512,7 @@ open(OUT + "/assets/catalog.css", "w", encoding="utf-8").write(CAT_CSS)
 open(OUT + "/assets/catalog.js", "w", encoding="utf-8").write(CAT_JS)
 open(OUT + "/404.html", "w", encoding="utf-8").write(page_404())
 open(OUT + "/assets/kontakt.js", "w", encoding="utf-8").write(open(f"{BASE}/kontakt.js", encoding="utf-8").read())
+open(OUT + "/assets/recept.js", "w", encoding="utf-8").write(open(f"{BASE}/recept.js", encoding="utf-8").read())
 for l in LANGS:
     p = OUT + PATH[l]; os.makedirs(p, exist_ok=True)
     open(p + "index.html", "w", encoding="utf-8").write(build(l))
@@ -1345,7 +1524,7 @@ TODAY = datetime.date.today().isoformat()
 FRAME_PATHS = write_frame_pages()
 write_redirects()
 FEED_N = write_feed()
-urls = "\n".join(f"  <url><loc>{DOMAIN}{PATH[l]}{s}</loc><lastmod>{TODAY}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{PATH[a]}{s}"/>' for a in LANGS) + "</url>" for s in ["", "okviri/", "progresivne-naocare/", "stellest/", KS_SLUG + "/", "privatnost/"] + [s + "/" for s in INFO_SLUGS] + FRAME_PATHS for l in LANGS)
+urls = "\n".join(f"  <url><loc>{DOMAIN}{PATH[l]}{s}</loc><lastmod>{TODAY}</lastmod>" + "".join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{DOMAIN}{PATH[a]}{s}"/>' for a in LANGS) + "</url>" for s in ["", "okviri/", "progresivne-naocare/", "stellest/", KS_SLUG + "/", RX_SLUG + "/", "privatnost/"] + [s + "/" for s in INFO_SLUGS] + FRAME_PATHS for l in LANGS)
 open(OUT + "/sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n')
 open(OUT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 print(f"ok — okviri: {FR_SRC}, brendova {len(FR_BRANDS)}, modela {sum(len(x) for x in FR_BRANDS.values())}, stranica modela/brendova {len(FRAME_PATHS) * len(LANGS)}, feed {FEED_N}")

@@ -19,12 +19,12 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="hu_HU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=28">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=29">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=28">
-<link rel="stylesheet" href="../../assets/catalog.css?v=28">
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/catalog.css?v=29">
 <style>
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
@@ -154,6 +154,20 @@
 .ks-soon .btn:hover{ color:var(--black); }
 </style>
 <style>
+.rx-params{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.ks-form input[type=text]{ width:100%; height:44px; border:1px solid var(--line); background:var(--white); border-radius:0; padding:0 12px; font-family:var(--sans); font-size:16px; color:var(--ink); }
+#rxForm:not(.rx-has-add) .rx-add, #rxForm:not(.rx-has-pr) .rx-pr{ display:none; }
+.rx-pron{ margin:4px 0 14px; }
+.rx-lab{ display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+.rx-radios{ display:flex; gap:10px; }
+.rx-radio{ flex:1; cursor:pointer; }
+.rx-radio input{ position:absolute; opacity:0; }
+.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:12px; font-size:14px; letter-spacing:.06em; }
+.rx-radio input:checked + span{ border-color:var(--black); background:var(--black); color:var(--gold-light); }
+.rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
+#rxForm textarea::placeholder{ color:var(--ink-faint); }
+</style>
+<style>
 .hide-sm{ display:none; } @media(min-width:560px){ .hide-sm{ display:inline; } }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .main-nav a.active{ color:var(--gold-light); border-color:var(--gold-light); }
@@ -170,8 +184,8 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=28#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=28#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=29#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=29#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Menü">
@@ -224,6 +238,40 @@
   
   <p style="margin-top:20px"><a class="link-gold" href="../stellest/">Bővebben a Stellest lencsékről →</a></p>
 </div></section>
+<section id="astigmatizam"><div class="wrap">
+  <span class="kicker">Asztigmia</span><h2 class="h-sec">Lencsék asztigmiára — <em>túlfizetés nélkül</em></h2>
+  <p class="lead" style="max-width:760px;margin-top:22px">Cilinderes receptre gyakran 15 000 dináros vagy magasabb árat hallani. Nálunk az asztigmiás lencsék bevonat nélkül 2000 RSD/pártól, tükröződésmentes bevonattal 3200 RSD/pártól kaphatók.</p>
+  <div class="why-grid" style="margin-top:40px"><div class="why-item"><span class="why-mark dash"></span><h3>Cilinder 2,00 D-ig</h3><p>bevonat nélkül 2000 RSD/pártól<br>tükröződésmentes bevonattal 3200 RSD/pártól</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Cilinder 2,00 D felett</h3><p>2400 RSD/lencsétől</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Határidő</h3><p>raktári lencsék 1 naptól<br>rendelésre 3–15 munkanap</p></div></div>
+  <p style="margin-top:30px"><a class="btn dark" href="#recept"><span>Írja be a receptet — árat és határidőt üzenetben küldünk</span></a></p>
+</div></section><section class="st-panel" id="recept"><div class="wrap ks-order">
+  <div>
+    <span class="kicker">Recept</span><h2 class="h-sec">Adatok <em>a receptből</em></h2>
+    <div id="rxBox" style="margin-top:36px"><form id="rxForm" class="rform ks-form" novalidate>
+      <div class="rrow">
+        <div class="rfield"><label class="f" for="rxWho">Kinek készül a szemüveg</label><select id="rxWho" name="who"><option value="dete" selected>Gyereknek</option><option value="odrasli">Felnőttnek</option></select></div>
+        <div class="rfield"><label class="f" for="rxType">Szemüveg típusa</label><select id="rxType" name="glasses"><option value="daljina">Távolra</option><option value="blizina">Közelre / olvasáshoz</option><option value="progresivne">Progresszív</option><option value="ne_znam" selected>Nem tudom</option></select></div>
+      </div>
+      <fieldset class="ks-eye"><legend>Jobb szem · OD</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_od_sph">Szféra</label><select id="rx_od_sph" name="od_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_od_cyl">Cilinder</label><select id="rx_od_cyl" name="od_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_od_ax">Tengely</label><input type="text" id="rx_od_ax" name="od_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_od_add">Addíció</label><select id="rx_od_add" name="od_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_pr">Prizma</label><select id="rx_od_pr" name="od_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_base">Bázis</label><select id="rx_od_base" name="od_base"><option value="" selected>—</option><option value="gore">fel</option><option value="dole">le</option><option value="unutra">be</option><option value="spolja">ki</option></select></div></div></fieldset><fieldset class="ks-eye"><legend>Bal szem · OS</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_os_sph">Szféra</label><select id="rx_os_sph" name="os_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_os_cyl">Cilinder</label><select id="rx_os_cyl" name="os_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_os_ax">Tengely</label><input type="text" id="rx_os_ax" name="os_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_os_add">Addíció</label><select id="rx_os_add" name="os_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_pr">Prizma</label><select id="rx_os_pr" name="os_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_base">Bázis</label><select id="rx_os_base" name="os_base"><option value="" selected>—</option><option value="gore">fel</option><option value="dole">le</option><option value="unutra">be</option><option value="spolja">ki</option></select></div></div></fieldset>
+      <label class="rconsent rx-pron"><input type="checkbox" id="rxPrOn"><span>A receptben prizma is szerepel</span></label>
+      <div class="rfield"><label class="f" for="rxPd">Pupillatávolság (PD), ha szerepel</label><input type="text" id="rxPd" name="pd" inputmode="decimal" maxlength="12" placeholder="62"></div>
+      <div class="rfield" style="margin-top:18px"><label class="f" for="rxName">Név</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
+      <div class="rfield"><span class="f rx-lab">Hogyan válaszoljunk</span><div class="rx-radios"><label class="rx-radio"><input type="radio" name="reply" value="email" checked><span>E-mail</span></label><label class="rx-radio"><input type="radio" name="reply" value="viber"><span>Viber</span></label></div></div>
+      <div class="rfield" id="rxEmailF"><label class="f" for="rxEmail">E-mail</label><input type="email" id="rxEmail" name="email" autocomplete="email" maxlength="120"></div>
+      <div class="rfield" id="rxViberF" hidden><label class="f" for="rxViber">Viber-szám</label><input type="tel" id="rxViber" name="viber" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="06x xxx xxxx"></div>
+      <div class="rfield"><label class="f" for="rxComment">Megjegyzés (nem kötelező)</label><textarea id="rxComment" name="comment" maxlength="1000" placeholder="pl. «van keretem», «számítógéphez is kell»"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="rconsent"><input type="checkbox" id="rxConsent"><span>Hozzájárulok, hogy az Optika Ginter a megkeresés megválaszolása céljából kezelje adataimat, az <a href="../privatnost/" target="_blank">adatvédelmi szabályzat szerint</a>.</span></label>
+      <button type="submit" class="btn-dark" id="rxBtn">Küldés — árat üzenetben</button>
+      <p class="rerr" id="rxErr" role="alert" hidden></p>
+      <p class="rnote">Munkaidőben válaszolunk, általában még aznap. Az ár tájékoztató jellegű; a pontosat a recept megtekintése után az üzletben erősítjük meg.</p>
+    </form></div>
+  </div>
+  <div>
+    <span class="kicker">A recept olvasása</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">Mit <em>hova írjon</em></h2>
+    <div class="ks-terms" style="margin-top:32px"><div class="ks-term"><span class="why-mark"></span><h3>OD és OS</h3><p>Az OD (D, R) a jobb szem, az OS (L) a bal szem. Ha OU szerepel — mindkét szemre ugyanaz.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Szféra — SPH, sph</h3><p>A fő dioptria, mindig előjellel: mínusz myopiánál, plusz hypermetropiánál. Pl. −1,75.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Cilinder — CYL, cyl</h3><p>Asztigmia. Ha nincs a receptben, hagyja üresen. Az előjelet (+ vagy −) úgy írja, ahogy szerepel.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Tengely — AX, ax</h3><p>0 és 180 közötti szám a cilinder mellett, néha ° jellel. Cilinder nélkül nincs tengely.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Addíció — ADD</h3><p>Közeli többlet progresszív és olvasószemüveghez. Gyerekeknél általában nincs.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Prizma — Δ, pr</h3><p>Ritka. Csak akkor írja be, ha az orvos előírta, a bázissal együtt: fel, le, be vagy ki.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Valami nem világos?</h3><p>Írja be, amit tud, a többit a megjegyzésbe — vagy küldje el a recept fotóját Annának Telegramon.</p></div></div>
+    <p style="margin-top:22px"><a class="link-gold" href="https://t.me/AnnaNvslv" target="_blank" rel="noopener">Recept fotója Telegramon →</a></p>
+  </div>
+</div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">Gyakori kérdések</span><h2 class="h-sec">Kérdések a <em>gyerekszemüvegről</em></h2>
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Honnan tudom, hogy a gyereknek szemüveg kell?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Jelek lehetnek: hunyorgás, közelről nézett tévé, szemdörzsölés, fejfájás vagy nehézség a tábla olvasásakor. Vigye el a gyereket gyermekszemészhez: a vizsgálatot, a pupillatágítós vizsgálattal együtt, gyermekszemész végzi, a szemüveget az ő receptje alapján készítjük.</div></div></div>
@@ -231,17 +279,17 @@
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Mik azok a Stellest lencsék?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Az Essilor Stellest myopiás gyerekeknek készült lencse: korrigálja a látást, és közben lassítja a myopia romlását. Nálunk mindig 10%-kal az ajánlott ár alatt: 17 640 RSD/lencse.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Hozhatunk szemész receptet?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Igen, természetesen! Segítünk kiválasztani a keretet, megbeszéljük a lencséket, és elkészítjük a szemüveget az orvosi recept alapján.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Mi van, ha a gyerek eltöri a szemüveget?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A nálunk vásárolt szemüvegek beállítása és apró javítása (csavarok, orrpárnák) ingyenes. Ha a szemüveg nem javítható, megrendelhetjük a keretet a beszállítótól, és a lencséket áttesszük az új keretbe.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Mennyit kell várni a szemüvegre?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A szemüveg elkészítése 1 naptól, a választott lencsétől és a recepttől függően. A recept szerint gyártott lencsék elkészítése 3–14 munkanap.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Mennyit kell várni a szemüvegre?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A szemüveg elkészítése 1 naptól, a választott lencsétől és a recepttől függően. A recept szerint gyártott lencsék elkészítése 3–15 munkanap.</div></div></div></div>
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Gyerekszemüveg Újvidéken", "description": "Gyerekkeretek 3 900 RSD-től, lencsék 2000 RSD/pártól, elkészítés 1 naptól. Gyermekszemész receptje alapján. Stellest lencsék 10% kedvezménnyel.", "url": "https://optikaginter.rs/hu/decije-naocare/", "areaServed": "Novi Sad", "provider": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/", "telephone": "+381213832131", "address": {"@type": "PostalAddress", "streetAddress": "Trg Republike 25", "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Honnan tudom, hogy a gyereknek szemüveg kell?", "acceptedAnswer": {"@type": "Answer", "text": "Jelek lehetnek: hunyorgás, közelről nézett tévé, szemdörzsölés, fejfájás vagy nehézség a tábla olvasásakor. Vigye el a gyereket gyermekszemészhez: a vizsgálatot, a pupillatágítós vizsgálattal együtt, gyermekszemész végzi, a szemüveget az ő receptje alapján készítjük."}}, {"@type": "Question", "name": "Mennyibe kerül a gyerekszemüveg?", "acceptedAnswer": {"@type": "Answer", "text": "A gyerekkeretek 3 900 RSD-től kaphatók. A bevonat nélküli lencsék 2000 RSD/pártól, tükröződésmentes bevonattal 3200 RSD/pártól, 2,00 dioptria feletti cilinderhez 2400 RSD/lencsétől."}}, {"@type": "Question", "name": "Mik azok a Stellest lencsék?", "acceptedAnswer": {"@type": "Answer", "text": "Az Essilor Stellest myopiás gyerekeknek készült lencse: korrigálja a látást, és közben lassítja a myopia romlását. Nálunk mindig 10%-kal az ajánlott ár alatt: 17 640 RSD/lencse."}}, {"@type": "Question", "name": "Hozhatunk szemész receptet?", "acceptedAnswer": {"@type": "Answer", "text": "Igen, természetesen! Segítünk kiválasztani a keretet, megbeszéljük a lencséket, és elkészítjük a szemüveget az orvosi recept alapján."}}, {"@type": "Question", "name": "Mi van, ha a gyerek eltöri a szemüveget?", "acceptedAnswer": {"@type": "Answer", "text": "A nálunk vásárolt szemüvegek beállítása és apró javítása (csavarok, orrpárnák) ingyenes. Ha a szemüveg nem javítható, megrendelhetjük a keretet a beszállítótól, és a lencséket áttesszük az új keretbe."}}, {"@type": "Question", "name": "Mennyit kell várni a szemüvegre?", "acceptedAnswer": {"@type": "Answer", "text": "A szemüveg elkészítése 1 naptól, a választott lencsétől és a recepttől függően. A recept szerint gyártott lencsék elkészítése 3–14 munkanap."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Honnan tudom, hogy a gyereknek szemüveg kell?", "acceptedAnswer": {"@type": "Answer", "text": "Jelek lehetnek: hunyorgás, közelről nézett tévé, szemdörzsölés, fejfájás vagy nehézség a tábla olvasásakor. Vigye el a gyereket gyermekszemészhez: a vizsgálatot, a pupillatágítós vizsgálattal együtt, gyermekszemész végzi, a szemüveget az ő receptje alapján készítjük."}}, {"@type": "Question", "name": "Mennyibe kerül a gyerekszemüveg?", "acceptedAnswer": {"@type": "Answer", "text": "A gyerekkeretek 3 900 RSD-től kaphatók. A bevonat nélküli lencsék 2000 RSD/pártól, tükröződésmentes bevonattal 3200 RSD/pártól, 2,00 dioptria feletti cilinderhez 2400 RSD/lencsétől."}}, {"@type": "Question", "name": "Mik azok a Stellest lencsék?", "acceptedAnswer": {"@type": "Answer", "text": "Az Essilor Stellest myopiás gyerekeknek készült lencse: korrigálja a látást, és közben lassítja a myopia romlását. Nálunk mindig 10%-kal az ajánlott ár alatt: 17 640 RSD/lencse."}}, {"@type": "Question", "name": "Hozhatunk szemész receptet?", "acceptedAnswer": {"@type": "Answer", "text": "Igen, természetesen! Segítünk kiválasztani a keretet, megbeszéljük a lencséket, és elkészítjük a szemüveget az orvosi recept alapján."}}, {"@type": "Question", "name": "Mi van, ha a gyerek eltöri a szemüveget?", "acceptedAnswer": {"@type": "Answer", "text": "A nálunk vásárolt szemüvegek beállítása és apró javítása (csavarok, orrpárnák) ingyenes. Ha a szemüveg nem javítható, megrendelhetjük a keretet a beszállítótól, és a lencséket áttesszük az új keretbe."}}, {"@type": "Question", "name": "Mennyit kell várni a szemüvegre?", "acceptedAnswer": {"@type": "Answer", "text": "A szemüveg elkészítése 1 naptól, a választott lencsétől és a recepttől függően. A recept szerint gyártott lencsék elkészítése 3–15 munkanap."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Főoldal", "item": "https://optikaginter.rs/hu/"}, {"@type": "ListItem", "position": 2, "name": "Gyerekszemüveg", "item": "https://optikaginter.rs/hu/decije-naocare/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=28#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=29#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigáció</span>
         <ul>
@@ -291,6 +339,9 @@ mb.addEventListener('click',()=>setNav(!document.body.classList.contains('nav-op
 document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') setNav(false); });
 </script>
+<script>window.RX_CFG={"lang": "hu", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Köszönjük, megkaptuk a receptet", "ok": "A lencsék árát és az elkészítés idejét üzenetben küldjük. Nem telefonálunk.", "e_sph": "Legalább egy szemhez adja meg a szférát.", "e_ax": "A cilinder mellé a tengelyt is adja meg (0–180).", "e_name": "Adja meg a nevét.", "e_email": "Adjon meg érvényes e-mail-címet.", "e_phone": "Adjon meg érvényes telefonszámot.", "e_consent": "Erősítse meg a hozzájárulást az adatkezeléshez.", "e_rate": "Túl sok kérés rövid idő alatt. Próbálja később, vagy hívjon minket.", "e_server": "Hiba a küldéskor. Hívjon minket: "}, "page": "decije-naocare"};</script>
+<script src="../../assets/recept.js?v=29"></script>
+<script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>
 <script>
 document.querySelectorAll('.accordion').forEach(acc=>{
   acc.querySelectorAll('.acc-item').forEach(item=>{

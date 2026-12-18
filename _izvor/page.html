@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="{{ROOT}}img/hero-1600.webp" imagesrcset="{{ROOT}}img/hero-960.webp 960w, {{ROOT}}img/hero-1600.webp 1600w, {{ROOT}}img/hero-2400.webp 2400w" imagesizes="(min-width:900px) 60vw, 100vw">
 {{STYLE}}
 <style>
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -64,6 +63,51 @@
 }
 .callbar svg{ width:16px; height:16px; fill:currentColor; }
 .f-legal{ font-size:13px; line-height:1.9; opacity:.7; }
+
+/* ===== slajder akcija (hero, desno) ===== */
+.hero-promo{ background:var(--bg); color:var(--ink); display:grid; }
+.hero-promo::after{ display:none; }
+.hero-promo img{ position:static; inset:auto; }
+.hs{ position:relative; display:grid; padding:44px 28px 30px; }
+.hs-slide{ grid-area:1/1; display:flex; flex-direction:column; opacity:0; visibility:hidden; transition:opacity .7s var(--ease), visibility 0s .7s; }
+.hs-slide.is-on{ opacity:1; visibility:visible; transition:opacity .7s var(--ease); }
+.hs .kicker{ color:var(--gold-deep); }
+.hs-h{ font-family:var(--serif); font-weight:400; font-size:clamp(32px,3.6vw,52px); line-height:1.08; margin-top:10px; }
+.hs-lead{ margin-top:12px; color:var(--ink-soft); font-size:15.5px; max-width:520px; }
+.hs-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px; }
+@media(min-width:1200px){ .hs-grid:not(.hs-grid-2){ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.hs-f{ display:flex; flex-direction:column; background:var(--white); padding:10px 10px 12px; transition:box-shadow .3s; }
+.hs-f:hover{ box-shadow:0 0 0 1px var(--gold); }
+.hs-ph{ display:block; aspect-ratio:4/3; overflow:hidden; background:var(--white); }
+.hs-ph img{ width:100%; height:100%; object-fit:contain; }
+.hs-b{ margin-top:8px; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); }
+.hs-p{ margin-top:2px; font-family:var(--serif); font-size:19px; color:var(--ink); }
+.hs-p s{ display:block; font-size:13px; color:var(--ink-faint); }
+.hs-p .pct{ font-family:var(--sans); font-size:11px; letter-spacing:.08em; color:var(--gold-deep); margin-left:6px; }
+.hs-kids{ display:grid; gap:20px; margin-top:20px; }
+@media(min-width:1200px){ .hs-kids{ grid-template-columns:1fr 1.15fr; align-items:center; } .hs-kids .hs-grid{ margin-top:0; } }
+.hs-steps{ list-style:none; padding:0; margin:0; display:grid; gap:14px; }
+.hs-steps li{ position:relative; padding-left:34px; font-size:16px; line-height:1.4; }
+.hs-steps .why-mark{ position:absolute; left:0; top:11px; width:22px; height:1px; background:var(--gold); }
+.hs-ctas{ display:flex; flex-wrap:wrap; gap:12px 26px; margin-top:24px; }
+.hs-cta{ display:inline-flex; gap:10px; font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:600; color:var(--gold-deep); border-bottom:1px solid var(--gold); padding-bottom:5px; transition:gap .3s; }
+.hs-cta:hover{ gap:16px; color:var(--ink); }
+.hs-cta-2{ color:var(--ink-soft); border-color:var(--line); }
+.hs-nav{ grid-area:2/1; display:flex; align-items:center; gap:6px; margin-top:22px; }
+.hs-dot{ width:26px; height:20px; border:0; background:none; cursor:pointer; position:relative; padding:0; }
+.hs-dot::after{ content:''; position:absolute; left:0; right:0; top:9px; height:2px; background:var(--line); transition:background .3s; }
+.hs-dot.is-on::after{ background:var(--gold); }
+.hs-arr{ border:0; background:none; cursor:pointer; font-size:18px; color:var(--ink-soft); padding:0 8px; }
+.hs-arr:hover{ color:var(--gold-deep); }
+@media(min-width:900px){ .hs{ padding:110px 56px 40px; align-content:center; } }
+@media(prefers-reduced-motion:reduce){ .hs-slide{ transition:none; } }
+
+/* ===== Anna / Telegram ===== */
+.ru-sec{ background:var(--panel); }
+.ru-grid{ display:grid; gap:40px; align-items:center; }
+@media(min-width:900px){ .ru-grid{ grid-template-columns:5fr 7fr; gap:72px; } }
+.ru-ph img{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 25%; max-width:460px; }
+.ru-ru{ margin-top:14px; font-family:var(--serif); font-size:21px; color:var(--gold-deep); }
 </style>
 <script type="application/ld+json">{{SCHEMA}}</script>
 <script type="application/ld+json">{{FAQ_SCHEMA}}</script>
@@ -114,8 +158,8 @@
     <a href="tel:{{PHONE_TEL}}" class="btn gold"><span>{{btn_book}}<span class="hide-sm"> · {{PHONE_DISPLAY}}</span></span></a>
     <a href="{{FRAMES_URL}}" class="hero-cat">{{home_cat1}} <span aria-hidden="true">→</span></a>
   </div>
-  <div class="hero-photo">
-    <img src="{{ROOT}}img/hero-1600.webp" srcset="{{ROOT}}img/hero-960.webp 960w, {{ROOT}}img/hero-1600.webp 1600w, {{ROOT}}img/hero-2400.webp 2400w" sizes="(min-width:900px) 60vw, 100vw" alt="" fetchpriority="high">
+  <div class="hero-photo hero-promo">
+{{HERO_SLIDES}}
   </div>
 </section>
 
@@ -133,6 +177,8 @@
     </div>
   </div>
 </section>
+
+{{RU_BLOCK}}
 
 <section class="divider">
   <div class="ph photo"><div class="ph-inner">
@@ -274,6 +320,25 @@
 <a class="callbar" id="callbar" href="tel:{{PHONE_TEL}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>{{btn_call}} · {{PHONE_DISPLAY}}</a>
 
 <script>
+
+// Slajder akcija: sam menja slajdove (7 s), staje na hover/dodir, bez automatike kod «smanji animacije»
+(function(){
+  const r=document.getElementById('heroSlider'); if(!r) return;
+  const S=[...r.querySelectorAll('.hs-slide')], D=[...r.querySelectorAll('.hs-dot')]; if(S.length<2) return;
+  let i=0, t=null; const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go=n=>{ i=(n+S.length)%S.length; S.forEach((s,k)=>{ s.classList.toggle('is-on',k===i); s.setAttribute('aria-hidden',k===i?'false':'true'); s.inert=k!==i; }); D.forEach((d,k)=>d.classList.toggle('is-on',k===i)); };
+  const play=()=>{ if(still) return; clearInterval(t); t=setInterval(()=>go(i+1),7000); };
+  const stop=()=>clearInterval(t);
+  S.forEach((s,k)=>{ s.inert=k!==0; });
+  D.forEach((d,k)=>d.addEventListener('click',()=>{ go(k); play(); }));
+  r.querySelectorAll('.hs-arr').forEach(b=>b.addEventListener('click',()=>{ go(i+ +b.dataset.d); play(); }));
+  r.addEventListener('mouseenter',stop); r.addEventListener('mouseleave',play);
+  r.addEventListener('focusin',stop);
+  let x0=null; r.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; stop(); },{passive:true});
+  r.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(i+(dx<0?1:-1)); x0=null; play(); },{passive:true});
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():play());
+  play();
+})();
 // Promena jezika: korisnik ostaje na istom mestu (pozicija, filteri, otvorena kartica)
 document.querySelectorAll('.lang a:not(.active)').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();

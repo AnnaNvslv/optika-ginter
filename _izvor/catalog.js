@@ -93,6 +93,17 @@ async function load(){
   if (!keep && ['zenski','muski','deciji','uniseks'].includes(pol)) {
     state.gender = pol; const g = $('#fGender'); if (g) { g.value = pol; g.classList.add('is-on'); }
   }
+  // Slajder na početnoj: ?vrsta=suncani, ?akcija=1, ?sort=new
+  if (!keep) {
+    const q0 = new URLSearchParams(location.search);
+    const vr = q0.get('vrsta'), so = q0.get('sort');
+    if (vr === 'suncani' || vr === 'opticki') { state.cat = vr; const c = $('#fCat'); if (c) c.value = vr; }
+    if (['new', 'asc', 'desc'].includes(so)) { state.sort = so; const s = $('#fSort'); if (s) { s.value = so; s.classList.add('is-on'); } }
+    if (q0.get('akcija') === '1') {
+      state.sale = true;
+      document.querySelectorAll('[data-f="sale"]').forEach(x => x.setAttribute('aria-pressed', 'true'));
+    }
+  }
   $('#fBrand').innerHTML = `<option value="">${esc(T.f_brand_all)}</option>` + brands.map(b => `<option${b === state.brand ? ' selected' : ''}>${esc(b)}</option>`).join('');
   $('#fBrand').classList.toggle('is-on', !!state.brand);
   render();
