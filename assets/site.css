@@ -353,3 +353,5 @@ a.brand-tile{ text-decoration:none; cursor:pointer; }
 .faq-grid{ display:grid; gap:40px; }
 .faq .sec-head{ grid-template-columns:1fr; margin-bottom:0; }
 @media(min-width:900px){ .faq-grid{ grid-template-columns:4fr 8fr; gap:80px; align-items:start; } .faq .sec-head{ position:sticky; top:130px; } }
+/* Ana, 18.12.2026: bez kratkih zlatnih crtica iznad naslova (svuda) */
+.why-mark{ display:none !important; }

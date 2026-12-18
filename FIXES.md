@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 (8) — bez kratkih zlatnih crtica; tekst o staklima; Essilor (Ana)
+- Kratke zlatne crtice (`.why-mark`) iznad naslova uklonjene na celom sajtu (base.css, na kraju); BRENDBUK ažuriran
+- Izrada naočara: «od povoljnih stakala bez slojeva do vrhunskih … za složenu korekciju»; «Stakla Essilor (Francuska) — od 9.200 RSD par, garancija 2 godine» (4 jezika). ASSET_V → 37
+
 ## 2026-12-18 (7) — jezik u linkovima, osa neobavezna, greške u formi (Ana)
 - Slajder na početnoj (HU/EN/RU) vodio na srpske stranice — linkovi sada relativni prema početnoj tog jezika (`hero_slides(lang, root, lp)`); logo na početnoj HU/EN/RU vodi na istu jezičku početnu. Provera svih 1.252 stranice: 0 linkova na drugi jezik (osim prekidača jezika)
 - Forma: AX više nije obavezan uz CYL (sajt + Edge `lens-inquiry` v4); greška — crvena ivica polja, poruka odmah ispod, skrol do polja. ASSET_V → 36
