@@ -179,13 +179,24 @@ body.fm-open{ overflow:hidden; }
 a.fcard{ color:inherit; text-decoration:none; }
 .fp-grid{ display:grid; gap:36px; }
 @media(min-width:960px){ .fp-grid{ grid-template-columns:1.15fr 1fr; gap:64px; align-items:start; } }
-.fp-photos{ display:grid; gap:12px; }
-.fp-photos img{ display:block; width:100%; height:auto; background:var(--panel); border:1px solid var(--line); }
-@media(min-width:960px){ .fp-info{ position:sticky; top:110px; } }
+/* galerija: velika fotografija + sličice; na računaru ostaje na ekranu dok se čita opis i forma */
+.fp-main{ aspect-ratio:4/3; border:1px solid var(--line); }
+.fp-gal .fm-thumbs{ grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); max-width:100%; }
+@media(min-width:960px){ .fp-gal{ position:sticky; top:100px; } }
+.fp-info .rform{ scroll-margin-top:96px; }
+.fp-btns .btn{ flex:1 1 auto; text-align:center; }
+.fp-info .fm-desc{ margin-top:26px; }
 .fp-h{ font-family:var(--serif); font-weight:400; font-size:clamp(32px,4vw,46px); line-height:1.1; margin-top:6px; }
 .fp-price{ font-size:20px; margin-top:14px; }
-.fp-info .st-btns{ margin-top:28px; }
+.fp-info .st-btns{ margin-top:24px; }
 .fp-more-h{ font-size:clamp(28px,3.4vw,40px); margin-bottom:32px; }
+.fp-rec{ padding:72px 0 0; }
+.fp-rec + .fp-rec{ padding-top:56px; }
+.fp-rec:last-of-type{ padding-bottom:96px; }
+.fp-rec .fp-all{ margin-top:24px; }
+/* preporuke na računaru — jedan red (3 ili 4 kartice), ostatak na telefonu listanjem */
+@media(min-width:760px) and (max-width:1099px){ .fp-more > :nth-child(n+4){ display:none; } }
+@media(min-width:1100px){ .fp-more > :nth-child(n+5){ display:none; } }
 .fp-brands{ padding-top:0; }
 .fp-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
 .fp-chip{ border:1px solid var(--line); padding:9px 14px; font-size:14px; color:var(--ink); transition:border-color .2s; }
@@ -200,26 +211,40 @@ a.fcard{ color:inherit; text-decoration:none; }
 /* ── Stranica modela na telefonu: naziv i cena iznad fotografija, dugmad uvek dole ── */
 .fp-bar{ display:none; }
 @media(max-width:759px){
-  .sub-top.fp-top{ padding-top:104px; }
-  .fp-top .fp-crumbs{ margin-bottom:18px; }
+  .sub-top.fp-top{ padding-top:100px; }
+  .fp-top .fp-crumbs{ margin-bottom:16px; }
   .fp-grid{ display:flex; flex-direction:column; gap:0; }
   .fp-info{ display:contents; }
   .fp-grid .fp-info > *{ order:3; }
-  .fp-grid .fp-info > .kicker, .fp-grid .fp-info > .fp-h, .fp-grid .fp-info > .fp-price{ order:1; }
+  .fp-grid .fp-info > .kicker, .fp-grid .fp-info > .fp-h, .fp-grid .fp-info > .fp-price, .fp-grid .fp-info > .fm-reason{ order:1; }
   .fp-grid .fp-info > .flabel-kids{ order:0; align-self:flex-start; float:none; margin:0 0 12px; }
   .fp-grid .fp-info > .kicker{ margin-bottom:0; }
   .fp-price{ margin-top:10px; }
-  .fp-photos{ order:2; display:flex; gap:10px; margin:20px -24px 26px; padding:0 24px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 24px; scrollbar-width:none; }
-  .fp-photos::-webkit-scrollbar{ display:none; }
-  .fp-photos img{ flex:none; width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; scroll-snap-align:start; }
-  .fp-multi img{ width:88%; }
-  .fp-grid .fp-info > .st-btns{ display:none; }
-  .fp-bar{ display:flex; gap:8px; position:fixed; left:0; right:0; bottom:0; z-index:50; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
+  .fp-gal{ order:2; margin:18px -24px 4px; }
+  .fp-main{ aspect-ratio:1/1; border:0; border-block:1px solid var(--line); }
+  .fp-gal .fm-thumbs{ display:none; }
+  .fp-grid .fp-info > .fp-btns{ display:none; }
+  .fp-info .fm-desc{ margin-top:18px; }
+  .fp-info .rform{ margin:22px -24px 0; padding:22px 24px 26px; }
+  .sub-top.fp-top{ padding-bottom:0; }
+  .fp-top + .st-panel{ border-top:1px solid var(--line); }
+  .fp-bar{ display:flex; gap:8px; position:fixed; left:0; right:0; bottom:0; z-index:50; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line);
+    transition:transform .3s var(--ease); }
+  .fp-bar.off, .fp-bar.done{ transform:translateY(110%); }
   .fp-bar a{ flex:1; display:flex; align-items:center; justify-content:center; text-align:center; min-height:50px; padding:0 10px; font-size:13px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; border:1px solid #12100D; }
   .fp-bar-r{ flex:1.7 !important; background:#12100D; color:#D2B47E; }
   .fp-bar-c{ color:var(--ink); }
   body:has(.fp-bar) footer{ padding-bottom:96px; }
   body.nav-open .fp-bar{ display:none; }
+  /* preporuke: red kartica koji se lista prstom, sledeća kartica viri */
+  .fp-rec{ padding-top:52px; }
+  .fp-rec + .fp-rec{ padding-top:40px; }
+  .fp-more-h{ margin-bottom:20px; }
+  .fp-more{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -24px; padding:0 24px 6px; scroll-padding:0 24px; scrollbar-width:none; }
+  .fp-more::-webkit-scrollbar{ display:none; }
+  .fp-more > .fcard{ flex:0 0 72%; scroll-snap-align:start; }
+  .fp-more .fcard-ph{ aspect-ratio:4/3; }
+  .fp-more .fcard-txt{ padding:10px 12px 14px; }
 }
 .rsum{ display:flex; align-items:center; gap:14px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--line); }
 .rsum img{ width:92px; height:64px; object-fit:contain; background:#fff; flex:none; }

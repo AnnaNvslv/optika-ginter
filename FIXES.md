@@ -1,5 +1,13 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 (4) — jedan prikaz okvira: stranica modela umesto kartice preko kataloga (Ana)
+- Katalog `/okviri/`: kartica vodi na stranicu modela `/okviri/<brend>/<model>/` (obična veza; `CAT_CFG.pages` = id → adresa). Kartica preko kataloga ostaje samo za nov okvir dok noćna sborka ne napravi njegovu stranicu
+- «Nazad» sa stranice modela vraća iste filtere i isto mesto u listi (`sessionStorage.catBack`, samo pri back_forward)
+- Stare veze `/okviri/#<id>` i `/okviri/?rez#<id>` → stranica modela (`#rez` = odmah na formu)
+- Stranica modela: galerija kao u kartici (velika fotografija + sličice, strelice, listanje prstom, uvećanje), na računaru galerija ostaje na ekranu; forma rezervacije na samoj stranici (`rez_form` u build.py, `assets/okvir.js`, ista Edge funkcija `reserve-frame`); dugmad «Rezervišite» vode do forme; donja traka na telefonu se sklanja dok je forma na ekranu
+- Preporuke: «Još modela <brend>» (ista vrsta, za istu grupu) i «Slični modeli» (`similar_frames`: ista vrsta, deca/odrasli, najbliža cena, drugi brendovi); prodati se ne nude. Računar — jedan red (3–4 kartice), telefon — red koji se lista prstom
+- ASSET_V → 33
+
 ## 2026-12-18 (3) — tim, kontakt, meni «Usluge», stranica izrade, novi slajder (Ana)
 - Tim: Bojana Ginter (bez obuke za kontaktna sočiva; «glava, ruke i srce»), Ervin Ginter (suosnivač · medicinski optičar), Anna Novoselova
 - Kontakt: Email i Instagram (sa ikonom) odvojeno; pored «Zakažite termin» dugme «Pišite u Telegram»
