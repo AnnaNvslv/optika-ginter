@@ -3,7 +3,7 @@
 ## 2026-12-18 (10) — pristanak na kolačiće (Ana)
 - Clarity se učitava tek posle «Prihvatam» na traci kolačića (4 jezika, crno/zlatno, dugmad iste veličine); izbor u localStorage `ginter_kolacici` (da/ne); `?kolacici` briše izbor i ponovo pokazuje traku. Cloudflare Web Analytics (bez kolačića) radi kao ranije
 - Privatnost: Clarity samo uz pristanak + link «podešavanja kolačića» (4 jezika)
-- /nacrt/ (generator nije u repou) zakrpljen direktno
+- /nacrt/ (generator nije u repou) nema Clarity — ne treba traka
 
 ## 2026-12-18 (9) — Microsoft Clarity (Ana)
 - Clarity (projekat `zuzodvkke1`): zapisi poseta i toplotne mape; učitava se u `CF_BEACON` uz Cloudflare Web Analytics, isto se isključuje sa `?interno`
