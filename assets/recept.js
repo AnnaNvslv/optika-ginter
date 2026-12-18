@@ -6,21 +6,26 @@ const $ = s => form.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const err = $('#rxErr'), btn = $('#rxBtn');
 const dec = v => L === 'en' ? v : v.replace('.', ',');
-const sgn = (n, plusZero) => (n > 0 ? '+' : n < 0 ? '−' : (plusZero ? '±' : '')) + dec(Math.abs(n).toFixed(2));
+const sgn = n => (n > 0 ? '+' : '−') + dec(Math.abs(n).toFixed(2));
 const range = (a, b, step) => { const r = []; for (let x = a; x <= b + 1e-9; x += step) r.push(Math.round(x * 100) / 100); return r; };
-const fill = (sel, vals, show) => { sel.innerHTML = '<option value="">—</option>' + vals.map(v => `<option value="${v}">${esc(show(v))}</option>`).join(''); };
-form.querySelectorAll('[data-rx=sph]').forEach(s => fill(s, range(-20, 20, .25).reverse(), v => sgn(v, true)));
-form.querySelectorAll('[data-rx=cyl]').forEach(s => fill(s, range(-6, 6, .25).filter(v => v).reverse(), v => sgn(v)));
-form.querySelectorAll('[data-rx=add]').forEach(s => fill(s, range(.5, 4, .25), v => '+' + dec(v.toFixed(2))));
-form.querySelectorAll('[data-rx=pr]').forEach(s => fill(s, range(.25, 10, .25), v => dec(v.toFixed(2)) + ' Δ'));
-// sfera: podrazumevano «0» u sredini liste, da se ne lista od −20
-form.querySelectorAll('[data-rx=sph]').forEach(s => s.addEventListener('focus', () => { if (!s.value) { s.value = '0'; s.dataset.auto = '1'; } }, { once: true }));
+const fill = (sel, vals, show) => { sel.innerHTML = vals.map(v => v === '' ? '<option value="" selected>—</option>' : `<option value="${v}">${esc(show(v))}</option>`).join(''); };
+// Lista se otvara na sredini: gore plusevi, «—» (prazno), 0 (plan), dole minusi
+const pos = range(.25, 20, .25).reverse(), neg = range(.25, 20, .25).map(v => -v);
+form.querySelectorAll('[data-rx=sph]').forEach(s => fill(s, [...pos, '', 0, ...neg], v => v === 0 ? T.plan : sgn(v)));
+form.querySelectorAll('[data-rx=cyl]').forEach(s => fill(s, [...pos.filter(v => v <= 6), '', ...neg.filter(v => v >= -6)], sgn));
+form.querySelectorAll('[data-rx=add]').forEach(s => fill(s, ['', ...range(.5, 4, .25)], v => '+' + dec(v.toFixed(2))));
+form.querySelectorAll('[data-rx=pr]').forEach(s => fill(s, ['', ...range(.25, 10, .25)], v => dec(v.toFixed(2)) + ' Δ'));
 
+const reply = () => form.querySelector('[name=reply]:checked').value;
 const showPrism = () => form.classList.toggle('rx-has-pr', $('#rxPrOn').checked);
 const showAdd = () => form.classList.toggle('rx-has-add', ['progresivne', 'blizina'].includes($('#rxType').value) || $('#rxWho').value === 'odrasli');
 const showReply = () => {
-  const v = form.querySelector('[name=reply]:checked').value;
-  $('#rxEmailF').hidden = v !== 'email'; $('#rxViberF').hidden = v !== 'viber';
+  const v = reply(), c = $('#rxContact');
+  $('#rxContactL').textContent = T.c_lab[v];
+  c.type = v === 'email' ? 'email' : v === 'telegram' ? 'text' : 'tel';
+  c.inputMode = v === 'email' ? 'email' : v === 'telegram' ? 'text' : 'tel';
+  c.autocomplete = v === 'email' ? 'email' : v === 'telegram' ? 'off' : 'tel';
+  $('#rxNoCallL').hidden = v === 'poziv';
 };
 $('#rxPrOn').addEventListener('change', showPrism);
 $('#rxType').addEventListener('change', showAdd); $('#rxWho').addEventListener('change', showAdd);
@@ -45,19 +50,21 @@ form.addEventListener('submit', async ev => {
   if (od.sph === '' && os.sph === '') return show(T.e_sph);
   for (const e of [od, os]) {
     if (e.cyl && !/^\d{1,3}$/.test(e.ax)) return show(T.e_ax);
-    if (e.ax && (+e.ax < 0 || +e.ax > 180)) return show(T.e_ax);
+    if (e.ax && (!/^\d{1,3}$/.test(e.ax) || +e.ax > 180)) return show(T.e_ax);
   }
-  const name = val('name'), reply = form.querySelector('[name=reply]:checked').value;
-  const contact = reply === 'email' ? val('email') : val('viber');
+  const name = val('name'), rp = reply(), contact = val('contact'), d = contact.replace(/\D/g, '');
   if (!name) return show(T.e_name);
-  if (reply === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) return show(T.e_email);
-  if (reply === 'viber') { const d = contact.replace(/\D/g, ''); if (d.length < 8 || d.length > 15) return show(T.e_phone); }
+  if (!contact) return show(T.e_contact);
+  if (rp === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) return show(T.e_email);
+  if (rp === 'telegram' && !/^@?[A-Za-z0-9_]{4,32}$/.test(contact) && (d.length < 8 || d.length > 15)) return show(T.e_contact);
+  if (['viber', 'whatsapp', 'poziv'].includes(rp) && (d.length < 8 || d.length > 15)) return show(T.e_phone);
   if (!$('#rxConsent').checked) return show(T.e_consent);
   btn.disabled = true;
   try {
     const r = await fetch(C.fn, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ who: val('who'), glasses: val('glasses'), od, os, pd: val('pd'), name, reply, contact,
+      body: JSON.stringify({ who: val('who'), glasses: val('glasses'), od, os, name, reply: rp, contact,
+        no_call: rp !== 'poziv' && $('#rxNoCall').checked,
         comment: val('comment'), page: C.page, lang: L, consent: true, website: val('website') }),
     });
     const j = await r.json().catch(() => ({}));
@@ -68,7 +75,7 @@ form.addEventListener('submit', async ev => {
       return;
     }
     if (j.error === 'rate') show(T.e_rate);
-    else if (j.error === 'contact') show(reply === 'email' ? T.e_email : T.e_phone);
+    else if (j.error === 'contact') show(rp === 'email' ? T.e_email : T.e_contact);
     else if (j.error === 'name') show(T.e_name);
     else if (j.error === 'rx') show(T.e_sph);
     else show(T.e_server, true);

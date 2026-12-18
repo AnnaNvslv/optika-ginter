@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Цена линз по рецепту — ответ сообщением | Optika Ginter Нови-Сад</title>
-<meta name="description" content="Впишите данные рецепта (сфера, цилиндр, ось) — пришлём цены линз и срок изготовления на e-mail или в Viber. Без звонков. Линзы от 2 000 RSD пара.">
+<title>Цена линз по рецепту | Optika Ginter Нови-Сад</title>
+<meta name="description" content="Впишите данные рецепта (SPH, CYL, AX) — пришлём цены линз и срок изготовления на e-mail, в Viber, Telegram или WhatsApp. Линзы от 2 000 RSD пара.">
 <link rel="canonical" href="https://optikaginter.rs/ru/cena-stakala/">
 <link rel="alternate" hreflang="sr" href="https://optikaginter.rs/cena-stakala/">
 <link rel="alternate" hreflang="hu" href="https://optikaginter.rs/hu/cena-stakala/">
@@ -13,18 +13,18 @@
 <link rel="alternate" hreflang="x-default" href="https://optikaginter.rs/cena-stakala/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Optika Ginter">
-<meta property="og:title" content="Цена линз по рецепту — ответ сообщением | Optika Ginter Нови-Сад">
-<meta property="og:description" content="Впишите данные рецепта (сфера, цилиндр, ось) — пришлём цены линз и срок изготовления на e-mail или в Viber. Без звонков. Линзы от 2 000 RSD пара.">
+<meta property="og:title" content="Цена линз по рецепту | Optika Ginter Нови-Сад">
+<meta property="og:description" content="Впишите данные рецепта (SPH, CYL, AX) — пришлём цены линз и срок изготовления на e-mail, в Viber, Telegram или WhatsApp. Линзы от 2 000 RSD пара.">
 <meta property="og:url" content="https://optikaginter.rs/ru/cena-stakala/">
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="ru_RU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=30">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=31">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=30">
-<link rel="stylesheet" href="../../assets/catalog.css?v=30">
+<link rel="stylesheet" href="../../assets/site.css?v=31">
+<link rel="stylesheet" href="../../assets/catalog.css?v=31">
 <style>
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
@@ -157,15 +157,24 @@
 .rx-params{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
 .ks-form input[type=text]{ width:100%; height:44px; border:1px solid var(--line); background:var(--white); border-radius:0; padding:0 12px; font-family:var(--sans); font-size:16px; color:var(--ink); }
 #rxForm:not(.rx-has-add) .rx-add, #rxForm:not(.rx-has-pr) .rx-pr{ display:none; }
-.rx-pron{ margin:4px 0 14px; }
+.rx-pron{ margin:4px 0 6px; }
 .rx-lab{ display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
-.rx-radios{ display:flex; gap:10px; }
-.rx-radio{ flex:1; cursor:pointer; }
+.rx-radios{ display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+.rx-radio{ cursor:pointer; position:relative; }
 .rx-radio input{ position:absolute; opacity:0; }
-.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:12px; font-size:14px; letter-spacing:.06em; }
+.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:11px 6px; font-size:14px; }
 .rx-radio input:checked + span{ border-color:var(--black); background:var(--black); color:var(--gold-light); }
 .rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
 #rxForm textarea::placeholder{ color:var(--ink-faint); }
+.rx-help{ margin-top:24px; border-top:1px solid var(--gold); }
+.rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
+.rx-help-i h3{ font-size:21px; margin-bottom:4px; }
+.rx-help-i p{ color:var(--ink-soft); font-size:14.5px; }
+.link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
+.rx-sec{ padding:64px 0; }
+.rx-page .sub-top{ padding-bottom:24px; }
+.rx-page + .rx-sec, .rx-tight{ padding:56px 0; }
+@media(min-width:900px){ .rx-sec{ padding:80px 0; } }
 </style>
 <style>
 .hide-sm{ display:none; } @media(min-width:560px){ .hide-sm{ display:inline; } }
@@ -184,12 +193,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=30#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=30#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=31#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=31#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Меню">
-        <a href="../#about">О нас</a><div class="nav-drop"><a href="../#services" class="nav-drop-t" aria-haspopup="true">Услуги и цены</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../kontaktna-sociva/"><span>Контактные линзы</span><small>заказ линз</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>прогрессивные линзы</small></a><a href="../stellest/"><span>Stellest</span><small>контроль миопии у детей</small></a><a href="../decije-naocare/"><span>Детские очки</span><small>оправы и линзы для детей</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Солнцезащитные с диоптриями</span><small>тонированные, поляризационные, фотохромные</small></a></div></div></div><a href="../okviri/">Оправы</a><a href="../#team">Команда</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a>
+        <a href="../#about">О нас</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Услуги и цены</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../kontaktna-sociva/"><span>Контактные линзы</span><small>заказ линз</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>прогрессивные линзы</small></a><a href="../stellest/"><span>Stellest</span><small>контроль миопии у детей</small></a><a href="../decije-naocare/"><span>Детские очки</span><small>оправы и линзы для детей</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Солнцезащитные с диоптриями</span><small>тонированные, поляризационные, фотохромные</small></a><a href="./" class="active" aria-current="page"><span>Цена линз</span><small>цена по вашему рецепту</small></a></div></div></div><a href="../okviri/">Оправы</a><a href="../#team">Команда</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../../cena-stakala/" hreflang="sr" lang="sr">SR</a><a href="../../hu/cena-stakala/" hreflang="hu" lang="hu">HU</a><a href="../../en/cena-stakala/" hreflang="en" lang="en">EN</a><a href="../../ru/cena-stakala/" hreflang="ru" lang="ru" class="active" aria-current="page">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Меню</span><span class="bars"></span></button>
@@ -201,7 +210,7 @@
   <div class="wrap">
     <ul class="nav-list">
       <li><a href="../#about">О нас</a></li>
-      <li><a href="../#services">Услуги и цены</a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Контактные линзы<small>заказ линз</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>прогрессивные линзы</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>контроль миопии у детей</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Детские очки<small>оправы и линзы для детей</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Солнцезащитные с диоптриями<small>тонированные, поляризационные, фотохромные</small></a></li>
+      <li><a href="../#services">Услуги и цены</a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Контактные линзы<small>заказ линз</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>прогрессивные линзы</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>контроль миопии у детей</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Детские очки<small>оправы и линзы для детей</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Солнцезащитные с диоптриями<small>тонированные, поляризационные, фотохромные</small></a></li><li class="nav-sub"><a href="./">Цена линз<small>цена по вашему рецепту</small></a></li>
       <li><a href="../okviri/">Оправы</a></li>
       <li><a href="../#team">Команда</a></li>
       <li><a href="../#faq">Вопросы</a></li>
@@ -216,28 +225,26 @@
 </div>
 
 <main>
-<section class="sub-top"><div class="wrap">
+<section class="sub-top rx-page"><div class="wrap">
   <span class="kicker">Цена по рецепту</span>
   <h1 class="h-sec">Цена линз <em>по вашему рецепту</em></h1>
   <span class="sub-rule"></span>
-  <p class="lead" style="max-width:720px">Впишите данные из рецепта — пришлём цены линз и срок изготовления сообщением на e-mail или в Viber. Звонить не будем.</p>
-  <div class="st-btns"><a href="#recept" class="btn dark"><span>Отправить — цена в сообщении</span></a><a href="https://t.me/AnnaNvslv" class="btn" target="_blank" rel="noopener"><span>Telegram · @AnnaNvslv</span></a></div>
+  <p class="lead" style="max-width:720px">Впишите данные из рецепта — пришлём цены линз и срок изготовления удобным вам способом.</p>
 </div></section>
-<section class="st-panel" id="recept"><div class="wrap ks-order">
+<section class="st-panel rx-sec" id="recept"><div class="wrap ks-order">
   <div>
     <span class="kicker">Рецепт</span><h2 class="h-sec">Данные <em>из рецепта</em></h2>
-    <div id="rxBox" style="margin-top:36px"><form id="rxForm" class="rform ks-form" novalidate>
+    <div id="rxBox" style="margin-top:28px"><form id="rxForm" class="rform ks-form" novalidate>
       <div class="rrow">
         <div class="rfield"><label class="f" for="rxWho">Для кого очки</label><select id="rxWho" name="who"><option value="dete">Для ребёнка</option><option value="odrasli">Для взрослого</option></select></div>
         <div class="rfield"><label class="f" for="rxType">Какие очки</label><select id="rxType" name="glasses"><option value="daljina">Для дали</option><option value="blizina">Для близи / чтения</option><option value="progresivne">Прогрессивные</option><option value="ne_znam" selected>Не знаю</option></select></div>
       </div>
-      <fieldset class="ks-eye"><legend>Правый глаз · OD</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_od_sph">Сфера</label><select id="rx_od_sph" name="od_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_od_cyl">Цилиндр</label><select id="rx_od_cyl" name="od_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_od_ax">Ось</label><input type="text" id="rx_od_ax" name="od_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_od_add">Аддидация</label><select id="rx_od_add" name="od_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_pr">Призма</label><select id="rx_od_pr" name="od_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_base">База</label><select id="rx_od_base" name="od_base"><option value="" selected>—</option><option value="gore">вверх</option><option value="dole">вниз</option><option value="unutra">к носу</option><option value="spolja">к виску</option></select></div></div></fieldset><fieldset class="ks-eye"><legend>Левый глаз · OS</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_os_sph">Сфера</label><select id="rx_os_sph" name="os_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_os_cyl">Цилиндр</label><select id="rx_os_cyl" name="os_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_os_ax">Ось</label><input type="text" id="rx_os_ax" name="os_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_os_add">Аддидация</label><select id="rx_os_add" name="os_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_pr">Призма</label><select id="rx_os_pr" name="os_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_base">База</label><select id="rx_os_base" name="os_base"><option value="" selected>—</option><option value="gore">вверх</option><option value="dole">вниз</option><option value="unutra">к носу</option><option value="spolja">к виску</option></select></div></div></fieldset>
+      <fieldset class="ks-eye"><legend>Правый глаз · OD</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_od_sph">SPH</label><select id="rx_od_sph" name="od_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_od_cyl">CYL</label><select id="rx_od_cyl" name="od_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_od_ax">AX</label><input type="text" id="rx_od_ax" name="od_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_od_add">ADD</label><select id="rx_od_add" name="od_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_pr">Призма</label><select id="rx_od_pr" name="od_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_base">База</label><select id="rx_od_base" name="od_base"><option value="" selected>—</option><option value="gore">вверх</option><option value="dole">вниз</option><option value="unutra">к носу</option><option value="spolja">к виску</option></select></div></div></fieldset><fieldset class="ks-eye"><legend>Левый глаз · OS</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_os_sph">SPH</label><select id="rx_os_sph" name="os_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_os_cyl">CYL</label><select id="rx_os_cyl" name="os_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_os_ax">AX</label><input type="text" id="rx_os_ax" name="os_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_os_add">ADD</label><select id="rx_os_add" name="os_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_pr">Призма</label><select id="rx_os_pr" name="os_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_base">База</label><select id="rx_os_base" name="os_base"><option value="" selected>—</option><option value="gore">вверх</option><option value="dole">вниз</option><option value="unutra">к носу</option><option value="spolja">к виску</option></select></div></div></fieldset>
       <label class="rconsent rx-pron"><input type="checkbox" id="rxPrOn"><span>В рецепте есть призма</span></label>
-      <div class="rfield"><label class="f" for="rxPd">Межзрачковое расстояние (PD), если указано</label><input type="text" id="rxPd" name="pd" inputmode="decimal" maxlength="12" placeholder="62"></div>
-      <div class="rfield" style="margin-top:18px"><label class="f" for="rxName">Имя</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
-      <div class="rfield"><span class="f rx-lab">Куда ответить</span><div class="rx-radios"><label class="rx-radio"><input type="radio" name="reply" value="email" checked><span>E-mail</span></label><label class="rx-radio"><input type="radio" name="reply" value="viber"><span>Viber</span></label></div></div>
-      <div class="rfield" id="rxEmailF"><label class="f" for="rxEmail">E-mail</label><input type="email" id="rxEmail" name="email" autocomplete="email" maxlength="120"></div>
-      <div class="rfield" id="rxViberF" hidden><label class="f" for="rxViber">Номер Viber</label><input type="tel" id="rxViber" name="viber" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+381 6x xxx xxxx"></div>
+      <div class="rfield" style="margin-top:14px"><label class="f" for="rxName">Имя</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
+      <div class="rfield"><span class="f rx-lab">Куда ответить</span><div class="rx-radios"><label class="rx-radio"><input type="radio" name="reply" value="email" checked><span>E-mail</span></label><label class="rx-radio"><input type="radio" name="reply" value="viber"><span>Viber</span></label><label class="rx-radio"><input type="radio" name="reply" value="telegram"><span>Telegram</span></label><label class="rx-radio"><input type="radio" name="reply" value="whatsapp"><span>WhatsApp</span></label><label class="rx-radio"><input type="radio" name="reply" value="poziv"><span>Звонок</span></label></div></div>
+      <div class="rfield"><label class="f" for="rxContact" id="rxContactL">E-mail</label><input type="text" id="rxContact" name="contact" maxlength="120"></div>
+      <label class="rconsent" id="rxNoCallL"><input type="checkbox" id="rxNoCall"><span>Не звоните — только сообщение</span></label>
       <div class="rfield"><label class="f" for="rxComment">Комментарий (необязательно)</label><textarea id="rxComment" name="comment" maxlength="1000" placeholder="например: «оправа есть», «нужны и для компьютера»"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="rconsent"><input type="checkbox" id="rxConsent"><span>Я согласен(на), чтобы Optika Ginter обработала мои данные для ответа на запрос, в соответствии с <a href="../privatnost/" target="_blank">политикой конфиденциальности</a>.</span></label>
@@ -247,15 +254,14 @@
     </form></div>
   </div>
   <div>
-    <span class="kicker">Как читать рецепт</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">Что <em>куда вписать</em></h2>
-    <div class="ks-terms" style="margin-top:32px"><div class="ks-term"><span class="why-mark"></span><h3>OD и OS</h3><p>OD (D, R) — правый глаз, OS (L) — левый. Если написано OU — одинаково для обоих глаз.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Сфера — SPH, sph</h3><p>Основная диоптрия, всегда со знаком: минус при миопии, плюс при гиперметропии. Например, −1,75.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Цилиндр — CYL, cyl</h3><p>Астигматизм. Если в рецепте его нет — оставьте пустым. Знак (+ или −) перепишите как есть.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Ось — AX, ax</h3><p>Число от 0 до 180 рядом с цилиндром, иногда со знаком °. Без цилиндра оси нет.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Аддидация — ADD</h3><p>Добавка для близи в прогрессивных очках и очках для чтения. У детей обычно нет.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Призма — Δ, pr</h3><p>Редко. Вписывайте, только если её назначил врач, вместе с базой: вверх, вниз, к носу или к виску.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Что-то непонятно?</h3><p>Впишите, что получается, остальное — в комментарий. Или пришлите фото рецепта Анне в Telegram.</p></div></div>
-    <p style="margin-top:22px"><a class="link-gold" href="https://t.me/AnnaNvslv" target="_blank" rel="noopener">Фото рецепта в Telegram →</a></p>
+    <span class="kicker">Как читать рецепт</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,44px)">Что <em>куда вписать</em></h2>
+    <div class="rx-help"><div class="rx-help-i"><h3>OD и OS</h3><p>OD (D, R) — правый глаз, OS (L) — левый. Если написано OU — одинаково для обоих глаз.</p></div><div class="rx-help-i"><h3>SPH, sph — сфера</h3><p>Основная диоптрия, всегда со знаком: минус при миопии, плюс при гиперметропии. Например, −1,75. Ноль или «план» — без диоптрий.</p></div><div class="rx-help-i"><h3>CYL, cyl — цилиндр</h3><p>Астигматизм. Если в рецепте его нет — оставьте пустым. Знак (+ или −) перепишите как есть.</p></div><div class="rx-help-i"><h3>AX, ax — ось</h3><p>Число от 0 до 180 рядом с цилиндром, иногда со знаком °. Без цилиндра оси нет.</p></div><div class="rx-help-i"><h3>ADD — аддидация</h3><p>Добавка для близи в прогрессивных очках и очках для чтения. У детей обычно нет.</p></div><div class="rx-help-i"><h3>Призма — Δ, pr</h3><p>Редко. Вписывайте, только если её назначил врач, вместе с базой: вверх, вниз, к носу или к виску.</p></div><div class="rx-help-i"><h3>Что-то непонятно?</h3><p>Впишите, что получается, остальное — в комментарий. Или <a class="link-in" href="https://t.me/AnnaNvslv" target="_blank" rel="noopener">пришлите фото рецепта в Telegram</a>.</p></div></div>
   </div>
 </div></section>
-<section><div class="wrap">
+<section class="rx-tight"><div class="wrap">
   <span class="kicker">Астигматизм</span><h2 class="h-sec">Линзы при астигматизме — <em>без переплаты</em></h2>
-  <p class="lead" style="max-width:760px;margin-top:22px">За рецепт с цилиндром нередко называют цену от 15 000 динаров и выше. У нас линзы для астигматизма — от 2 000 RSD за пару без покрытий и от 3 200 RSD за пару с антибликовым покрытием.</p>
-  <div class="why-grid" style="margin-top:40px"><div class="why-item"><span class="why-mark dash"></span><h3>Цилиндр до 2,00 D</h3><p>без покрытий от 2 000 RSD пара<br>с антибликовым покрытием от 3 200 RSD пара</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Цилиндр больше 2,00 D</h3><p>от 2 400 RSD за линзу</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Срок</h3><p>линзы со склада от 1 дня<br>под заказ 3–15 рабочих дней</p></div></div>
+  <p class="lead" style="max-width:760px;margin-top:22px">Линзы с цилиндром у нас стоят столько же, сколько обычные: от 2 000 RSD за пару без покрытий и от 3 200 RSD за пару с антибликовым покрытием.</p>
+  <div class="why-grid" style="margin-top:36px"><div class="why-item"><span class="why-mark dash"></span><h3>Цилиндр до 2,00 D</h3><p>без покрытий от 2 000 RSD пара<br>с антибликовым покрытием от 3 200 RSD пара</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Цилиндр больше 2,00 D</h3><p>от 2 400 RSD за линзу</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Срок</h3><p>линзы со склада от 1 дня<br>под заказ 3–15 рабочих дней</p></div></div>
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://optikaginter.rs/ru/"}, {"@type": "ListItem", "position": 2, "name": "Цена линз", "item": "https://optikaginter.rs/ru/cena-stakala/"}]}</script>
 </main>
@@ -263,7 +269,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=30#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=31#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Навигация</span>
         <ul>
@@ -313,8 +319,8 @@ mb.addEventListener('click',()=>setNav(!document.body.classList.contains('nav-op
 document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') setNav(false); });
 </script>
-<script>window.RX_CFG={"lang": "ru", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Спасибо, рецепт получен", "ok": "Пришлём цены линз и срок изготовления сообщением. Звонить не будем.", "e_sph": "Впишите сферу хотя бы для одного глаза.", "e_ax": "При цилиндре впишите и ось (0–180).", "e_name": "Впишите имя.", "e_email": "Впишите корректный e-mail.", "e_phone": "Впишите корректный номер телефона.", "e_consent": "Подтвердите согласие на обработку данных.", "e_rate": "Слишком много запросов за короткое время. Попробуйте позже или позвоните нам.", "e_server": "Ошибка отправки. Позвоните нам: "}, "page": "cena-stakala"};</script>
-<script src="../../assets/recept.js?v=30"></script>
+<script>window.RX_CFG={"lang": "ru", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Спасибо, рецепт получен", "ok": "Пришлём цены линз и срок изготовления выбранным способом.", "e_sph": "Впишите сферу хотя бы для одного глаза.", "e_ax": "При цилиндре впишите и ось (0–180).", "e_name": "Впишите имя.", "e_email": "Впишите корректный e-mail.", "e_phone": "Впишите корректный номер телефона.", "e_consent": "Подтвердите согласие на обработку данных.", "e_rate": "Слишком много запросов за короткое время. Попробуйте позже или позвоните нам.", "e_server": "Ошибка отправки. Позвоните нам: ", "e_contact": "Укажите, куда вам ответить.", "plan": "0 (план)", "c_lab": {"email": "E-mail", "viber": "Номер Viber", "telegram": "Telegram: @имя или номер", "whatsapp": "Номер WhatsApp", "poziv": "Номер телефона"}}, "page": "cena-stakala"};</script>
+<script src="../../assets/recept.js?v=31"></script>
 <script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>
 <script>
 document.querySelectorAll('.accordion').forEach(acc=>{

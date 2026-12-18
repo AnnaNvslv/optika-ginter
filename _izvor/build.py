@@ -13,7 +13,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "30"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "31"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -78,7 +78,9 @@ def team(d, root, photo_word):
             media = f'<div class="ph photo"><div class="ph-inner"><img src="{root}img/{key}-600.webp" srcset="{root}img/{key}-600.webp 600w, {root}img/{key}-1000.webp 1000w" sizes="(min-width:760px) 33vw, 100vw" alt="{name} — Optika Ginter" loading="lazy" style="object-position:50% 25%"></div><div class="ph-corners"><i></i></div></div>'
         else:
             media = f'<div class="ph"><div class="ph-inner"></div><div class="ph-corners"><i></i></div><span class="ph-label">{d["ph_photo"]}</span></div>'
-        out.append(f'      <article class="member reveal">{media}<h3>{name}</h3><div class="owner-role">{role}</div><p>{txt}</p></article>')
+        tg = (f'<a class="link-gold member-tg" href="{TELEGRAM}" target="_blank" rel="noopener">{d["team_tg"]} · @AnnaNvslv <span aria-hidden="true">→</span></a>'
+              if key == "anna" else "")
+        out.append(f'      <article class="member reveal">{media}<h3>{name}</h3><div class="owner-role">{role}</div><p>{txt}</p>{tg}</article>')
     return "\n".join(out)
 
 def schema(lang, d):
@@ -124,12 +126,12 @@ def lang_switch(lang, root, slug=""):
 
 # Meni «Usluge» — padajući na desktopu, podstavke u mobilnom meniju
 SVC_SUB = {
-    "sr": [("KS_URL", None, "porudžbina sočiva"), ("VX_URL", "Varilux", "progresivna sočiva"), ("STELLEST_URL", "Stellest", "kontrola miopije kod dece"), ("KIDS_URL", INFO["decije-naocare"]["sr"]["nav"], INFO["decije-naocare"]["sr"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["sr"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["sr"]["nav_sub"])],
-    "hu": [("KS_URL", None, "lencserendelés"), ("VX_URL", "Varilux", "progresszív lencsék"), ("STELLEST_URL", "Stellest", "myopia-kontroll gyerekeknek"), ("KIDS_URL", INFO["decije-naocare"]["hu"]["nav"], INFO["decije-naocare"]["hu"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["hu"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["hu"]["nav_sub"])],
-    "en": [("KS_URL", None, "ordering"), ("VX_URL", "Varilux", "progressive lenses"), ("STELLEST_URL", "Stellest", "myopia control for children"), ("KIDS_URL", INFO["decije-naocare"]["en"]["nav"], INFO["decije-naocare"]["en"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["en"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["en"]["nav_sub"])],
-    "ru": [("KS_URL", None, "заказ линз"), ("VX_URL", "Varilux", "прогрессивные линзы"), ("STELLEST_URL", "Stellest", "контроль миопии у детей"), ("KIDS_URL", INFO["decije-naocare"]["ru"]["nav"], INFO["decije-naocare"]["ru"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["ru"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["ru"]["nav_sub"])],
+    "sr": [("KS_URL", None, "porudžbina sočiva"), ("VX_URL", "Varilux", "progresivna sočiva"), ("STELLEST_URL", "Stellest", "kontrola miopije kod dece"), ("KIDS_URL", INFO["decije-naocare"]["sr"]["nav"], INFO["decije-naocare"]["sr"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["sr"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["sr"]["nav_sub"]), ("RX_URL", PROMO["sr"]["rx_nav"], PROMO["sr"]["rx_sub"])],
+    "hu": [("KS_URL", None, "lencserendelés"), ("VX_URL", "Varilux", "progresszív lencsék"), ("STELLEST_URL", "Stellest", "myopia-kontroll gyerekeknek"), ("KIDS_URL", INFO["decije-naocare"]["hu"]["nav"], INFO["decije-naocare"]["hu"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["hu"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["hu"]["nav_sub"]), ("RX_URL", PROMO["hu"]["rx_nav"], PROMO["hu"]["rx_sub"])],
+    "en": [("KS_URL", None, "ordering"), ("VX_URL", "Varilux", "progressive lenses"), ("STELLEST_URL", "Stellest", "myopia control for children"), ("KIDS_URL", INFO["decije-naocare"]["en"]["nav"], INFO["decije-naocare"]["en"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["en"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["en"]["nav_sub"]), ("RX_URL", PROMO["en"]["rx_nav"], PROMO["en"]["rx_sub"])],
+    "ru": [("KS_URL", None, "заказ линз"), ("VX_URL", "Varilux", "прогрессивные линзы"), ("STELLEST_URL", "Stellest", "контроль миопии у детей"), ("KIDS_URL", INFO["decije-naocare"]["ru"]["nav"], INFO["decije-naocare"]["ru"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["ru"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["ru"]["nav_sub"]), ("RX_URL", PROMO["ru"]["rx_nav"], PROMO["ru"]["rx_sub"])],
 }
-SVC_SLUG = {"KS_URL": KS_SLUG, "VX_URL": "progresivne-naocare", "STELLEST_URL": "stellest", "KIDS_URL": "decije-naocare", "SUN_URL": "suncane-naocare-sa-dioptrijom"}
+SVC_SLUG = {"KS_URL": KS_SLUG, "VX_URL": "progresivne-naocare", "STELLEST_URL": "stellest", "KIDS_URL": "decije-naocare", "SUN_URL": "suncane-naocare-sa-dioptrijom", "RX_URL": RX_SLUG}
 
 def svc_nav(lang, v, home, slug=""):
     items = [(v[k], name or v["ks_nav"], sub, SVC_SLUG[k] == slug) for k, name, sub in SVC_SUB[lang]]
@@ -163,7 +165,8 @@ def base_vars(lang):
     v.update({"lang": lang,
         "PHONE_DISPLAY": PHONE_DISPLAY, "PHONE_TEL": PHONE_TEL, "EMAIL": EMAIL, "INSTAGRAM": INSTAGRAM,
         "INSTAGRAM_HANDLE": INSTAGRAM_HANDLE, "ADDRESS": ADDRESS, "CITY": CITY, "PIB": PIB, "MB": MB,
-        "ks_nav": KS[lang]["nav"]})
+        "ks_nav": KS[lang]["nav"], "home_rx": PROMO[lang]["hero_rx"]})
+    d["team_tg"] = PROMO[lang]["team_tg"]
     for k, n in {"FULL": "logo-full", "OG": "logo-og", "HZ": "logo-horizontal"}.items():
         v["VB_" + k] = P[n]["vb"]; v["D_" + k] = P[n]["d"]; v["AR_" + k] = ar(P[n]["vb"])
     return d, v
@@ -190,11 +193,11 @@ def build(lang):
         **asset_vars(root), "ROOT": root, "HOME": root or "./", "FRAMES_URL": "okviri/", "PRIVACY_URL": "privatnost/",
         "HEAD_SEO": head_seo(lang, d), "SCHEMA": schema(lang, d), "FAQ_SCHEMA": faq_schema(d),
         "LANG_SWITCH": lang_switch(lang, root),
-        "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "KIDS_URL": "decije-naocare/", "SUN_URL": "suncane-naocare-sa-dioptrijom/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
+        "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "KIDS_URL": "decije-naocare/", "RX_URL": RX_SLUG + "/", "SUN_URL": "suncane-naocare-sa-dioptrijom/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
         "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
         "LENSES": "".join(brand_tile(b, root, KS_SLUG + "/" if b in CL_BRANDS else None) for b in LENSES),
         "alt_salon": ALT[lang][0], "H1": d["title"].split(" | ")[0],
-        "HERO_SLIDES": hero_slides(lang, root), "RU_BLOCK": ru_block(lang, root),
+        "HERO_SLIDES": hero_slides(lang, root)
     })
     svc_nav(lang, v, "")
     return render(TPL, v)
@@ -889,21 +892,6 @@ def hero_slides(lang, root):
            f'<button type="button" class="hs-arr" data-d="1" aria-label="{P["sl_next"]}">→</button></div>') if len(slides) > 1 else ""
     return f'<div class="hs" id="heroSlider" aria-roledescription="carousel">{"".join(out)}{nav}</div>'
 
-def ru_block(lang, root):
-    P = PROMO[lang]
-    ph = (f'<img src="{root}img/anna-600.webp" srcset="{root}img/anna-600.webp 600w, {root}img/anna-1000.webp 1000w" sizes="(min-width:900px) 34vw, 100vw" alt="{P["ru_alt"]}" loading="lazy">'
-          if os.path.exists(f"{OUT}/img/anna-600.webp") else "")
-    ru = f'<p class="ru-ru" lang="ru">{P["ru_ru"]}</p>' if P["ru_ru"] else ""
-    return f"""<section class="ru-sec" id="telegram"><div class="wrap ru-grid">
-  <div class="ru-ph reveal">{ph}</div>
-  <div class="ru-txt reveal">
-    <span class="kicker">{P['ru_k']}</span><h2 class="h-sec">{P['ru_h']}</h2>
-    <p class="lead">{P['ru_p']}</p>{ru}
-    <div class="btn-row"><a class="btn dark" href="{TELEGRAM}" target="_blank" rel="noopener"><span>{P['ru_btn']}<span class="hide-sm"> · @AnnaNvslv</span></span></a></div>
-    <p style="margin-top:22px"><a class="link-gold" href="{root}{RX_SLUG}/">{P['ru_rx']}</a></p>
-  </div>
-</div></section>"""
-
 def ast_block(lang):
     P = PROMO[lang]
     rows = "".join(f'<div class="why-item"><span class="why-mark dash"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["ast_rows"])
@@ -927,22 +915,21 @@ def rx_form(lang, who=""):
                 + f'<div class="rfield rx-pr"><label class="f" for="rx_{k}_base">{P["f_base"]}</label><select id="rx_{k}_base" name="{k}_base">{opt(P["base_o"])}</select></div>'
                 + '</div></fieldset>')
     reply = "".join(f'<label class="rx-radio"><input type="radio" name="reply" value="{a}"{" checked" if not i else ""}><span>{b}</span></label>' for i, (a, b) in enumerate(P["reply_o"]))
-    help_ = "".join(f'<div class="ks-term"><span class="why-mark"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["help"])
-    return f"""<section class="st-panel" id="recept"><div class="wrap ks-order">
+    help_ = "".join(f'<div class="rx-help-i"><h3>{a}</h3><p>{b}</p></div>' for a, b in P["help"])
+    return f"""<section class="st-panel rx-sec" id="recept"><div class="wrap ks-order">
   <div>
     <span class="kicker">{P['rx_form_k']}</span><h2 class="h-sec">{P['rx_form_h']}</h2>
-    <div id="rxBox" style="margin-top:36px"><form id="rxForm" class="rform ks-form" novalidate>
+    <div id="rxBox" style="margin-top:28px"><form id="rxForm" class="rform ks-form" novalidate>
       <div class="rrow">
         <div class="rfield"><label class="f" for="rxWho">{P['rx_who']}</label><select id="rxWho" name="who">{opt(P['rx_who_o'], who)}</select></div>
         <div class="rfield"><label class="f" for="rxType">{P['rx_type']}</label><select id="rxType" name="glasses">{opt(P['rx_type_o'], 'ne_znam')}</select></div>
       </div>
       {eye('od')}{eye('os')}
       <label class="rconsent rx-pron"><input type="checkbox" id="rxPrOn"><span>{P['f_prism_show']}</span></label>
-      <div class="rfield"><label class="f" for="rxPd">{P['f_pd']}</label><input type="text" id="rxPd" name="pd" inputmode="decimal" maxlength="12" placeholder="62"></div>
-      <div class="rfield" style="margin-top:18px"><label class="f" for="rxName">{P['f_name']}</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
+      <div class="rfield" style="margin-top:14px"><label class="f" for="rxName">{P['f_name']}</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
       <div class="rfield"><span class="f rx-lab">{P['f_reply']}</span><div class="rx-radios">{reply}</div></div>
-      <div class="rfield" id="rxEmailF"><label class="f" for="rxEmail">{P['f_email']}</label><input type="email" id="rxEmail" name="email" autocomplete="email" maxlength="120"></div>
-      <div class="rfield" id="rxViberF" hidden><label class="f" for="rxViber">{P['f_viber']}</label><input type="tel" id="rxViber" name="viber" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="{P['f_phone_ph']}"></div>
+      <div class="rfield"><label class="f" for="rxContact" id="rxContactL">{P['c_lab']['email']}</label><input type="text" id="rxContact" name="contact" maxlength="120"></div>
+      <label class="rconsent" id="rxNoCallL"><input type="checkbox" id="rxNoCall"><span>{P['no_call']}</span></label>
       <div class="rfield"><label class="f" for="rxComment">{P['f_comment']}</label><textarea id="rxComment" name="comment" maxlength="1000" placeholder="{H.escape(P['f_comment_ph'])}"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="rconsent"><input type="checkbox" id="rxConsent"><span>{P['consent']} <a href="{{{{PRIV}}}}" target="_blank">{P['privacy']}</a>.</span></label>
@@ -952,9 +939,8 @@ def rx_form(lang, who=""):
     </form></div>
   </div>
   <div>
-    <span class="kicker">{P['help_k']}</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">{P['help_h']}</h2>
-    <div class="ks-terms" style="margin-top:32px">{help_}</div>
-    <p style="margin-top:22px"><a class="link-gold" href="{TELEGRAM}" target="_blank" rel="noopener">{P['help_tg']}</a></p>
+    <span class="kicker">{P['help_k']}</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,44px)">{P['help_h']}</h2>
+    <div class="rx-help">{help_}</div>
   </div>
 </div></section>"""
 
@@ -962,43 +948,52 @@ RX_CSS = """<style>
 .rx-params{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
 .ks-form input[type=text]{ width:100%; height:44px; border:1px solid var(--line); background:var(--white); border-radius:0; padding:0 12px; font-family:var(--sans); font-size:16px; color:var(--ink); }
 #rxForm:not(.rx-has-add) .rx-add, #rxForm:not(.rx-has-pr) .rx-pr{ display:none; }
-.rx-pron{ margin:4px 0 14px; }
+.rx-pron{ margin:4px 0 6px; }
 .rx-lab{ display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
-.rx-radios{ display:flex; gap:10px; }
-.rx-radio{ flex:1; cursor:pointer; }
+.rx-radios{ display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+.rx-radio{ cursor:pointer; position:relative; }
 .rx-radio input{ position:absolute; opacity:0; }
-.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:12px; font-size:14px; letter-spacing:.06em; }
+.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:11px 6px; font-size:14px; }
 .rx-radio input:checked + span{ border-color:var(--black); background:var(--black); color:var(--gold-light); }
 .rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
 #rxForm textarea::placeholder{ color:var(--ink-faint); }
+.rx-help{ margin-top:24px; border-top:1px solid var(--gold); }
+.rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
+.rx-help-i h3{ font-size:21px; margin-bottom:4px; }
+.rx-help-i p{ color:var(--ink-soft); font-size:14.5px; }
+.link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
+.rx-sec{ padding:64px 0; }
+.rx-page .sub-top{ padding-bottom:24px; }
+.rx-page + .rx-sec, .rx-tight{ padding:56px 0; }
+@media(min-width:900px){ .rx-sec{ padding:80px 0; } }
 </style>"""
 
 def rx_script(lang, root, page):
     P = PROMO[lang]
     t = {k: P[k] for k in P if k.startswith(("e_", "ok"))}
+    t["plan"] = P["plan"]; t["c_lab"] = P["c_lab"]
     cfg = {"lang": lang, "fn": SUPA_URL + "/functions/v1/lens-inquiry", "phone": PHONE_DISPLAY, "phoneTel": PHONE_TEL, "t": t, "page": page}
     return ("<script>window.RX_CFG=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
             f'<script src="{root}assets/recept.js?v={ASSET_V}"></script>\n'
             "<script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>")
 
 def rx_page(lang, d, v, root):
-    P = PROMO[lang]; tel = f"tel:{PHONE_TEL}"
+    P = PROMO[lang]
     url = f"{DOMAIN}{PATH[lang]}{RX_SLUG}/"
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": INFO["decije-naocare"][lang]["crumb_home"], "item": DOMAIN + PATH[lang]},
         {"@type": "ListItem", "position": 2, "name": P["rx_nav"], "item": url}]}
-    body = f"""<section class="sub-top"><div class="wrap">
+    body = f"""<section class="sub-top rx-page"><div class="wrap">
   <span class="kicker">{P['rx_kicker']}</span>
   <h1 class="h-sec">{P['rx_h1']}</h1>
   <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">{P['rx_lead']}</p>
-  <div class="st-btns"><a href="#recept" class="btn dark"><span>{P['btn_send']}</span></a><a href="{TELEGRAM}" class="btn" target="_blank" rel="noopener"><span>Telegram · @AnnaNvslv</span></a></div>
 </div></section>
 {rx_form(lang).replace("{{PRIV}}", "../privatnost/")}
-<section><div class="wrap">
+<section class="rx-tight"><div class="wrap">
   <span class="kicker">{P['ast_k']}</span><h2 class="h-sec">{P['ast_h']}</h2>
   <p class="lead" style="max-width:760px;margin-top:22px">{P['ast_p']}</p>
-  <div class="why-grid" style="margin-top:40px">{"".join(f'<div class="why-item"><span class="why-mark dash"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["ast_rows"])}</div>
+  <div class="why-grid" style="margin-top:36px">{"".join(f'<div class="why-item"><span class="why-mark dash"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["ast_rows"])}</div>
 </div></section>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>"""
     v.update({"SUB_TITLE": P["rx_title"], "SUB_DESC": P["rx_desc"], "BODY": body,
@@ -1015,6 +1010,7 @@ def build_sub(lang, slug):
               "VX_URL": "../progresivne-naocare/" if slug != "progresivne-naocare" else "./",
               "KS_URL": f"../{KS_SLUG}/" if slug != KS_SLUG else "./",
               "KIDS_URL": "../decije-naocare/" if slug != "decije-naocare" else "./",
+              "RX_URL": f"../{RX_SLUG}/" if slug != RX_SLUG else "./",
               "SUN_URL": "../suncane-naocare-sa-dioptrijom/" if slug != "suncane-naocare-sa-dioptrijom" else "./",
               "FRAMES_ACTIVE": ' class="active" aria-current="page"' if slug == "okviri" else "",
               "LANG_SWITCH": lang_switch(lang, root, slug)})
@@ -1273,7 +1269,7 @@ def nested_vars(lang, depth, path):
     v.update({**asset_vars(root), "ROOT": root, "HOME": up, "FRAMES_URL": up + "okviri/",
               "PRIVACY_URL": up + "privatnost/", "STELLEST_URL": up + "stellest/",
               "VX_URL": up + "progresivne-naocare/", "KS_URL": f"{up}{KS_SLUG}/",
-              "KIDS_URL": up + "decije-naocare/", "SUN_URL": up + "suncane-naocare-sa-dioptrijom/",
+              "KIDS_URL": up + "decije-naocare/", "SUN_URL": up + "suncane-naocare-sa-dioptrijom/", "RX_URL": f"{up}{RX_SLUG}/",
               "FRAMES_ACTIVE": ' class="active"', "LANG_SWITCH": lang_switch(lang, root, path)})
     svc_nav(lang, v, up)
     v["SUB_CSS_LINK"] = v["SUB_CSS_LINK"] + "\n" + ST_CSS

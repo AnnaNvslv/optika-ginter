@@ -19,12 +19,12 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="sr_RS">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=30">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=31">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=30">
-<link rel="stylesheet" href="../assets/catalog.css?v=30">
+<link rel="stylesheet" href="../assets/site.css?v=31">
+<link rel="stylesheet" href="../assets/catalog.css?v=31">
 <style>
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
@@ -157,15 +157,24 @@
 .rx-params{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
 .ks-form input[type=text]{ width:100%; height:44px; border:1px solid var(--line); background:var(--white); border-radius:0; padding:0 12px; font-family:var(--sans); font-size:16px; color:var(--ink); }
 #rxForm:not(.rx-has-add) .rx-add, #rxForm:not(.rx-has-pr) .rx-pr{ display:none; }
-.rx-pron{ margin:4px 0 14px; }
+.rx-pron{ margin:4px 0 6px; }
 .rx-lab{ display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
-.rx-radios{ display:flex; gap:10px; }
-.rx-radio{ flex:1; cursor:pointer; }
+.rx-radios{ display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+.rx-radio{ cursor:pointer; position:relative; }
 .rx-radio input{ position:absolute; opacity:0; }
-.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:12px; font-size:14px; letter-spacing:.06em; }
+.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:11px 6px; font-size:14px; }
 .rx-radio input:checked + span{ border-color:var(--black); background:var(--black); color:var(--gold-light); }
 .rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
 #rxForm textarea::placeholder{ color:var(--ink-faint); }
+.rx-help{ margin-top:24px; border-top:1px solid var(--gold); }
+.rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
+.rx-help-i h3{ font-size:21px; margin-bottom:4px; }
+.rx-help-i p{ color:var(--ink-soft); font-size:14.5px; }
+.link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
+.rx-sec{ padding:64px 0; }
+.rx-page .sub-top{ padding-bottom:24px; }
+.rx-page + .rx-sec, .rx-tight{ padding:56px 0; }
+@media(min-width:900px){ .rx-sec{ padding:80px 0; } }
 </style>
 <style>
 .hide-sm{ display:none; } @media(min-width:560px){ .hide-sm{ display:inline; } }
@@ -184,12 +193,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=30#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=30#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=31#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=31#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Meni">
-        <a href="../#about">O nama</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Usluge i cene</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../kontaktna-sociva/"><span>Kontaktna sočiva</span><small>porudžbina sočiva</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresivna sočiva</small></a><a href="../stellest/"><span>Stellest</span><small>kontrola miopije kod dece</small></a><a href="./" class="active" aria-current="page"><span>Dečije naočare</span><small>okviri i stakla za decu</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Sunčane sa dioptrijom</span><small>zatamnjena, polarizovana, fotoosetljiva</small></a></div></div></div><a href="../okviri/">Okviri</a><a href="../#team">Tim</a><a href="../#faq">Pitanja</a><a href="../#contacts">Kontakt</a>
+        <a href="../#about">O nama</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Usluge i cene</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../kontaktna-sociva/"><span>Kontaktna sočiva</span><small>porudžbina sočiva</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresivna sočiva</small></a><a href="../stellest/"><span>Stellest</span><small>kontrola miopije kod dece</small></a><a href="./" class="active" aria-current="page"><span>Dečije naočare</span><small>okviri i stakla za decu</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Sunčane sa dioptrijom</span><small>zatamnjena, polarizovana, fotoosetljiva</small></a><a href="../cena-stakala/"><span>Cena stakala</span><small>cena po vašem receptu</small></a></div></div></div><a href="../okviri/">Okviri</a><a href="../#team">Tim</a><a href="../#faq">Pitanja</a><a href="../#contacts">Kontakt</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../decije-naocare/" hreflang="sr" lang="sr" class="active" aria-current="page">SR</a><a href="../hu/decije-naocare/" hreflang="hu" lang="hu">HU</a><a href="../en/decije-naocare/" hreflang="en" lang="en">EN</a><a href="../ru/decije-naocare/" hreflang="ru" lang="ru">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Meni" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Meni</span><span class="bars"></span></button>
@@ -201,7 +210,7 @@
   <div class="wrap">
     <ul class="nav-list">
       <li><a href="../#about">O nama</a></li>
-      <li><a href="../#services">Usluge i cene</a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Kontaktna sočiva<small>porudžbina sočiva</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>progresivna sočiva</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>kontrola miopije kod dece</small></a></li><li class="nav-sub"><a href="./">Dečije naočare<small>okviri i stakla za decu</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Sunčane sa dioptrijom<small>zatamnjena, polarizovana, fotoosetljiva</small></a></li>
+      <li><a href="../#services">Usluge i cene</a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Kontaktna sočiva<small>porudžbina sočiva</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>progresivna sočiva</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>kontrola miopije kod dece</small></a></li><li class="nav-sub"><a href="./">Dečije naočare<small>okviri i stakla za decu</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Sunčane sa dioptrijom<small>zatamnjena, polarizovana, fotoosetljiva</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Cena stakala<small>cena po vašem receptu</small></a></li>
       <li><a href="../okviri/">Okviri</a></li>
       <li><a href="../#team">Tim</a></li>
       <li><a href="../#faq">Pitanja</a></li>
@@ -240,24 +249,23 @@
 </div></section>
 <section id="astigmatizam"><div class="wrap">
   <span class="kicker">Astigmatizam</span><h2 class="h-sec">Stakla za astigmatizam — <em>bez preplate</em></h2>
-  <p class="lead" style="max-width:760px;margin-top:22px">Za recept sa cilindrom često čujete cenu od 15.000 dinara i više. Kod nas su stakla za astigmatizam od 2.000 RSD par bez slojeva i od 3.200 RSD par sa antirefleksnim slojem.</p>
+  <p class="lead" style="max-width:760px;margin-top:22px">Stakla sa cilindrom kod nas koštaju isto kao obična: od 2.000 RSD par bez slojeva i od 3.200 RSD par sa antirefleksnim slojem.</p>
   <div class="why-grid" style="margin-top:40px"><div class="why-item"><span class="why-mark dash"></span><h3>Cilindar do 2,00 D</h3><p>bez slojeva od 2.000 RSD par<br>sa antirefleksnim slojem od 3.200 RSD par</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Cilindar preko 2,00 D</h3><p>od 2.400 RSD po staklu</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Rok</h3><p>stakla sa stanja od 1 dana<br>po porudžbini 3–15 radnih dana</p></div></div>
   <p style="margin-top:30px"><a class="btn dark" href="#recept"><span>Upišite recept — pošaljemo cenu i rok porukom</span></a></p>
-</div></section><section class="st-panel" id="recept"><div class="wrap ks-order">
+</div></section><section class="st-panel rx-sec" id="recept"><div class="wrap ks-order">
   <div>
     <span class="kicker">Recept</span><h2 class="h-sec">Podaci <em>iz recepta</em></h2>
-    <div id="rxBox" style="margin-top:36px"><form id="rxForm" class="rform ks-form" novalidate>
+    <div id="rxBox" style="margin-top:28px"><form id="rxForm" class="rform ks-form" novalidate>
       <div class="rrow">
         <div class="rfield"><label class="f" for="rxWho">Za koga su naočare</label><select id="rxWho" name="who"><option value="dete" selected>Za dete</option><option value="odrasli">Za odraslu osobu</option></select></div>
         <div class="rfield"><label class="f" for="rxType">Vrsta naočara</label><select id="rxType" name="glasses"><option value="daljina">Za daljinu</option><option value="blizina">Za blizinu / čitanje</option><option value="progresivne">Progresivne</option><option value="ne_znam" selected>Ne znam</option></select></div>
       </div>
-      <fieldset class="ks-eye"><legend>Desno oko · OD</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_od_sph">Sfera</label><select id="rx_od_sph" name="od_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_od_cyl">Cilindar</label><select id="rx_od_cyl" name="od_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_od_ax">Osa</label><input type="text" id="rx_od_ax" name="od_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_od_add">Adicija</label><select id="rx_od_add" name="od_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_pr">Prizma</label><select id="rx_od_pr" name="od_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_base">Baza</label><select id="rx_od_base" name="od_base"><option value="" selected>—</option><option value="gore">gore</option><option value="dole">dole</option><option value="unutra">unutra</option><option value="spolja">spolja</option></select></div></div></fieldset><fieldset class="ks-eye"><legend>Levo oko · OS</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_os_sph">Sfera</label><select id="rx_os_sph" name="os_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_os_cyl">Cilindar</label><select id="rx_os_cyl" name="os_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_os_ax">Osa</label><input type="text" id="rx_os_ax" name="os_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_os_add">Adicija</label><select id="rx_os_add" name="os_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_pr">Prizma</label><select id="rx_os_pr" name="os_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_base">Baza</label><select id="rx_os_base" name="os_base"><option value="" selected>—</option><option value="gore">gore</option><option value="dole">dole</option><option value="unutra">unutra</option><option value="spolja">spolja</option></select></div></div></fieldset>
+      <fieldset class="ks-eye"><legend>Desno oko · OD</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_od_sph">SPH</label><select id="rx_od_sph" name="od_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_od_cyl">CYL</label><select id="rx_od_cyl" name="od_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_od_ax">AX</label><input type="text" id="rx_od_ax" name="od_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_od_add">ADD</label><select id="rx_od_add" name="od_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_pr">Prizma</label><select id="rx_od_pr" name="od_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_base">Baza</label><select id="rx_od_base" name="od_base"><option value="" selected>—</option><option value="gore">gore</option><option value="dole">dole</option><option value="unutra">unutra</option><option value="spolja">spolja</option></select></div></div></fieldset><fieldset class="ks-eye"><legend>Levo oko · OS</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_os_sph">SPH</label><select id="rx_os_sph" name="os_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_os_cyl">CYL</label><select id="rx_os_cyl" name="os_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_os_ax">AX</label><input type="text" id="rx_os_ax" name="os_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_os_add">ADD</label><select id="rx_os_add" name="os_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_pr">Prizma</label><select id="rx_os_pr" name="os_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_base">Baza</label><select id="rx_os_base" name="os_base"><option value="" selected>—</option><option value="gore">gore</option><option value="dole">dole</option><option value="unutra">unutra</option><option value="spolja">spolja</option></select></div></div></fieldset>
       <label class="rconsent rx-pron"><input type="checkbox" id="rxPrOn"><span>U receptu piše prizma</span></label>
-      <div class="rfield"><label class="f" for="rxPd">Razmak zenica (PD), ako piše</label><input type="text" id="rxPd" name="pd" inputmode="decimal" maxlength="12" placeholder="62"></div>
-      <div class="rfield" style="margin-top:18px"><label class="f" for="rxName">Ime</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
-      <div class="rfield"><span class="f rx-lab">Kako da vam odgovorimo</span><div class="rx-radios"><label class="rx-radio"><input type="radio" name="reply" value="email" checked><span>E-mail</span></label><label class="rx-radio"><input type="radio" name="reply" value="viber"><span>Viber</span></label></div></div>
-      <div class="rfield" id="rxEmailF"><label class="f" for="rxEmail">E-mail</label><input type="email" id="rxEmail" name="email" autocomplete="email" maxlength="120"></div>
-      <div class="rfield" id="rxViberF" hidden><label class="f" for="rxViber">Broj za Viber</label><input type="tel" id="rxViber" name="viber" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="06x xxx xxxx"></div>
+      <div class="rfield" style="margin-top:14px"><label class="f" for="rxName">Ime</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
+      <div class="rfield"><span class="f rx-lab">Kako da vam odgovorimo</span><div class="rx-radios"><label class="rx-radio"><input type="radio" name="reply" value="email" checked><span>E-mail</span></label><label class="rx-radio"><input type="radio" name="reply" value="viber"><span>Viber</span></label><label class="rx-radio"><input type="radio" name="reply" value="telegram"><span>Telegram</span></label><label class="rx-radio"><input type="radio" name="reply" value="whatsapp"><span>WhatsApp</span></label><label class="rx-radio"><input type="radio" name="reply" value="poziv"><span>Poziv</span></label></div></div>
+      <div class="rfield"><label class="f" for="rxContact" id="rxContactL">E-mail</label><input type="text" id="rxContact" name="contact" maxlength="120"></div>
+      <label class="rconsent" id="rxNoCallL"><input type="checkbox" id="rxNoCall"><span>Ne zovite me — samo poruka</span></label>
       <div class="rfield"><label class="f" for="rxComment">Napomena (nije obavezno)</label><textarea id="rxComment" name="comment" maxlength="1000" placeholder="npr. «imam okvir», «treba mi i za računar»"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="rconsent"><input type="checkbox" id="rxConsent"><span>Saglasan/na sam da Optika Ginter obradi moje podatke radi odgovora na upit, u skladu sa <a href="../privatnost/" target="_blank">politikom privatnosti</a>.</span></label>
@@ -267,9 +275,8 @@
     </form></div>
   </div>
   <div>
-    <span class="kicker">Kako čitati recept</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">Šta <em>gde upisati</em></h2>
-    <div class="ks-terms" style="margin-top:32px"><div class="ks-term"><span class="why-mark"></span><h3>OD i OS</h3><p>OD (D, R) je desno oko, OS (L) levo oko. Ako u receptu piše OU — isto za oba oka.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Sfera — SPH, sph</h3><p>Glavna dioptrija, uvek sa znakom: minus za miopiju, plus za hipermetropiju. Npr. −1,75.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Cilindar — CYL, cyl</h3><p>Astigmatizam. Ako ga nema u receptu, ostavite prazno. Znak (+ ili −) prepišite kako piše.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Osa — AX, ax</h3><p>Broj od 0 do 180, piše se uz cilindar, ponekad sa znakom °. Bez cilindra osa ne postoji.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Adicija — ADD</h3><p>Dodatak za blizinu kod progresivnih naočara i naočara za čitanje. Kod dece obično nema.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Prizma — Δ, pr</h3><p>Retko. Upisuje se samo ako ju je lekar propisao, zajedno sa bazom: gore, dole, unutra ili spolja.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Nešto nije jasno?</h3><p>Upišite šta umete i u napomenu dopišite ostalo — ili pošaljite fotografiju recepta Ani u Telegram.</p></div></div>
-    <p style="margin-top:22px"><a class="link-gold" href="https://t.me/AnnaNvslv" target="_blank" rel="noopener">Fotografija recepta u Telegram →</a></p>
+    <span class="kicker">Kako čitati recept</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,44px)">Šta <em>gde upisati</em></h2>
+    <div class="rx-help"><div class="rx-help-i"><h3>OD i OS</h3><p>OD (D, R) je desno oko, OS (L) levo oko. Ako u receptu piše OU — isto za oba oka.</p></div><div class="rx-help-i"><h3>SPH, sph — sfera</h3><p>Glavna dioptrija, uvek sa znakom: minus za miopiju, plus za hipermetropiju. Npr. −1,75. Nula ili «plan» — bez dioptrije.</p></div><div class="rx-help-i"><h3>CYL, cyl — cilindar</h3><p>Astigmatizam. Ako ga nema u receptu, ostavite prazno. Znak (+ ili −) prepišite kako piše.</p></div><div class="rx-help-i"><h3>AX, ax — osa</h3><p>Broj od 0 do 180, piše se uz cilindar, ponekad sa znakom °. Bez cilindra osa ne postoji.</p></div><div class="rx-help-i"><h3>ADD — adicija</h3><p>Dodatak za blizinu kod progresivnih naočara i naočara za čitanje. Kod dece obično nema.</p></div><div class="rx-help-i"><h3>Prizma — Δ, pr</h3><p>Retko. Upisuje se samo ako ju je lekar propisao, zajedno sa bazom: gore, dole, unutra ili spolja.</p></div><div class="rx-help-i"><h3>Nešto nije jasno?</h3><p>Upišite šta umete, ostalo u napomenu — ili <a class="link-in" href="https://t.me/AnnaNvslv" target="_blank" rel="noopener">pošaljite fotografiju recepta u Telegram</a>.</p></div></div>
   </div>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
@@ -289,7 +296,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=30#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=31#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigacija</span>
         <ul>
@@ -339,8 +346,8 @@ mb.addEventListener('click',()=>setNav(!document.body.classList.contains('nav-op
 document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') setNav(false); });
 </script>
-<script>window.RX_CFG={"lang": "sr", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Hvala, primili smo recept", "ok": "Poslaćemo vam cene stakala i rok izrade porukom. Ne zovemo.", "e_sph": "Upišite sferu bar za jedno oko.", "e_ax": "Uz cilindar upišite i osu (0–180).", "e_name": "Upišite ime.", "e_email": "Upišite ispravan e-mail.", "e_phone": "Upišite ispravan broj telefona.", "e_consent": "Potvrdite saglasnost za obradu podataka.", "e_rate": "Previše upita za kratko vreme. Pokušajte kasnije ili nas pozovite.", "e_server": "Greška pri slanju. Pozovite nas: "}, "page": "decije-naocare"};</script>
-<script src="../assets/recept.js?v=30"></script>
+<script>window.RX_CFG={"lang": "sr", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Hvala, primili smo recept", "ok": "Poslaćemo vam cene stakala i rok izrade na način koji ste izabrali.", "e_sph": "Upišite sferu bar za jedno oko.", "e_ax": "Uz cilindar upišite i osu (0–180).", "e_name": "Upišite ime.", "e_email": "Upišite ispravan e-mail.", "e_phone": "Upišite ispravan broj telefona.", "e_consent": "Potvrdite saglasnost za obradu podataka.", "e_rate": "Previše upita za kratko vreme. Pokušajte kasnije ili nas pozovite.", "e_server": "Greška pri slanju. Pozovite nas: ", "e_contact": "Upišite kontakt za odgovor.", "plan": "0 (plan)", "c_lab": {"email": "E-mail", "viber": "Broj za Viber", "telegram": "Telegram: @korisničko ime ili broj", "whatsapp": "Broj za WhatsApp", "poziv": "Broj telefona"}}, "page": "decije-naocare"};</script>
+<script src="../assets/recept.js?v=31"></script>
 <script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>
 <script>
 document.querySelectorAll('.accordion').forEach(acc=>{

@@ -44,6 +44,7 @@
 .divider .quote .btn.gold{ margin-top:34px; text-shadow:none; font-family:var(--sans); font-size:12px; letter-spacing:.22em; background:rgba(18,16,13,.82); border-color:var(--gold-light); }
 .divider .quote .btn.gold:hover{ color:var(--black); }
 .hero-cat{ display:inline-flex; gap:10px; margin-top:22px; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; color:var(--gold-light); border-bottom:1px solid rgba(210,180,126,.5); padding-bottom:5px; transition:gap .3s, border-color .3s; }
+.hero-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:0 28px; }
 .hero-cat:hover{ gap:16px; border-color:var(--gold-light); }
 .brand-group .link-gold{ margin-top:28px; }
 .btn-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:38px; }
@@ -102,12 +103,7 @@
 @media(min-width:900px){ .hs{ padding:110px 56px 40px; align-content:center; } }
 @media(prefers-reduced-motion:reduce){ .hs-slide{ transition:none; } }
 
-/* ===== Anna / Telegram ===== */
-.ru-sec{ background:var(--panel); }
-.ru-grid{ display:grid; gap:40px; align-items:center; }
-@media(min-width:900px){ .ru-grid{ grid-template-columns:5fr 7fr; gap:72px; } }
-.ru-ph img{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 25%; max-width:460px; }
-.ru-ru{ margin-top:14px; font-family:var(--serif); font-size:21px; color:var(--gold-deep); }
+.member-tg{ margin-top:18px; }
 </style>
 <script type="application/ld+json">{{SCHEMA}}</script>
 <script type="application/ld+json">{{FAQ_SCHEMA}}</script>
@@ -156,7 +152,7 @@
     <span class="hero-rule"></span>
     <p class="hero-tag">{{hero_tag}}</p>
     <a href="tel:{{PHONE_TEL}}" class="btn gold"><span>{{btn_book}}<span class="hide-sm"> · {{PHONE_DISPLAY}}</span></span></a>
-    <a href="{{FRAMES_URL}}" class="hero-cat">{{home_cat1}} <span aria-hidden="true">→</span></a>
+    <div class="hero-links"><a href="{{FRAMES_URL}}" class="hero-cat">{{home_cat1}} <span aria-hidden="true">→</span></a><a href="{{RX_URL}}" class="hero-cat">{{home_rx}} <span aria-hidden="true">→</span></a></div>
   </div>
   <div class="hero-photo hero-promo">
 {{HERO_SLIDES}}
@@ -177,8 +173,6 @@
     </div>
   </div>
 </section>
-
-{{RU_BLOCK}}
 
 <section class="divider">
   <div class="ph photo"><div class="ph-inner">

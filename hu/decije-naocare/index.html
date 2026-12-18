@@ -19,12 +19,12 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="hu_HU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=30">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=31">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=30">
-<link rel="stylesheet" href="../../assets/catalog.css?v=30">
+<link rel="stylesheet" href="../../assets/site.css?v=31">
+<link rel="stylesheet" href="../../assets/catalog.css?v=31">
 <style>
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
@@ -157,15 +157,24 @@
 .rx-params{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
 .ks-form input[type=text]{ width:100%; height:44px; border:1px solid var(--line); background:var(--white); border-radius:0; padding:0 12px; font-family:var(--sans); font-size:16px; color:var(--ink); }
 #rxForm:not(.rx-has-add) .rx-add, #rxForm:not(.rx-has-pr) .rx-pr{ display:none; }
-.rx-pron{ margin:4px 0 14px; }
+.rx-pron{ margin:4px 0 6px; }
 .rx-lab{ display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
-.rx-radios{ display:flex; gap:10px; }
-.rx-radio{ flex:1; cursor:pointer; }
+.rx-radios{ display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+.rx-radio{ cursor:pointer; position:relative; }
 .rx-radio input{ position:absolute; opacity:0; }
-.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:12px; font-size:14px; letter-spacing:.06em; }
+.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:11px 6px; font-size:14px; }
 .rx-radio input:checked + span{ border-color:var(--black); background:var(--black); color:var(--gold-light); }
 .rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
 #rxForm textarea::placeholder{ color:var(--ink-faint); }
+.rx-help{ margin-top:24px; border-top:1px solid var(--gold); }
+.rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
+.rx-help-i h3{ font-size:21px; margin-bottom:4px; }
+.rx-help-i p{ color:var(--ink-soft); font-size:14.5px; }
+.link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
+.rx-sec{ padding:64px 0; }
+.rx-page .sub-top{ padding-bottom:24px; }
+.rx-page + .rx-sec, .rx-tight{ padding:56px 0; }
+@media(min-width:900px){ .rx-sec{ padding:80px 0; } }
 </style>
 <style>
 .hide-sm{ display:none; } @media(min-width:560px){ .hide-sm{ display:inline; } }
@@ -184,12 +193,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=30#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=30#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=31#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=31#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Menü">
-        <a href="../#about">Rólunk</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Szolgáltatások és árak</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../kontaktna-sociva/"><span>Kontaktlencsék</span><small>lencserendelés</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresszív lencsék</small></a><a href="../stellest/"><span>Stellest</span><small>myopia-kontroll gyerekeknek</small></a><a href="./" class="active" aria-current="page"><span>Gyerekszemüveg</span><small>keretek és lencsék gyerekeknek</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Dioptriás napszemüveg</span><small>színezett, polarizált, fotokróm</small></a></div></div></div><a href="../okviri/">Keretek</a><a href="../#team">Csapat</a><a href="../#faq">Kérdések</a><a href="../#contacts">Kapcsolat</a>
+        <a href="../#about">Rólunk</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Szolgáltatások és árak</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../kontaktna-sociva/"><span>Kontaktlencsék</span><small>lencserendelés</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresszív lencsék</small></a><a href="../stellest/"><span>Stellest</span><small>myopia-kontroll gyerekeknek</small></a><a href="./" class="active" aria-current="page"><span>Gyerekszemüveg</span><small>keretek és lencsék gyerekeknek</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Dioptriás napszemüveg</span><small>színezett, polarizált, fotokróm</small></a><a href="../cena-stakala/"><span>Lencseár</span><small>ár az Ön receptje alapján</small></a></div></div></div><a href="../okviri/">Keretek</a><a href="../#team">Csapat</a><a href="../#faq">Kérdések</a><a href="../#contacts">Kapcsolat</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../../decije-naocare/" hreflang="sr" lang="sr">SR</a><a href="../../hu/decije-naocare/" hreflang="hu" lang="hu" class="active" aria-current="page">HU</a><a href="../../en/decije-naocare/" hreflang="en" lang="en">EN</a><a href="../../ru/decije-naocare/" hreflang="ru" lang="ru">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Menü</span><span class="bars"></span></button>
@@ -201,7 +210,7 @@
   <div class="wrap">
     <ul class="nav-list">
       <li><a href="../#about">Rólunk</a></li>
-      <li><a href="../#services">Szolgáltatások és árak</a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Kontaktlencsék<small>lencserendelés</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>progresszív lencsék</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>myopia-kontroll gyerekeknek</small></a></li><li class="nav-sub"><a href="./">Gyerekszemüveg<small>keretek és lencsék gyerekeknek</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Dioptriás napszemüveg<small>színezett, polarizált, fotokróm</small></a></li>
+      <li><a href="../#services">Szolgáltatások és árak</a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Kontaktlencsék<small>lencserendelés</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>progresszív lencsék</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>myopia-kontroll gyerekeknek</small></a></li><li class="nav-sub"><a href="./">Gyerekszemüveg<small>keretek és lencsék gyerekeknek</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Dioptriás napszemüveg<small>színezett, polarizált, fotokróm</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Lencseár<small>ár az Ön receptje alapján</small></a></li>
       <li><a href="../okviri/">Keretek</a></li>
       <li><a href="../#team">Csapat</a></li>
       <li><a href="../#faq">Kérdések</a></li>
@@ -240,24 +249,23 @@
 </div></section>
 <section id="astigmatizam"><div class="wrap">
   <span class="kicker">Asztigmia</span><h2 class="h-sec">Lencsék asztigmiára — <em>túlfizetés nélkül</em></h2>
-  <p class="lead" style="max-width:760px;margin-top:22px">Cilinderes receptre gyakran 15 000 dináros vagy magasabb árat hallani. Nálunk az asztigmiás lencsék bevonat nélkül 2000 RSD/pártól, tükröződésmentes bevonattal 3200 RSD/pártól kaphatók.</p>
+  <p class="lead" style="max-width:760px;margin-top:22px">A cilinderes lencsék nálunk ugyanannyiba kerülnek, mint a hagyományosak: bevonat nélkül 2000 RSD/pártól, tükröződésmentes bevonattal 3200 RSD/pártól.</p>
   <div class="why-grid" style="margin-top:40px"><div class="why-item"><span class="why-mark dash"></span><h3>Cilinder 2,00 D-ig</h3><p>bevonat nélkül 2000 RSD/pártól<br>tükröződésmentes bevonattal 3200 RSD/pártól</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Cilinder 2,00 D felett</h3><p>2400 RSD/lencsétől</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Határidő</h3><p>raktári lencsék 1 naptól<br>rendelésre 3–15 munkanap</p></div></div>
   <p style="margin-top:30px"><a class="btn dark" href="#recept"><span>Írja be a receptet — árat és határidőt üzenetben küldünk</span></a></p>
-</div></section><section class="st-panel" id="recept"><div class="wrap ks-order">
+</div></section><section class="st-panel rx-sec" id="recept"><div class="wrap ks-order">
   <div>
     <span class="kicker">Recept</span><h2 class="h-sec">Adatok <em>a receptből</em></h2>
-    <div id="rxBox" style="margin-top:36px"><form id="rxForm" class="rform ks-form" novalidate>
+    <div id="rxBox" style="margin-top:28px"><form id="rxForm" class="rform ks-form" novalidate>
       <div class="rrow">
         <div class="rfield"><label class="f" for="rxWho">Kinek készül a szemüveg</label><select id="rxWho" name="who"><option value="dete" selected>Gyereknek</option><option value="odrasli">Felnőttnek</option></select></div>
         <div class="rfield"><label class="f" for="rxType">Szemüveg típusa</label><select id="rxType" name="glasses"><option value="daljina">Távolra</option><option value="blizina">Közelre / olvasáshoz</option><option value="progresivne">Progresszív</option><option value="ne_znam" selected>Nem tudom</option></select></div>
       </div>
-      <fieldset class="ks-eye"><legend>Jobb szem · OD</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_od_sph">Szféra</label><select id="rx_od_sph" name="od_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_od_cyl">Cilinder</label><select id="rx_od_cyl" name="od_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_od_ax">Tengely</label><input type="text" id="rx_od_ax" name="od_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_od_add">Addíció</label><select id="rx_od_add" name="od_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_pr">Prizma</label><select id="rx_od_pr" name="od_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_base">Bázis</label><select id="rx_od_base" name="od_base"><option value="" selected>—</option><option value="gore">fel</option><option value="dole">le</option><option value="unutra">be</option><option value="spolja">ki</option></select></div></div></fieldset><fieldset class="ks-eye"><legend>Bal szem · OS</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_os_sph">Szféra</label><select id="rx_os_sph" name="os_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_os_cyl">Cilinder</label><select id="rx_os_cyl" name="os_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_os_ax">Tengely</label><input type="text" id="rx_os_ax" name="os_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_os_add">Addíció</label><select id="rx_os_add" name="os_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_pr">Prizma</label><select id="rx_os_pr" name="os_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_base">Bázis</label><select id="rx_os_base" name="os_base"><option value="" selected>—</option><option value="gore">fel</option><option value="dole">le</option><option value="unutra">be</option><option value="spolja">ki</option></select></div></div></fieldset>
+      <fieldset class="ks-eye"><legend>Jobb szem · OD</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_od_sph">SPH</label><select id="rx_od_sph" name="od_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_od_cyl">CYL</label><select id="rx_od_cyl" name="od_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_od_ax">AX</label><input type="text" id="rx_od_ax" name="od_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_od_add">ADD</label><select id="rx_od_add" name="od_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_pr">Prizma</label><select id="rx_od_pr" name="od_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_base">Bázis</label><select id="rx_od_base" name="od_base"><option value="" selected>—</option><option value="gore">fel</option><option value="dole">le</option><option value="unutra">be</option><option value="spolja">ki</option></select></div></div></fieldset><fieldset class="ks-eye"><legend>Bal szem · OS</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_os_sph">SPH</label><select id="rx_os_sph" name="os_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_os_cyl">CYL</label><select id="rx_os_cyl" name="os_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_os_ax">AX</label><input type="text" id="rx_os_ax" name="os_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_os_add">ADD</label><select id="rx_os_add" name="os_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_pr">Prizma</label><select id="rx_os_pr" name="os_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_base">Bázis</label><select id="rx_os_base" name="os_base"><option value="" selected>—</option><option value="gore">fel</option><option value="dole">le</option><option value="unutra">be</option><option value="spolja">ki</option></select></div></div></fieldset>
       <label class="rconsent rx-pron"><input type="checkbox" id="rxPrOn"><span>A receptben prizma is szerepel</span></label>
-      <div class="rfield"><label class="f" for="rxPd">Pupillatávolság (PD), ha szerepel</label><input type="text" id="rxPd" name="pd" inputmode="decimal" maxlength="12" placeholder="62"></div>
-      <div class="rfield" style="margin-top:18px"><label class="f" for="rxName">Név</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
-      <div class="rfield"><span class="f rx-lab">Hogyan válaszoljunk</span><div class="rx-radios"><label class="rx-radio"><input type="radio" name="reply" value="email" checked><span>E-mail</span></label><label class="rx-radio"><input type="radio" name="reply" value="viber"><span>Viber</span></label></div></div>
-      <div class="rfield" id="rxEmailF"><label class="f" for="rxEmail">E-mail</label><input type="email" id="rxEmail" name="email" autocomplete="email" maxlength="120"></div>
-      <div class="rfield" id="rxViberF" hidden><label class="f" for="rxViber">Viber-szám</label><input type="tel" id="rxViber" name="viber" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="06x xxx xxxx"></div>
+      <div class="rfield" style="margin-top:14px"><label class="f" for="rxName">Név</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
+      <div class="rfield"><span class="f rx-lab">Hogyan válaszoljunk</span><div class="rx-radios"><label class="rx-radio"><input type="radio" name="reply" value="email" checked><span>E-mail</span></label><label class="rx-radio"><input type="radio" name="reply" value="viber"><span>Viber</span></label><label class="rx-radio"><input type="radio" name="reply" value="telegram"><span>Telegram</span></label><label class="rx-radio"><input type="radio" name="reply" value="whatsapp"><span>WhatsApp</span></label><label class="rx-radio"><input type="radio" name="reply" value="poziv"><span>Hívás</span></label></div></div>
+      <div class="rfield"><label class="f" for="rxContact" id="rxContactL">E-mail</label><input type="text" id="rxContact" name="contact" maxlength="120"></div>
+      <label class="rconsent" id="rxNoCallL"><input type="checkbox" id="rxNoCall"><span>Ne hívjanak — csak üzenet</span></label>
       <div class="rfield"><label class="f" for="rxComment">Megjegyzés (nem kötelező)</label><textarea id="rxComment" name="comment" maxlength="1000" placeholder="pl. «van keretem», «számítógéphez is kell»"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="rconsent"><input type="checkbox" id="rxConsent"><span>Hozzájárulok, hogy az Optika Ginter a megkeresés megválaszolása céljából kezelje adataimat, az <a href="../privatnost/" target="_blank">adatvédelmi szabályzat szerint</a>.</span></label>
@@ -267,9 +275,8 @@
     </form></div>
   </div>
   <div>
-    <span class="kicker">A recept olvasása</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">Mit <em>hova írjon</em></h2>
-    <div class="ks-terms" style="margin-top:32px"><div class="ks-term"><span class="why-mark"></span><h3>OD és OS</h3><p>Az OD (D, R) a jobb szem, az OS (L) a bal szem. Ha OU szerepel — mindkét szemre ugyanaz.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Szféra — SPH, sph</h3><p>A fő dioptria, mindig előjellel: mínusz myopiánál, plusz hypermetropiánál. Pl. −1,75.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Cilinder — CYL, cyl</h3><p>Asztigmia. Ha nincs a receptben, hagyja üresen. Az előjelet (+ vagy −) úgy írja, ahogy szerepel.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Tengely — AX, ax</h3><p>0 és 180 közötti szám a cilinder mellett, néha ° jellel. Cilinder nélkül nincs tengely.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Addíció — ADD</h3><p>Közeli többlet progresszív és olvasószemüveghez. Gyerekeknél általában nincs.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Prizma — Δ, pr</h3><p>Ritka. Csak akkor írja be, ha az orvos előírta, a bázissal együtt: fel, le, be vagy ki.</p></div><div class="ks-term"><span class="why-mark"></span><h3>Valami nem világos?</h3><p>Írja be, amit tud, a többit a megjegyzésbe — vagy küldje el a recept fotóját Annának Telegramon.</p></div></div>
-    <p style="margin-top:22px"><a class="link-gold" href="https://t.me/AnnaNvslv" target="_blank" rel="noopener">Recept fotója Telegramon →</a></p>
+    <span class="kicker">A recept olvasása</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,44px)">Mit <em>hova írjon</em></h2>
+    <div class="rx-help"><div class="rx-help-i"><h3>OD és OS</h3><p>Az OD (D, R) a jobb szem, az OS (L) a bal szem. Ha OU szerepel — mindkét szemre ugyanaz.</p></div><div class="rx-help-i"><h3>SPH, sph — szféra</h3><p>A fő dioptria, mindig előjellel: mínusz myopiánál, plusz hypermetropiánál. Pl. −1,75. Nulla vagy «plano» — dioptria nélkül.</p></div><div class="rx-help-i"><h3>CYL, cyl — cilinder</h3><p>Asztigmia. Ha nincs a receptben, hagyja üresen. Az előjelet (+ vagy −) úgy írja, ahogy szerepel.</p></div><div class="rx-help-i"><h3>AX, ax — tengely</h3><p>0 és 180 közötti szám a cilinder mellett, néha ° jellel. Cilinder nélkül nincs tengely.</p></div><div class="rx-help-i"><h3>ADD — addíció</h3><p>Közeli többlet progresszív és olvasószemüveghez. Gyerekeknél általában nincs.</p></div><div class="rx-help-i"><h3>Prizma — Δ, pr</h3><p>Ritka. Csak akkor írja be, ha az orvos előírta, a bázissal együtt: fel, le, be vagy ki.</p></div><div class="rx-help-i"><h3>Valami nem világos?</h3><p>Írja be, amit tud, a többit a megjegyzésbe — vagy <a class="link-in" href="https://t.me/AnnaNvslv" target="_blank" rel="noopener">küldje el a recept fotóját Telegramon</a>.</p></div></div>
   </div>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
@@ -289,7 +296,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=30#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=31#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigáció</span>
         <ul>
@@ -339,8 +346,8 @@ mb.addEventListener('click',()=>setNav(!document.body.classList.contains('nav-op
 document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') setNav(false); });
 </script>
-<script>window.RX_CFG={"lang": "hu", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Köszönjük, megkaptuk a receptet", "ok": "A lencsék árát és az elkészítés idejét üzenetben küldjük. Nem telefonálunk.", "e_sph": "Legalább egy szemhez adja meg a szférát.", "e_ax": "A cilinder mellé a tengelyt is adja meg (0–180).", "e_name": "Adja meg a nevét.", "e_email": "Adjon meg érvényes e-mail-címet.", "e_phone": "Adjon meg érvényes telefonszámot.", "e_consent": "Erősítse meg a hozzájárulást az adatkezeléshez.", "e_rate": "Túl sok kérés rövid idő alatt. Próbálja később, vagy hívjon minket.", "e_server": "Hiba a küldéskor. Hívjon minket: "}, "page": "decije-naocare"};</script>
-<script src="../../assets/recept.js?v=30"></script>
+<script>window.RX_CFG={"lang": "hu", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Köszönjük, megkaptuk a receptet", "ok": "A lencsék árát és az elkészítés idejét a választott módon küldjük el.", "e_sph": "Legalább egy szemhez adja meg a szférát.", "e_ax": "A cilinder mellé a tengelyt is adja meg (0–180).", "e_name": "Adja meg a nevét.", "e_email": "Adjon meg érvényes e-mail-címet.", "e_phone": "Adjon meg érvényes telefonszámot.", "e_consent": "Erősítse meg a hozzájárulást az adatkezeléshez.", "e_rate": "Túl sok kérés rövid idő alatt. Próbálja később, vagy hívjon minket.", "e_server": "Hiba a küldéskor. Hívjon minket: ", "e_contact": "Adja meg az elérhetőséget a válaszhoz.", "plan": "0 (plano)", "c_lab": {"email": "E-mail", "viber": "Viber-szám", "telegram": "Telegram: @felhasználónév vagy szám", "whatsapp": "WhatsApp-szám", "poziv": "Telefonszám"}}, "page": "decije-naocare"};</script>
+<script src="../../assets/recept.js?v=31"></script>
 <script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>
 <script>
 document.querySelectorAll('.accordion').forEach(acc=>{

@@ -50,7 +50,7 @@ C["sr"] = dict(
     team=[
         ("bojana", "Bojana", "Suosnivač · medicinski optičar i optometrista", "Idejni osnivač optike. Iskusan majstor izrade naočara i stručnjak za obuku nošenja kontaktnih sočiva. Energija, osmeh i preciznost u svemu."),
         ("ervin", "Ervin Ginter", "Suosnivač · medicinski optičar i optometrista", "Veliko iskustvo u izboru naočara i složenoj korekciji: astigmatizam, prizmatska korekcija, progresivna stakla. Govori srpski, mađarski i engleski."),
-        ("anna", "Anna", "Medicinski optičar i optometrista", "Veliko iskustvo u izboru naočara i složene korekcije. Govori srpski i ruski."),
+        ("anna", "Anna", "Medicinski optičar i optometrista", "Iskustvo u optici više od 18 godina. Govori srpski i ruski. Pitanje možete postaviti u Telegramu."),
     ],
     team_q="„Kvalitetan vid može biti dostupan. Radimo da biste dobro videli.”",
     ph_photo="Fotografija uskoro",
@@ -110,7 +110,7 @@ C["hu"] = dict(
     team=[
         ("bojana", "Bojana", "Társalapító · látszerész és optometrista", "Az optika ötletgazdája. Tapasztalt szemüvegkészítő mester és a kontaktlencse-viselés oktatásának szakértője. Energia, mosoly és precizitás mindenben."),
         ("ervin", "Ervin Ginter", "Társalapító · látszerész és optometrista", "Nagy tapasztalat a szemüvegválasztásban és az összetett korrekcióban: asztigmia, prizmás korrekció, progresszív lencsék. Szerbül, magyarul és angolul beszél."),
-        ("anna", "Anna", "Látszerész és optometrista", "Nagy tapasztalat a szemüvegválasztásban és az összetett korrekcióban. Szerbül és oroszul beszél."),
+        ("anna", "Anna", "Látszerész és optometrista", "Több mint 18 év tapasztalat az optikában. Szerbül és oroszul beszél. Kérdését Telegramon is felteheti."),
     ],
     team_q="„A minőségi látás lehet megfizethető. Azért dolgozunk, hogy Ön jól lásson.”",
     ph_photo="Fotó hamarosan",
@@ -170,7 +170,7 @@ C["en"] = dict(
     team=[
         ("bojana", "Bojana", "Co-founder · dispensing optician & optometrist", "The idea behind the store. An experienced master at making glasses and an expert in teaching contact lens wear. Energy, a smile and precision in everything."),
         ("ervin", "Ervin Ginter", "Co-founder · dispensing optician & optometrist", "Extensive experience in fitting glasses and complex correction: astigmatism, prismatic correction, progressive lenses. Speaks Serbian, Hungarian and English."),
-        ("anna", "Anna", "Dispensing optician & optometrist", "Extensive experience in fitting glasses and complex correction. Speaks Serbian and Russian."),
+        ("anna", "Anna", "Dispensing optician & optometrist", "More than 18 years of experience in optics. Speaks Serbian and Russian. You can ask her a question on Telegram."),
     ],
     team_q="“Good vision can be affordable. We work so that you see well.”",
     ph_photo="Photo coming soon",
@@ -230,7 +230,7 @@ C["ru"] = dict(
     team=[
         ("bojana", "Бояна", "Сооснователь · медицинский оптик и оптометрист", "Идейный вдохновитель оптики. Опытный мастер по изготовлению очков и специалист по обучению ношению контактных линз. Энергия, улыбка и точность во всём."),
         ("ervin", "Эрвин Гинтер", "Сооснователь · медицинский оптик и оптометрист", "Большой опыт в подборе очков и сложной коррекции: астигматизм, призматическая коррекция, прогрессивные линзы. Говорит на сербском, венгерском и английском."),
-        ("anna", "Анна", "Медицинский оптик и оптометрист", "Большой опыт в подборе очков и сложной коррекции. Говорит на сербском и русском."),
+        ("anna", "Анна", "Медицинский оптик и оптометрист", "Опыт работы в оптике более 18 лет. Говорит на сербском и русском. Задать вопрос можно, написав в Telegram."),
     ],
     team_q="«Качественное зрение может быть доступным. Мы трудимся, чтобы вы хорошо видели.»",
     ph_photo="Фото скоро",

@@ -1,5 +1,14 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 (2) — izmene forme recepta i početne (Ana)
+- Forma: SPH / CYL / AX (umesto sfera, cilindar, osa); liste se otvaraju na sredini — gore plusevi, «—», 0 (plan), dole minusi; uklonjen PD
+- Odgovor: E-mail / Viber / Telegram / WhatsApp / Poziv + kvačica «Ne zovite me — samo poruka»; uklonjeno «ne zovemo» iz tekstova
+- «Šta gde upisati»: bez kratkih zlatnih crtica, manji razmaci; Telegram kao link u tekstu; stranica /cena-stakala/ bez dugmadi u zaglavlju, manji razmaci
+- Astigmatizam: bez «15.000 i više» — «stakla sa cilindrom koštaju isto kao obična»
+- Uklonjen veliki blok «Pitanja na ruskom»; u timu kod Ane: novi tekst + link «Pišite u Telegram»
+- Link na /cena-stakala/: hero na početnoj («Saznajte cenu stakala» pored kataloga) + meni «Usluge»
+- Baza: `lens_inquiries.reply_via` + telegram/whatsapp/poziv, kolona `no_call`; Edge `lens-inquiry` v2. ASSET_V → 31
+
 ## 2026-12-18 — slajder akcija, Telegram, astigmatizam, forma «cena po receptu» (Ana)
 - Početna: desna fotografija u hero → slajder iz kataloga (`hero_slides` u build.py, tekstovi `promo_content.py`): «Novo» (oznaka Novo, pa poslednji dodati, 4 okvira), «Akcija sunčanih» (samo dok sunčani imaju akcijsku cenu u CRM-u — skine se popust → slajd nestaje sam pri sledećoj sborci), «Deca» (2 okvira + kako poručiti). Menja se na 7 s, strelice/tačke/swipe
 - Katalog razume `?vrsta=suncani`, `?akcija=1`, `?sort=new` (linkovi iz slajdera)
