@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 (7) — jezik u linkovima, osa neobavezna, greške u formi (Ana)
+- Slajder na početnoj (HU/EN/RU) vodio na srpske stranice — linkovi sada relativni prema početnoj tog jezika (`hero_slides(lang, root, lp)`); logo na početnoj HU/EN/RU vodi na istu jezičku početnu. Provera svih 1.252 stranice: 0 linkova na drugi jezik (osim prekidača jezika)
+- Forma: AX više nije obavezan uz CYL (sajt + Edge `lens-inquiry` v4); greška — crvena ivica polja, poruka odmah ispod, skrol do polja. ASSET_V → 36
+
 ## 2026-12-18 (6) — forma recepta: potvrda i Telegram (Ana)
 - Posle slanja: «Hvala, vaš recept je primljen. Javićemo vam se uskoro.» + «U međuvremenu pogledajte okvire…» + dugme «Katalog okvira» (4 jezika). ASSET_V → 35
 - Edge `lens-inquiry` v3: «⛔ NE ZVATI» na vrhu poruke; link «Otvori chat» za WhatsApp (wa.me) i Telegram (t.me); broj u obliku +381…; posle poruke bot šalje karticu kontakta (Add to contacts → Viber/WhatsApp)

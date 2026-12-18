@@ -13,7 +13,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "35"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "36"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -196,7 +196,7 @@ def brand_tile(b, root, href=None):
 def build(lang):
     d, v = base_vars(lang); root = ROOT[lang]
     v.update({
-        **asset_vars(root), "ROOT": root, "HOME": root or "./", "FRAMES_URL": "okviri/", "PRIVACY_URL": "privatnost/",
+        **asset_vars(root), "ROOT": root, "HOME": "./", "FRAMES_URL": "okviri/", "PRIVACY_URL": "privatnost/",
         "HEAD_SEO": head_seo(lang, d), "SCHEMA": schema(lang, d), "FAQ_SCHEMA": faq_schema(d),
         "LANG_SWITCH": lang_switch(lang, root),
         "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "KIDS_URL": "decije-naocare/", "RX_URL": RX_SLUG + "/", "MAKE_URL": "izrada-naocara/", "SUN_URL": "suncane-naocare-sa-dioptrijom/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
@@ -863,43 +863,44 @@ def _pick_brands(fs, n):
         i += 1
     return out
 
-def _hs_card(f, lang, root):
+def _hs_card(f, lang, root, lp=""):
     t = thumb_attrs(f).replace('sizes="(max-width: 760px) 94vw, 300px"', 'sizes="(min-width:900px) 20vw, 45vw"')
     pct = round((1 - f["sale_price"] / f["price"]) * 100) if f["is_sale"] else 0
     badge = f'<span class="hs-pct">−{pct}%</span>' if pct else ""
     old = f'<s>{money(f["price"], lang)}</s>' if pct else ""
-    return (f'<a class="hs-f" href="{root}okviri/{f["bslug"]}/{f["slug"]}/"><span class="hs-ph"><img {t} alt="{H.escape(f["bname"] + " " + f["model"])}" loading="lazy" width="400" height="300">{badge}</span>'
+    return (f'<a class="hs-f" href="{lp}okviri/{f["bslug"]}/{f["slug"]}/"><span class="hs-ph"><img {t} alt="{H.escape(f["bname"] + " " + f["model"])}" loading="lazy" width="400" height="300">{badge}</span>'
             f'<span class="hs-t"><span class="hs-b">{H.escape(f["bname"])}</span><span class="hs-p">{old}{money(f["final"], lang)}</span></span></a>')
 
 def _hs_bg(name, root):
     return (f'<img class="hs-bg" src="{root}img/hs-{name}-1400.webp" srcset="{root}img/hs-{name}-700.webp 700w, {root}img/hs-{name}-1400.webp 1400w" '
             f'sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true">')
 
-def hero_slides(lang, root):
+def hero_slides(lang, root, lp=""):
+    """root — put do korena sajta (slike); lp — put do početne ovog jezika (linkovi ostaju na istom jeziku)."""
     P = PROMO[lang]; iv = info_vals(lang); allf = _fr_all(); slides = []
     today = TODAY_D
     arrow = ' <span aria-hidden="true">→</span>'
     sun = [f for f in allf if f.get("category") == "suncani" and f["is_sale"]]
     if sun:
         pct = max(round((1 - f["sale_price"] / f["price"]) * 100) for f in sun)
-        cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(sorted(sun, key=lambda f: f["final"]), 4))
+        cards = "".join(_hs_card(f, lang, root, lp) for f in _pick_brands(sorted(sun, key=lambda f: f["final"]), 4))
         slides.append(("sale", "sun", P["sl_sale_k"], P["sl_sale_h"].format(pct=pct), P["sl_sale_p"], f'<div class="hs-grid">{cards}</div>',
-                       f'<a class="hs-cta" href="{root}okviri/?vrsta=suncani&amp;akcija=1">{P["sl_sale_cta"]}{arrow}</a>'))
+                       f'<a class="hs-cta" href="{lp}okviri/?vrsta=suncani&amp;akcija=1">{P["sl_sale_cta"]}{arrow}</a>'))
     new = sorted(allf, key=lambda f: (bool(f.get("new_until") and f["new_until"] >= today), str(f.get("created_at") or "")), reverse=True)
     if new:
-        cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(new[:16], 4))
+        cards = "".join(_hs_card(f, lang, root, lp) for f in _pick_brands(new[:16], 4))
         slides.append(("new", "new", P["sl_new_k"], P["sl_new_h"], P["sl_new_p"], f'<div class="hs-grid">{cards}</div>',
-                       f'<a class="hs-cta" href="{root}okviri/?sort=new">{P["sl_new_cta"]}{arrow}</a>'))
+                       f'<a class="hs-cta" href="{lp}okviri/?sort=new">{P["sl_new_cta"]}{arrow}</a>'))
     kids = sorted([f for f in allf if f.get("gender") == "deciji"], key=lambda f: str(f.get("created_at") or ""), reverse=True)
-    cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(kids, 4))
+    cards = "".join(_hs_card(f, lang, root, lp) for f in _pick_brands(kids, 4))
     slides.append(("kids", "salon", P["sl_kids_k"], P["sl_kids_h"].format(**iv), P["sl_kids_p"], f'<div class="hs-grid">{cards}</div>',
-                   f'<a class="hs-cta" href="{root}okviri/?pol=deciji">{P["sl_kids_cta"]}{arrow}</a>'
-                   f'<a class="hs-cta hs-cta-2" href="{root}{RX_SLUG}/?za=dete">{P["sl_kids_more"]}{arrow}</a>'))
+                   f'<a class="hs-cta" href="{lp}okviri/?pol=deciji">{P["sl_kids_cta"]}{arrow}</a>'
+                   f'<a class="hs-cta hs-cta-2" href="{lp}{RX_SLUG}/?za=dete">{P["sl_kids_more"]}{arrow}</a>'))
     rows = "".join(f'<div class="hs-rx-r"><span>{a}</span><b>{b}</b></div>' for a, b in P["sl_rx_rows"])
     rxcard = (f'<div class="hs-rx"><div class="hs-rx-top"><span>OD</span><i>SPH −1,75</i><i>CYL −0,50</i><i>AX 180</i></div>'
               f'{rows}</div>')
     slides.append(("rx", "wall", P["sl_rx_k"], P["sl_rx_h"], P["sl_rx_p"], rxcard,
-                   f'<a class="hs-cta" href="{root}{RX_SLUG}/">{P["sl_rx_cta"]}{arrow}</a>'))
+                   f'<a class="hs-cta" href="{lp}{RX_SLUG}/">{P["sl_rx_cta"]}{arrow}</a>'))
     out = []
     nb = lambda t: re.sub(r"(\d) (?=\d|RSD)", "\\1\u00a0", t)
     for i, (k, bg, kick, h, lead, body, cta) in enumerate(slides):
@@ -978,6 +979,9 @@ RX_CSS = """<style>
 .rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
 #rxForm textarea::placeholder{ color:var(--ink-faint); }
 #rxForm [hidden]{ display:none !important; }
+#rxForm .rx-bad{ border-color:#B3261E !important; box-shadow:0 0 0 2px rgba(179,38,30,.18); }
+#rxForm .rconsent.rx-bad{ outline:2px solid #B3261E; outline-offset:4px; box-shadow:none; }
+#rxForm .rerr{ margin:-4px 0 12px; font-weight:600; }
 .rx-ok{ background:var(--bg); padding:32px 28px; border-top:2px solid var(--gold); }
 .rx-ok h3{ font-size:30px; }
 .rx-ok p{ margin-top:10px; color:var(--ink-soft); }

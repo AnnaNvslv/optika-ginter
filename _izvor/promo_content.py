@@ -241,3 +241,6 @@ _OK = {
  "ru": dict(ok_h="Спасибо, ваш рецепт получен", ok="Мы свяжемся с вами в ближайшее время.", ok_cat_p="А пока можете посмотреть оправы, которые есть в нашей оптике.", ok_cat="Каталог оправ"),
 }
 for _l in PROMO: PROMO[_l].update(_OK[_l])
+
+_AX = {"sr": "Osa je broj od 0 do 180.", "hu": "A tengely 0 és 180 közötti szám.", "en": "The axis is a number from 0 to 180.", "ru": "Ось — число от 0 до 180."}
+for _l in PROMO: PROMO[_l]["e_ax"] = _AX[_l]

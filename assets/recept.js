@@ -30,13 +30,30 @@ const showReply = () => {
 $('#rxPrOn').addEventListener('change', showPrism);
 $('#rxType').addEventListener('change', showAdd); $('#rxWho').addEventListener('change', showAdd);
 form.querySelectorAll('[name=reply]').forEach(r => r.addEventListener('change', showReply));
-form.addEventListener('input', () => { err.hidden = true; });
+form.addEventListener('input', () => { err.hidden = true; clearBad(); });
+form.addEventListener('change', () => { err.hidden = true; clearBad(); });
 showPrism(); showAdd(); showReply();
 
-const show = (msg, withPhone) => {
+// Greška: poruka odmah ispod polja, crvena ivica, skrol do polja
+const clearBad = () => form.querySelectorAll('.rx-bad').forEach(e => e.classList.remove('rx-bad'));
+const show = (msg, withPhone, els) => {
+  clearBad();
   err.innerHTML = esc(msg) + (withPhone ? `<a href="tel:${C.phoneTel}">${esc(C.phone)}</a>` : '');
   err.hidden = false;
+  els = (els || []).filter(Boolean);
+  if (els.length) {
+    els.forEach(e => e.classList.add('rx-bad'));
+    const last = els[els.length - 1];
+    const box = last.closest('fieldset') || last.closest('.rfield, .rconsent') || last;
+    box.after(err);
+    els[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { try { els[0].focus({ preventScroll: true }); } catch (_) {} }, 350);
+  } else {
+    btn.after(err);
+    err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 };
+const F = id => document.getElementById(id);
 const val = n => { const el = form.querySelector(`[name="${n}"]`); return el ? String(el.value || '').trim() : ''; };
 const eye = k => {
   const e = { sph: val(k + '_sph'), cyl: val(k + '_cyl'), ax: val(k + '_ax'), add: form.classList.contains('rx-has-add') ? val(k + '_add') : '' };
@@ -47,18 +64,19 @@ const eye = k => {
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
   const od = eye('od'), os = eye('os');
-  if (od.sph === '' && os.sph === '') return show(T.e_sph);
-  for (const e of [od, os]) {
-    if (e.cyl && !/^\d{1,3}$/.test(e.ax)) return show(T.e_ax);
-    if (e.ax && (!/^\d{1,3}$/.test(e.ax) || +e.ax > 180)) return show(T.e_ax);
+  if (od.sph === '' && os.sph === '') return show(T.e_sph, false, [F('rx_od_sph'), F('rx_os_sph')]);
+  // Osa nije obavezna (Ana, 18.12.2026); proverava se samo ako je upisana
+  for (const k of ['od', 'os']) {
+    const ax = k === 'od' ? od.ax : os.ax;
+    if (ax && (!/^\d{1,3}$/.test(ax) || +ax > 180)) return show(T.e_ax, false, [F('rx_' + k + '_ax')]);
   }
   const name = val('name'), rp = reply(), contact = val('contact'), d = contact.replace(/\D/g, '');
-  if (!name) return show(T.e_name);
-  if (!contact) return show(T.e_contact);
-  if (rp === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) return show(T.e_email);
-  if (rp === 'telegram' && !/^@?[A-Za-z0-9_]{4,32}$/.test(contact) && (d.length < 8 || d.length > 15)) return show(T.e_contact);
-  if (['viber', 'whatsapp', 'poziv'].includes(rp) && (d.length < 8 || d.length > 15)) return show(T.e_phone);
-  if (!$('#rxConsent').checked) return show(T.e_consent);
+  if (!name) return show(T.e_name, false, [F('rxName')]);
+  if (!contact) return show(T.e_contact, false, [F('rxContact')]);
+  if (rp === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) return show(T.e_email, false, [F('rxContact')]);
+  if (rp === 'telegram' && !/^@?[A-Za-z0-9_]{4,32}$/.test(contact) && (d.length < 8 || d.length > 15)) return show(T.e_contact, false, [F('rxContact')]);
+  if (['viber', 'whatsapp', 'poziv'].includes(rp) && (d.length < 8 || d.length > 15)) return show(T.e_phone, false, [F('rxContact')]);
+  if (!F('rxConsent').checked) return show(T.e_consent, false, [F('rxConsent').closest('.rconsent')]);
   btn.disabled = true;
   try {
     const r = await fetch(C.fn, {
@@ -75,9 +93,9 @@ form.addEventListener('submit', async ev => {
       return;
     }
     if (j.error === 'rate') show(T.e_rate);
-    else if (j.error === 'contact') show(rp === 'email' ? T.e_email : T.e_contact);
-    else if (j.error === 'name') show(T.e_name);
-    else if (j.error === 'rx') show(T.e_sph);
+    else if (j.error === 'contact') show(rp === 'email' ? T.e_email : T.e_contact, false, [F('rxContact')]);
+    else if (j.error === 'name') show(T.e_name, false, [F('rxName')]);
+    else if (j.error === 'rx') show(T.e_sph, false, [F('rx_od_sph'), F('rx_os_sph')]);
     else show(T.e_server, true);
   } catch (e2) {
     show(T.e_server, true);
