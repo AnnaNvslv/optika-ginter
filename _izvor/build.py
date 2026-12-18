@@ -8,6 +8,7 @@ from varilux_content import VX, vx_prices
 from info_content import INFO, INFO_SLUGS
 from frames_seo_content import FS, BRAND_NAME, plural
 from promo_content import PROMO, TELEGRAM, RX_SLUG
+from draft_content import *
 
 DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -136,6 +137,31 @@ SVC_SUB = {l: [("MAKE_URL", INFO["izrada-naocara"][l]["nav"], INFO["izrada-naoca
                ("STELLEST_URL", "Stellest", SVC_ST[l]),
                ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"][l]["nav"], INFO["suncane-naocare-sa-dioptrijom"][l]["nav_sub"]),
                ("KS_URL", None, SVC_KS[l])] for l in ("sr", "hu", "en", "ru")}
+# ── NACRT: kraći FAQ ──
+for _l in C: C[_l]["faq"] = C[_l]["faq"][:5]
+for _l in ST: ST[_l]["faq"] = ST[_l]["faq"][:5]
+for _l in VX: VX[_l]["faq"] = VX[_l]["faq"][:5]
+for _l in KS: KS[_l]["faq"] = KS[_l]["faq"][:4]
+for _s in INFO:
+    for _l in INFO[_s]: INFO[_s][_l]["faq"] = INFO[_s][_l]["faq"][:4]
+
+def lens_table(lang, first=(), last=(), note=True):
+    rows = list(first) + LENS_ROWS[lang] + list(last)
+    r = "".join(f'<div class="lp-r"><span>{a}</span><b>{b}</b></div>' for a, b in rows)
+    n = f'<p class="lp-note">{LENS_NOTE[lang]}</p>' if note else ""
+    return f'<div class="lp">{r}</div>{n}'
+
+def svc_cards(lang, v):
+    names = {k: (n, sub) for k, n, sub in SVC_SUB[lang]}
+    out = []
+    for key, price in SVC_CARDS[lang]:
+        if key == "#contacts":
+            href, name, sub = "#contacts", EYE_TEST[lang], ""
+        else:
+            href = v[key]; name, sub = names[key]; name = name or v["ks_nav"]
+        out.append(f'<a class="sv-card" href="{href}"><span class="sv-n">{name}</span><span class="sv-s">{sub}</span>{f'<span class="sv-p">{price}</span>' if price else ''}<span class="sv-a" aria-hidden="true">→</span></a>')
+    return "".join(out)
+
 SVC_SLUG = {"KS_URL": KS_SLUG, "VX_URL": "progresivne-naocare", "STELLEST_URL": "stellest", "KIDS_URL": "decije-naocare", "SUN_URL": "suncane-naocare-sa-dioptrijom", "RX_URL": RX_SLUG, "MAKE_URL": "izrada-naocara"}
 
 def svc_nav(lang, v, home, slug=""):
@@ -206,6 +232,8 @@ def build(lang):
         "HERO_SLIDES": hero_slides(lang, root)
     })
     svc_nav(lang, v, "")
+    v["SVC_CARDS"] = svc_cards(lang, v)
+    v["WHY_LIST"] = "".join(f'<li><b>{a}</b> — {b}</li>' for a, b in d["why"]); v["BRANDS_LBL"] = BRANDS_LBL[lang]
     return render(TPL, v)
 
 def stellest_service(lang):
@@ -228,6 +256,12 @@ def sub_seo(lang, slug, title, desc, img="og-image.jpg", img_url=None):
 <meta name="theme-color" content="#12100D">"""
 
 ST_CSS = """<style>
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -342,19 +376,6 @@ def stellest_page(lang, d, v, root):
   <h2 class="h-sec">{t['why_h']}</h2>
   {''.join(f'<p>{p}</p>' for p in t['why_p'])}
 </div></section>
-<section class="why"><div class="wrap">
-  <div class="sec-head"><span class="kicker">{t['how_kicker']}</span><h2 class="h-sec">{t['how_h']}</h2></div>
-  <div class="why-grid" style="margin-top:48px">{how}</div>
-</div></section>
-<section><div class="wrap st-stat">
-  <div class="st-frame"><img src="{img}stellest-boy-900.webp" srcset="{img}stellest-boy-600.webp 600w, {img}stellest-boy-900.webp 900w" sizes="(min-width:960px) 45vw, 100vw" width="900" height="900" alt="{t['img2_alt']}" loading="lazy"></div>
-  <div>
-    <div class="st-num">{t['stat_b']}</div><p class="st-num-t">{t['stat']}</p>
-    <span class="kicker" style="margin-top:56px">{t['for_kicker']}</span>
-    <h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">{t['for_h']}</h2>
-    <ul class="st-list">{li(t['for_list'])}</ul>
-  </div>
-</div></section>
 <section class="st-panel"><div class="wrap">
   <span class="kicker">{t['steps_kicker']}</span><h2 class="h-sec">{t['steps_h']}</h2>
   <ul class="st-list" style="max-width:900px">{li(t['steps'])}</ul>
@@ -366,10 +387,6 @@ def stellest_page(lang, d, v, root):
   <p class="st-note">{t['price_note']}</p>
   <span class="kicker" style="margin-top:72px">{t['guar_kicker']}</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">{t['guar_h']}</h2>
   <p class="lead" style="max-width:760px">{t['guar_p']}</p>
-</div></section>
-<section class="st-panel"><div class="wrap">
-  <span class="kicker">{t['tips_kicker']}</span><h2 class="h-sec">{t['tips_h']}</h2>
-  <div class="st-tips">{tips}</div>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
@@ -443,10 +460,6 @@ def vx_page(lang, d, v, root):
   </div>
   <div class="st-frame"><img src="{img}varilux-reading-900.webp" srcset="{img}varilux-reading-600.webp 600w, {img}varilux-reading-900.webp 900w" sizes="(min-width:960px) 45vw, 100vw" width="900" height="900" alt="{t['img2_alt']}" loading="lazy"></div>
 </div></section>
-<section class="why"><div class="wrap">
-  <div class="sec-head"><span class="kicker">{t['zones_kicker']}</span><h2 class="h-sec">{t['zones_h']}</h2></div>
-  <div class="why-grid" style="margin-top:48px">{zones}</div>
-</div></section>
 <section id="cena"><div class="wrap">
   <span class="kicker">{t['lines_kicker']}</span><h2 class="h-sec">{t['lines_h']}</h2>
   <p class="lead" style="max-width:760px">{t['lines_lead']}</p>
@@ -457,14 +470,6 @@ def vx_page(lang, d, v, root):
   <span class="kicker">{t['steps_kicker']}</span><h2 class="h-sec">{t['steps_h']}</h2>
   <ul class="st-list" style="max-width:900px">{li(t['steps'])}</ul>
   <div class="st-video st-frame"><video controls preload="none" playsinline poster="{img}varilux-poster.webp" width="1280" height="720" title="{t['video_title']}"><source src="{img}varilux-video.mp4" type="video/mp4"></video></div>
-</div></section>
-<section><div class="wrap">
-  <span class="kicker">{t['guar_kicker']}</span><h2 class="h-sec">{t['guar_h']}</h2>
-  <div class="st-tips vx-3">{guar}</div>
-</div></section>
-<section class="st-panel"><div class="wrap">
-  <span class="kicker">{t['tips_kicker']}</span><h2 class="h-sec">{t['tips_h']}</h2>
-  <div class="st-tips">{tips}</div>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
@@ -779,9 +784,9 @@ def kids_frames_section(lang):
     by = {}
     for f in kids: by.setdefault(f["bslug"], []).append(f)
     pick, i = [], 0   # brendovi naizmenično, da ne bude 8 istih
-    while len(pick) < min(8, len(kids)):
+    while len(pick) < min(4, len(kids)):
         for b in sorted(by):
-            if i < len(by[b]) and len(pick) < 8: pick.append(by[b][i])
+            if i < len(by[b]) and len(pick) < 4: pick.append(by[b][i])
         i += 1
     k, h, more = KIDS_H[lang]
     cards = "".join(fcard(f, lang, f'../okviri/{f["bslug"]}/{f["slug"]}/') for f in pick)
@@ -829,11 +834,11 @@ def info_page(lang, slug, d, v, root):
 {kids_frames_section(lang) if slug == "decije-naocare" else ""}
 <section class="st-panel"><div class="wrap">
   <span class="kicker">{t['price_kicker']}</span><h2 class="h-sec">{t['price_h']}</h2>
-  <div class="why-grid" style="margin-top:48px">{prices}</div>
+  {lens_table(lang, [(FRAME_KIDS[lang], "od " + info_vals(lang)["kids_min"] + " RSD" if lang == "sr" else (info_vals(lang)["kids_min"] + " RSD-től" if lang == "hu" else ("from " + info_vals(lang)["kids_min"] + " RSD" if lang == "en" else "от " + info_vals(lang)["kids_min"] + " RSD")))]) if slug == "decije-naocare" else (lens_table(lang, last=[MAKE_ROW[lang]]) if slug == "izrada-naocara" else f'<div class="why-grid" style="margin-top:48px">{prices}</div>')}
   {f'<p class="ks-pay-note">{t["price_note"]}</p>' if t['price_note'] else ''}
   <p style="margin-top:20px"><a class="link-gold" href="{link}">{t['link_txt']}</a></p>
 </div></section>
-{(ast_block(lang) + rx_form(lang, "dete").replace("{{PRIV}}", "../privatnost/")) if slug == "decije-naocare" else (rx_form(lang, "odrasli").replace("{{PRIV}}", "../privatnost/") if slug == "izrada-naocara" else "")}
+{(rx_form(lang, "dete").replace("{{PRIV}}", "../privatnost/")) if slug == "decije-naocare" else (rx_form(lang, "odrasli").replace("{{PRIV}}", "../privatnost/") if slug == "izrada-naocara" else "")}
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
   <div class="accordion">{faq}</div>
@@ -1021,9 +1026,8 @@ def rx_page(lang, d, v, root):
 </div></section>
 {rx_form(lang).replace("{{PRIV}}", "../privatnost/")}
 <section class="rx-tight"><div class="wrap">
-  <span class="kicker">{P['ast_k']}</span><h2 class="h-sec">{P['ast_h']}</h2>
-  <p class="lead" style="max-width:760px;margin-top:22px">{P['ast_p']}</p>
-  <div class="why-grid" style="margin-top:36px">{"".join(f'<div class="why-item"><span class="why-mark dash"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["ast_rows"])}</div>
+  <h2 class="h-sec">{LENS_H[lang]}</h2>
+  {lens_table(lang)}
 </div></section>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>"""
     v.update({"SUB_TITLE": P["rx_title"], "SUB_DESC": P["rx_desc"], "BODY": body,

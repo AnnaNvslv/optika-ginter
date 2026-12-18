@@ -356,4 +356,6 @@ a.brand-tile{ text-decoration:none; cursor:pointer; }
 @media(min-width:900px){ .faq-grid{ grid-template-columns:4fr 8fr; gap:80px; align-items:start; } .faq .sec-head{ position:sticky; top:130px; } }
 /* Ana, 18.12.2026: bez kratkih zlatnih crtica iznad naslova (svuda) */
 .why-mark{ display:none !important; }
+/* NACRT: bez malih natpisa velikim slovima iznad naslova */
+.kicker:has(+ .h-sec){ display:none; }
 </style>

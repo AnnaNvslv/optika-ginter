@@ -127,6 +127,25 @@
 .ig-ico{ width:26px; height:26px; color:var(--gold-deep); flex:0 0 26px; }
 .btn-tg span{ display:inline-flex; align-items:center; gap:10px; }
 .tg-ico{ width:17px; height:17px; }
+
+/* ===== NACRT: kartice usluga, brendovi u jednom redu, «zašto mi» u bloku o nama ===== */
+.sv-grid{ display:grid; gap:12px; grid-template-columns:1fr; }
+@media(min-width:620px){ .sv-grid{ grid-template-columns:1fr 1fr; } }
+@media(min-width:1100px){ .sv-grid{ grid-template-columns:repeat(4,1fr); gap:16px; } }
+.sv-card{ position:relative; display:flex; flex-direction:column; gap:6px; background:var(--white); border:1px solid var(--line); padding:20px 22px 18px; min-height:0; transition:border-color .3s, transform .3s var(--ease), box-shadow .3s; }
+.sv-card:hover{ border-color:var(--gold); transform:translateY(-3px); box-shadow:0 12px 30px rgba(18,16,13,.08); }
+.sv-n{ font-family:var(--serif); font-size:24px; line-height:1.15; color:var(--ink); padding-right:24px; }
+.sv-s{ font-size:13.5px; color:var(--ink-faint); }
+.sv-p{ margin-top:auto; padding-top:6px; font-size:14px; font-weight:600; color:var(--gold-deep); }
+.sv-a{ position:absolute; top:20px; right:20px; color:var(--gold-deep); font-size:18px; }
+.br-strip{ margin-top:44px; display:flex; flex-direction:column; gap:12px; }
+.br-lbl{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); }
+.br-row{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:thin; }
+.br-row .brand-tile{ flex:0 0 auto; min-width:120px; min-height:56px; font-size:17px; padding:8px 16px; }
+.about-why{ list-style:none; padding:0; margin:24px 0 0; display:grid; gap:12px; }
+.about-why li{ color:var(--ink-soft); font-size:15.5px; line-height:1.5; padding-left:18px; position:relative; }
+.about-why li::before{ content:''; position:absolute; left:0; top:.7em; width:6px; height:6px; background:var(--gold); }
+.about-why b{ color:var(--ink); font-weight:600; }
 </style>
 <script type="application/ld+json">{{SCHEMA}}</script>
 <script type="application/ld+json">{{FAQ_SCHEMA}}</script>
@@ -182,6 +201,20 @@
   </div>
 </section>
 
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">{{svc_kicker}}</span>
+        <h2 class="h-sec">{{svc_h}}</h2>
+      </div>
+    </div>
+    <div class="sv-grid reveal">{{SVC_CARDS}}</div>
+    <p class="pay reveal">{{pay}}</p>
+    <div class="br-strip reveal"><span class="br-lbl">{{BRANDS_LBL}}</span><div class="br-row">{{FRAMES}}{{LENSES}}</div></div>
+  </div>
+</section>
+
 <section id="about" class="about">
   <div class="about-grid">
     <div class="about-media reveal">
@@ -191,46 +224,7 @@
       <span class="kicker">{{about_kicker}}</span>
       <h2 class="h-sec">{{about_h}}</h2>
       <p class="lead">{{about_p1}}</p>
-      <p class="lead">{{about_p2}}</p>
-      <a href="#team" class="link-gold">{{about_more}} <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="divider">
-  <div class="ph photo"><div class="ph-inner">
-    <img src="{{ROOT}}img/frames-1600.webp" srcset="{{ROOT}}img/frames-800.webp 800w, {{ROOT}}img/frames-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" style="object-position:50% 40%">
-  </div><div class="ph-corners"><i></i></div>
-    <div class="quote"><p>{{quote1}}</p><a href="{{FRAMES_URL}}" class="btn gold"><span>{{home_cat2}}</span></a></div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="kicker">{{svc_kicker}}</span>
-        <h2 class="h-sec">{{svc_h}}</h2>
-      </div>
-      <p class="lead">{{svc_lead}}</p>
-    </div>
-    <div class="accordion reveal">
-{{SERVICES}}
-    </div>
-    <p class="pay reveal">{{pay}}</p>
-  </div>
-</section>
-
-<section class="why">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="kicker">{{why_kicker}}</span>
-        <h2 class="h-sec">{{why_h}}</h2>
-      </div>
-    </div>
-    <div class="why-grid reveal">
-{{WHY}}
+      <ul class="about-why">{{WHY_LIST}}</ul>
     </div>
   </div>
 </section>
@@ -246,20 +240,6 @@
     <div class="team-grid">
 {{TEAM}}
     </div>
-  </div>
-</section>
-
-<section class="brands">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="kicker">{{brands_kicker}}</span>
-        <h2 class="h-sec">{{brands_h}}</h2>
-      </div>
-      <p class="lead">{{brands_lead}}</p>
-    </div>
-    <div class="brand-group reveal"><h3 class="brand-label">{{brands_frames}}</h3><div class="brand-tiles">{{FRAMES}}</div><a href="{{FRAMES_URL}}" class="link-gold">{{home_cat3}} <span aria-hidden="true">→</span></a></div>
-    <div class="brand-group reveal"><h3 class="brand-label">{{brands_lenses}}</h3><div class="brand-tiles">{{LENSES}}</div></div>
   </div>
 </section>
 
