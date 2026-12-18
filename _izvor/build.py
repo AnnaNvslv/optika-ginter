@@ -145,6 +145,14 @@ for _l in KS: KS[_l]["faq"] = KS[_l]["faq"][:4]
 for _s in INFO:
     for _l in INFO[_s]: INFO[_s][_l]["faq"] = INFO[_s][_l]["faq"][:4]
 
+PAGE_IMG = {"izrada-naocara": "p-izrada", "decije-naocare": "p-kids", "suncane-naocare-sa-dioptrijom": "p-sun", RX_SLUG: "p-recept"}
+def hero_wrap(inner, slug, root, alt):
+    k = PAGE_IMG.get(slug)
+    if not k: return f'<section class="sub-top"><div class="wrap">{inner}</div></section>'
+    img = f"{root}img/"
+    return (f'<section class="sub-top st-top"><div class="wrap st-hero"><div>{inner}</div>'
+            f'<div class="st-frame"><img src="{img}{k}-1200.webp" srcset="{img}{k}-800.webp 800w, {img}{k}-1200.webp 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="900" alt="{H.escape(alt)}"></div></div></section>')
+
 def lens_table(lang, first=(), last=(), note=True):
     rows = list(first) + LENS_ROWS[lang] + list(last)
     r = "".join(f'<div class="lp-r"><span>{a}</span><b>{b}</b></div>' for a, b in rows)
@@ -470,7 +478,7 @@ def vx_page(lang, d, v, root):
     <span class="st-badge">{t['badge']}</span>
     {btns}
   </div>
-  <div class="st-frame"><img src="{img}varilux-reading-900.webp" srcset="{img}varilux-reading-600.webp 600w, {img}varilux-reading-900.webp 900w" sizes="(min-width:960px) 50vw, 100vw" width="900" height="900" alt="{t['img2_alt']}"></div>
+  <div class="st-frame"><img src="{img}p-vx-1200.webp" srcset="{img}p-vx-800.webp 800w, {img}p-vx-1200.webp 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="900" alt="{t['img_alt']}"></div>
 </div></section>
 <section class="st-panel"><div class="wrap st-stat">
   <div class="st-text">
@@ -839,13 +847,14 @@ def info_page(lang, slug, d, v, root):
         {"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": DOMAIN + PATH[lang]},
         {"@type": "ListItem", "position": 2, "name": t["nav"], "item": url}]}
     schema_js = "\n".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in (svc, fq, crumbs))
-    body = f"""<section class="sub-top"><div class="wrap">
+    hero = f"""
   <span class="kicker">{t['kicker']}</span>
   <h1 class="h-sec">{t['h1']}</h1>
   <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">{t['lead']}</p>
   {btns}
-</div></section>
+"""
+    body = f"""{hero_wrap(hero, slug, root, re.sub(r"<[^>]+>", "", t["h1"]))}
 <section><div class="wrap">
   <span class="kicker">{t['pts_kicker']}</span><h2 class="h-sec">{t['pts_h']}</h2>
   <div class="st-tips">{pts}</div>
@@ -917,7 +926,7 @@ def hero_slides(lang, root, lp=""):
                        f'<a class="hs-cta" href="{lp}okviri/?sort=new">{P["sl_new_cta"]}{arrow}</a>'))
     kids = sorted([f for f in allf if f.get("gender") == "deciji"], key=lambda f: str(f.get("created_at") or ""), reverse=True)
     cards = "".join(_hs_card(f, lang, root, lp) for f in _pick_brands(kids, 4))
-    slides.append(("kids", "salon", P["sl_kids_k"], P["sl_kids_h"].format(**iv), P["sl_kids_p"], f'<div class="hs-grid">{cards}</div>',
+    slides.append(("kids", "kids", P["sl_kids_k"], P["sl_kids_h"].format(**iv), P["sl_kids_p"], f'<div class="hs-grid">{cards}</div>',
                    f'<a class="hs-cta" href="{lp}okviri/?pol=deciji">{P["sl_kids_cta"]}{arrow}</a>'
                    f'<a class="hs-cta hs-cta-2" href="{lp}{RX_SLUG}/?za=dete">{P["sl_kids_more"]}{arrow}</a>'))
     rows = "".join(f'<div class="hs-rx-r"><span>{a}</span><b>{b}</b></div>' for a, b in P["sl_rx_rows"])
@@ -1037,12 +1046,13 @@ def rx_page(lang, d, v, root):
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": INFO["decije-naocare"][lang]["crumb_home"], "item": DOMAIN + PATH[lang]},
         {"@type": "ListItem", "position": 2, "name": P["rx_nav"], "item": url}]}
-    body = f"""<section class="sub-top rx-page"><div class="wrap">
+    hero = f"""
   <span class="kicker">{P['rx_kicker']}</span>
   <h1 class="h-sec">{P['rx_h1']}</h1>
   <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">{P['rx_lead']}</p>
-</div></section>
+"""
+    body = f"""{hero_wrap(hero, RX_SLUG, root, re.sub(r"<[^>]+>", "", P["rx_h1"]))}
 {rx_form(lang).replace("{{PRIV}}", "../privatnost/")}
 <section class="rx-tight"><div class="wrap">
   <h2 class="h-sec">{LENS_H[lang]}</h2>
