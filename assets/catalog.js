@@ -66,9 +66,8 @@ async function load(){
     grid.innerHTML = `<p class="cat-msg">${esc(T.cat_error)}<a href="tel:${C.phoneTel}">${esc(C.phone)}</a></p>`;
     return;
   }
-  // posle promene jezika ili povratka sa stranice modela («Nazad») — vrati filtere kao što su bili
-  const back = readBack();
-  const keep = (window.LANG_POS && window.LANG_POS.st) || (back && back.st);
+  // posle promene jezika — vrati filtere kao što su bili
+  const keep = window.LANG_POS && window.LANG_POS.st;
   if (keep) {
     ['cat', 'gender', 'price', 'sort', 'brand'].forEach(k => { if (typeof keep[k] === 'string') state[k] = keep[k]; });
     state.sale = !!keep.sale;
@@ -108,8 +107,7 @@ async function load(){
   $('#fBrand').innerHTML = `<option value="">${esc(T.f_brand_all)}</option>` + brands.map(b => `<option${b === state.brand ? ' selected' : ''}>${esc(b)}</option>`).join('');
   $('#fBrand').classList.toggle('is-on', !!state.brand);
   render();
-  if (window.LANG_POS && window.langScroll) langScroll();
-  else if (back) scrollTo({ top: back.y, behavior: 'instant' });
+  if (window.langScroll) langScroll();
   openFromHash();
 }
 
@@ -141,16 +139,14 @@ function render(){
   }
   grid.innerHTML = rows.map(f => {
     const ph = f.photos && f.photos[0];
-    // okvir ima svoju stranicu → obična veza; nov okvir (stranica još nije napravljena) → kartica preko kataloga
-    const pg = C.pages && C.pages[f.id], tag = pg ? 'a' : 'button';
-    return `<${tag} ${pg ? `href="${esc(pg)}"` : 'type="button"'} class="fcard${f.is_sold ? ' fcard-sold' : ''}" data-id="${esc(f.id)}">
+    return `<button type="button" class="fcard${f.is_sold ? ' fcard-sold' : ''}" data-id="${esc(f.id)}">
       <span class="fcard-ph">${ph ? `<img src="${esc(thumbSrc(f.id, ph, 480))}" srcset="${esc(thumbSrc(f.id, ph, 480))} 480w, ${esc(thumbSrc(f.id, ph, 960))} 960w" sizes="(max-width: 760px) 94vw, 300px" data-orig="${esc(ph)}" alt="${esc(f.brand + ' ' + f.model)}" loading="lazy">` : ''}${labelsHtml(f)}</span>
       <span class="fcard-txt">${kidsTag(f)}
         <span class="fcard-brand">${esc(f.brand)}</span>
         <span class="fcard-model">${esc(f.model)}${f.has_clip_on ? ' · ' + esc(T.l_clip) : ''}</span>
         <span class="price">${priceHtml(f)}</span>
       </span>
-    </${tag}>`;
+    </button>`;
   }).join('');
   // sličica sa servera (build.py → /img/k/); ako je još nema (nov okvir do noćne sborke) — original, smanjen u pregledaču
   grid.querySelectorAll('.fcard-ph img').forEach(img => img.addEventListener('error', () => {
@@ -222,23 +218,7 @@ $('#fBrand').addEventListener('change', e => {
   const el = $(sel);
   el.addEventListener('change', () => { state[k] = el.value; el.classList.toggle('is-on', !!el.value); render(); });
 });
-grid.addEventListener('click', e => {
-  const c = e.target.closest('.fcard'); if (!c) return;
-  if (c.tagName === 'A') { saveBack(); return; }  // prelazak na stranicu modela
-  openFrame(c.dataset.id);
-});
-// Pamti filtere i mesto u listi pre prelaska na stranicu modela; vraća ih samo na «Nazad»
-function saveBack(){
-  try { sessionStorage.setItem('catBack', JSON.stringify({ to: location.pathname, st: window.CAT_STATE(), y: scrollY })); } catch (_) {}
-}
-function readBack(){
-  let p = null;
-  try { p = JSON.parse(sessionStorage.getItem('catBack')); sessionStorage.removeItem('catBack'); } catch (_) {}
-  const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  if (!p || p.to !== location.pathname || !nav || nav.type !== 'back_forward') return null;
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  return p;
-}
+grid.addEventListener('click', e => { const c = e.target.closest('.fcard'); if (c) openFrame(c.dataset.id); });
 
 // ── detalj ──
 function specRows(f){
@@ -342,8 +322,6 @@ document.addEventListener('keydown', e => {
 });
 function openFromHash(){ const id = location.hash.slice(1); if (/^[0-9a-f-]{36}$/i.test(id)) {
   const q = new URLSearchParams(location.search), rez = q.has('rez');
-  // stare veze /okviri/#<id> i /okviri/?rez#<id> → stranica modela
-  if (C.pages && C.pages[id]) { location.replace(C.pages[id] + (rez ? '#rez' : '')); return; }
   if (rez) { q.delete('rez'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
   openFrame(id, false, rez);
 } }

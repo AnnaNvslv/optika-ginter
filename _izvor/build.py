@@ -170,7 +170,8 @@ def base_vars(lang):
     v.update({"lang": lang,
         "PHONE_DISPLAY": PHONE_DISPLAY, "PHONE_TEL": PHONE_TEL, "EMAIL": EMAIL, "INSTAGRAM": INSTAGRAM,
         "INSTAGRAM_HANDLE": INSTAGRAM_HANDLE, "ADDRESS": ADDRESS, "CITY": CITY, "PIB": PIB, "MB": MB,
-        "ks_nav": KS[lang]["nav"], "home_rx": PROMO[lang]["hero_rx"], "team_tg": PROMO[lang]["team_tg"], "TELEGRAM": TELEGRAM})
+        "ks_nav": KS[lang]["nav"], "home_rx": PROMO[lang]["hero_rx"], "team_tg": PROMO[lang]["team_tg"], "TELEGRAM": TELEGRAM,
+        "f_make": INFO["izrada-naocara"][lang]["nav"], "f_rx": PROMO[lang]["rx_nav"], "f_kids": INFO["decije-naocare"][lang]["nav"]})
     d["team_tg"] = PROMO[lang]["team_tg"]
     for k, n in {"FULL": "logo-full", "OG": "logo-og", "HZ": "logo-horizontal"}.items():
         v["VB_" + k] = P[n]["vb"]; v["D_" + k] = P[n]["d"]; v["AR_" + k] = ar(P[n]["vb"])
@@ -969,6 +970,7 @@ RX_CSS = """<style>
 .rx-radio input:checked + span{ border-color:var(--black); background:var(--black); color:var(--gold-light); }
 .rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
 #rxForm textarea::placeholder{ color:var(--ink-faint); }
+#rxForm [hidden]{ display:none !important; }
 .rx-help{ margin-top:24px; border-top:1px solid var(--gold); }
 .rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
 .rx-help-i h3{ font-size:21px; margin-bottom:4px; }
@@ -1055,8 +1057,7 @@ def build_sub(lang, slug):
         tkeys = [k for k in CAT[lang] if k.startswith(("cat_", "f_", "l_", "s_", "r_", "e_", "o_"))]
         cfg = {"lang": lang, "url": SUPA_URL, "key": SUPA_KEY, "fn": SUPA_URL + "/functions/v1/reserve-frame",
                "phone": PHONE_DISPLAY, "phoneTel": PHONE_TEL, "privacyUrl": "../privatnost/",
-               "t": {k: CAT[lang][k] for k in tkeys}, "dict": VALUE_DICT,
-               "pages": {f["id"]: f'{f["bslug"]}/{f["slug"]}/' for fr in FR_BRANDS.values() for f in fr}}
+               "t": {k: CAT[lang][k] for k in tkeys}, "dict": VALUE_DICT}
         script = ("<script>window.CAT_CFG=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
                   f'<script src="{root}assets/catalog.js?v={ASSET_V}"></script>')
         v.update({"SUB_TITLE": d["cat_title"], "SUB_DESC": d["cat_desc"], "BODY": body, "SUB_SCRIPT": script})
@@ -1348,43 +1349,6 @@ def build_brand(lang, bslug, fr):
 def frame_text(f, lang):
     return f.get("desc_" + lang) or f.get("desc_sr") or ""
 
-def rez_form(lang, sold):
-    """Forma rezervacije na stranici modela (ista polja i ista Edge funkcija kao kartica u katalogu)."""
-    T = CAT[lang]; e = lambda k: H.escape(T[k])
-    return f"""{f'<p class="rsold">{e("o_note")}</p>' if sold else ''}
-        <span class="kicker">{e('o_kicker' if sold else 'r_kicker')}</span>
-        <form id="rf" novalidate>
-          <div class="rrow">
-            <div class="rfield"><label class="f" for="rFirst">{e('r_first')}</label><input type="text" id="rFirst" autocomplete="given-name" maxlength="60" required></div>
-            <div class="rfield"><label class="f" for="rLast">{e('r_last')}</label><input type="text" id="rLast" autocomplete="family-name" maxlength="60" required></div>
-          </div>
-          <div class="rfield"><label class="f" for="rPhone">{e('r_phone')}</label><input type="tel" id="rPhone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="{e('r_phone_ph')}" required></div>
-          <div class="hp" aria-hidden="true"><label>Website<input type="text" id="rWeb" tabindex="-1" autocomplete="off"></label></div>
-          <label class="rconsent"><input type="checkbox" id="rConsent"><span>{e('r_consent')} <a href="{'../' * 3}privatnost/" target="_blank">{e('r_privacy')}</a>.</span></label>
-          <button type="submit" class="btn-dark" id="rBtn">{e('o_btn' if sold else 'r_btn')}</button>
-          <p class="rerr" id="rErr" role="alert" hidden></p>
-          <p class="rhold">{e('o_hold' if sold else 'r_hold')}</p>
-          {'' if sold else f'<p class="rnote">{e("r_note")}</p>'}
-        </form>"""
-
-def _gend_ok(a, b):
-    """Da li okvir b odgovara istoj grupi kupaca kao a (deca odvojeno; uniseks ide uz ženske i muške)."""
-    ga, gb = a.get("gender") or "uniseks", b.get("gender") or "uniseks"
-    if "deciji" in (ga, gb): return ga == gb
-    return ga == "uniseks" or gb == "uniseks" or ga == gb
-
-def similar_frames(f, skip=()):
-    """Slični modeli: ista vrsta (optički/sunčani), za istu grupu, na stanju, najbliža cena; prvo drugi brendovi."""
-    import math
-    pool = [x for fr in FR_BRANDS.values() for x in fr
-            if x is not f and id(x) not in skip and not x["is_sold"] and x.get("category") == f.get("category") and _gend_ok(f, x)]
-    pool.sort(key=lambda x: (x["bslug"] == f["bslug"], abs(math.log(x["final"] / f["final"]))))
-    out, per = [], {}
-    for x in pool:  # najviše 2 modela istog brenda — da red ne bude ceo od jednog brenda
-        if per.get(x["bslug"], 0) < 2:
-            out.append(x); per[x["bslug"]] = per.get(x["bslug"], 0) + 1
-    return out
-
 def build_frame(lang, f, fr):
     t = FS[lang]; T = CAT[lang]; path = f"okviri/{f['bslug']}/{f['slug']}"
     d, v, up = nested_vars(lang, 3, path)
@@ -1395,53 +1359,34 @@ def build_frame(lang, f, fr):
     desc = t["p_desc"].format(b=b, m=m, kind=kind, price=price, attrs=(", " + attrs) if attrs else "")
     url = f"{DOMAIN}{PATH[lang]}{path}/"
     ph = f["photos"]; alt = H.escape(f"{b} {m}")
-    new = f.get("new_until") and str(f["new_until"]) >= TODAY_D
-    sold = f["is_sold"]
-    tel = f"tel:{PHONE_TEL}"
-    # Galerija: na računaru velika fotografija + sličice (levo, «lepljiva»), na telefonu listanje prstom
     lazy = ['fetchpriority="high"'] + ['loading="lazy"'] * max(0, len(ph) - 1)
     num = lambda i: f" — {i + 1}" if len(ph) > 1 else ""
-    many = len(ph) > 1
-    arrow = lambda d: f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="{d}"/></svg>'
-    gal = ""
-    if ph:
-        gal = (f'<div class="fp-gal"><div class="fm-main fp-main"><div class="fm-track" id="fmTrack">'
-               + "".join(f'<img src="{H.escape(p)}" alt="{alt}{num(i)}" {lazy[i]} width="1200" height="900" draggable="false">' for i, p in enumerate(ph))
-               + '</div><span class="fm-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span>'
-               + (f'<button type="button" class="fm-arr prev" aria-label="‹">{arrow("M15 5l-7 7 7 7")}</button><button type="button" class="fm-arr next" aria-label="›">{arrow("M9 5l7 7-7 7")}</button>'
-                  f'<span class="fm-dots">' + "".join(f'<i{"" if i else " class=on"}></i>' for i in range(len(ph))) + '</span>' if many else '')
-               + '</div>'
-               + ('<div class="fm-thumbs">' + "".join(f'<button type="button" aria-current="{"true" if i == 0 else "false"}" aria-label="{i + 1}"><img src="{H.escape(p)}" alt="" loading="lazy"></button>' for i, p in enumerate(ph)) + '</div>' if many else '')
-               + '</div>')
-    # Preporuke: isti brend + slični (ista vrsta, za koga, bliska cena, drugi brendovi). Prodati se ne nude.
-    more = [x for x in fr if x is not f and not x["is_sold"] and x.get("category") == f.get("category") and _gend_ok(f, x)][:8]
-    sim = similar_frames(f, {id(x) for x in more})[:8]
-    def rec(h, items, link=""):
-        if not items: return ""
-        return (f'<section class="fp-rec"><div class="wrap"><h2 class="h-sec fp-more-h">{h}</h2>'
-                f'<div class="cat-grid fp-more">{"".join(fcard(x, lang, ("../" if x["bslug"] == f["bslug"] else "../../" + x["bslug"] + "/") + x["slug"] + "/") for x in items)}</div>'
-                f'{link}</div></section>')
-    more_html = (rec(t['more_h'].format(b=H.escape(b)), more, f'<p class="fp-all"><a class="link-gold" href="../">{t["all_brand"].format(b=H.escape(b))}</a></p>')
-                 + rec(t['sim_h'], sim, f'<p class="fp-all"><a class="link-gold" href="../../">{t["all_cat"]}</a></p>'))
+    photos = "".join(f'<img src="{H.escape(p)}" alt="{alt}{num(i)}" {lazy[i]} width="1200" height="900">' for i, p in enumerate(ph))
+    new = f.get("new_until") and str(f["new_until"]) >= TODAY_D
+    sold = f["is_sold"]
+    more = [x for x in fr if x is not f][:8]
+    more_html = (f"""<section><div class="wrap">
+  <h2 class="h-sec fp-more-h">{t['more_h'].format(b=H.escape(b))}</h2>
+  <div class="cat-grid fp-more">{''.join(fcard(x, lang, f'../{x["slug"]}/') for x in more)}</div>
+  <p class="fp-all"><a class="link-gold" href="../">{t['all_brand'].format(b=H.escape(b))}</a></p>
+</div></section>""" if more else "")
     reason = ""
     if f.get("discount_type") == "ucenjeno" and f.get("discount_reason"):
         reason = f'<p class="fm-reason">{H.escape(T["s_reason"])}: {H.escape((lang != "sr" and f.get("discount_reason_" + lang)) or tv_py(f["discount_reason"], lang))}</p>'
-    btn = H.escape(T['o_btn']) if sold else t['btn_reserve']
+    tel = f"tel:{PHONE_TEL}"
     cr = [(t["crumb_home"], up), (t["crumb_cat"], "../../"), (b, "../"), (m, None)]
     body = f"""<section class="sub-top fp-top"><div class="wrap">
   {crumbs_html(cr)}
   <div class="fp-grid">
-    {gal}
+    <div class="fp-photos{" fp-multi" if len(ph) > 1 else ""}">{photos}</div>
     <div class="fp-info">
       {f'<span class="flabel flabel-kids">{H.escape(T["l_kids"])}</span>' if f.get('gender') == 'deciji' else ''}<span class="kicker">{H.escape(T['l_sun'] if sun else T['l_optical'])}{' · ' + H.escape(T['l_kids']) if f.get('gender') == 'deciji' else ''}{' · ' + H.escape(T['l_sold']) if sold else (' · ' + t['s_new'] if new else '')}</span>
       <h1 class="fp-h">{H.escape(b)} <span class="fm-model">{H.escape(m)}</span></h1>
       <span class="price fp-price">{price_html(f, lang)}</span>
-      {reason}
-      <div class="st-btns fp-btns"><a href="#rez" class="btn dark" data-rez><span>{btn}</span></a><a href="{tel}" class="btn"><span>{t['btn_call']}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a></div>
       {f'<p class="fm-desc">{H.escape(frame_text(f, lang))}</p>' if frame_text(f, lang) else ''}
+      {reason}
       <table class="spec">{spec_rows(f, lang)}</table>
-      <p class="rcolor">{H.escape(T['r_color'])}</p>
-      <div class="rform" id="rez">{rez_form(lang, sold)}</div>
+      <div class="st-btns"><a href="../../?rez#{f['id']}" rel="nofollow" class="btn dark"><span>{H.escape(T['o_btn']) if sold else t['btn_reserve']}</span></a><a href="{tel}" class="btn"><span>{t['btn_call']}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a></div>
     </div>
   </div>
 </div></section>
@@ -1449,15 +1394,10 @@ def build_frame(lang, f, fr):
   <h2 class="h-sec">{t['p_buy_h']}</h2>
   <p>{H.escape(T['o_note'] + ' ' + T['o_hold']) if sold else H.escape(t['p_buy_sun' if sun else 'p_buy_opt'].format(b=b, m=m))}</p>
 </div></section>
-<div class="fp-bar"><a href="#rez" class="fp-bar-r" data-rez>{btn}</a><a href="{tel}" class="fp-bar-c">{t['btn_call']}</a></div>
+<div class="fp-bar"><a href="../../?rez#{f['id']}" rel="nofollow" class="fp-bar-r">{H.escape(T['o_btn']) if sold else t['btn_reserve']}</a><a href="{tel}" class="fp-bar-c">{t['btn_call']}</a></div>
 {more_html}
 {ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, DOMAIN + PATH[lang] + 'okviri/' + f['bslug'] + '/'), (m, url)]), frame_schema(f, lang, url, kind))}"""
-    cfg = {"lang": lang, "id": f["id"], "sold": sold, "fn": SUPA_URL + "/functions/v1/reserve-frame",
-           "phone": PHONE_DISPLAY, "phoneTel": PHONE_TEL,
-           "t": {k: CAT[lang][k] for k in ("r_ok_h", "r_ok", "o_ok", "e_name", "e_phone", "e_consent", "e_unavailable", "e_rate", "e_server")}}
-    script = ("<script>window.FP_CFG=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
-              f'<script src="{v["ROOT"]}assets/okvir.js?v={ASSET_V}" defer></script>')
-    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": script})
+    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ""})
     v["SUB_SEO"] = sub_seo(lang, path, title, desc, img_url=ph[0] if ph else None)
     return render(SUB_TPL, v)
 
@@ -1584,7 +1524,6 @@ open(OUT + "/assets/catalog.js", "w", encoding="utf-8").write(CAT_JS)
 open(OUT + "/404.html", "w", encoding="utf-8").write(page_404())
 open(OUT + "/assets/kontakt.js", "w", encoding="utf-8").write(open(f"{BASE}/kontakt.js", encoding="utf-8").read())
 open(OUT + "/assets/recept.js", "w", encoding="utf-8").write(open(f"{BASE}/recept.js", encoding="utf-8").read())
-open(OUT + "/assets/okvir.js", "w", encoding="utf-8").write(open(f"{BASE}/okvir.js", encoding="utf-8").read())
 for l in LANGS:
     p = OUT + PATH[l]; os.makedirs(p, exist_ok=True)
     open(p + "index.html", "w", encoding="utf-8").write(build(l))
