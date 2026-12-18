@@ -1379,7 +1379,11 @@ def similar_frames(f, skip=()):
     pool = [x for fr in FR_BRANDS.values() for x in fr
             if x is not f and id(x) not in skip and not x["is_sold"] and x.get("category") == f.get("category") and _gend_ok(f, x)]
     pool.sort(key=lambda x: (x["bslug"] == f["bslug"], abs(math.log(x["final"] / f["final"]))))
-    return pool
+    out, per = [], {}
+    for x in pool:  # najviše 2 modela istog brenda — da red ne bude ceo od jednog brenda
+        if per.get(x["bslug"], 0) < 2:
+            out.append(x); per[x["bslug"]] = per.get(x["bslug"], 0) + 1
+    return out
 
 def build_frame(lang, f, fr):
     t = FS[lang]; T = CAT[lang]; path = f"okviri/{f['bslug']}/{f['slug']}"

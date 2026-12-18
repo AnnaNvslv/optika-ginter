@@ -5,7 +5,7 @@
 - «Nazad» sa stranice modela vraća iste filtere i isto mesto u listi (`sessionStorage.catBack`, samo pri back_forward)
 - Stare veze `/okviri/#<id>` i `/okviri/?rez#<id>` → stranica modela (`#rez` = odmah na formu)
 - Stranica modela: galerija kao u kartici (velika fotografija + sličice, strelice, listanje prstom, uvećanje), na računaru galerija ostaje na ekranu; forma rezervacije na samoj stranici (`rez_form` u build.py, `assets/okvir.js`, ista Edge funkcija `reserve-frame`); dugmad «Rezervišite» vode do forme; donja traka na telefonu se sklanja dok je forma na ekranu
-- Preporuke: «Još modela <brend>» (ista vrsta, za istu grupu) i «Slični modeli» (`similar_frames`: ista vrsta, deca/odrasli, najbliža cena, drugi brendovi); prodati se ne nude. Računar — jedan red (3–4 kartice), telefon — red koji se lista prstom
+- Preporuke: «Još modela <brend>» (ista vrsta, za istu grupu) i «Slični modeli» (`similar_frames`: ista vrsta, deca/odrasli, najbliža cena, drugi brendovi, najviše 2 po brendu); prodati se ne nude. Računar — jedan red (3–4 kartice), telefon — red koji se lista prstom
 - ASSET_V → 33
 
 ## 2026-12-18 (3) — tim, kontakt, meni «Usluge», stranica izrade, novi slajder (Ana)
