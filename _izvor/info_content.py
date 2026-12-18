@@ -270,3 +270,138 @@ INFO["suncane-naocare-sa-dioptrijom"]["ru"] = dict(
         ("Сколько ждать очки?", "Солнцезащитные и фотохромные линзы с диоптриями делаются под заказ. Точный срок скажем в салоне."),
     ],
 )
+
+# ── Izrada naočara (Ana, 04.12. i 18.12.2026) ──────────────────────────────────────────
+# Opšta optika: veliki izbor okvira, stakla Essilor i Pol Optic, sopstvena radionica; tok:
+# okvir → dogovor o staklima → porudžbina stakala (sa stanja od 1 dana, po receptu 3–15 r. dana) → izrada ~30 min;
+# 30 dana garancije na ugradnju stakala u okvir.
+INFO_SLUGS.insert(0, "izrada-naocara")
+INFO["izrada-naocara"] = {}
+INFO["izrada-naocara"]["sr"] = dict(
+    nav="Izrada naočara", nav_sub="okviri, stakla, sopstvena radionica", crumb_home="Početna",
+    title="Izrada naočara sa dioptrijom, Novi Sad — cene | Optika Ginter",
+    desc="Izrada naočara po receptu: veliki izbor okvira, stakla Essilor i Pol Optic od 2.000 RSD par, sopstvena radionica. Gotovo od 1 dana. Trg Republike 25, Novi Sad.",
+    kicker="Usluga", h1="Izrada naočara <em>sa dioptrijom</em>",
+    lead="Izaberite okvir, dogovorimo stakla — naočare izrađujemo u sopstvenoj radionici u salonu. Donesite recept ili dođite na određivanje dioptrije.",
+    btn_call="Pozovite nas", btn_more="Katalog okvira",
+    pts_kicker="Kako radimo", pts_h="Od okvira do gotovih naočara — <em>na jednom mestu</em>",
+    pts=[
+        ("Veliki izbor okvira", "Optički okviri originalnih brendova — za žene, muškarce i decu. Okvir isprobajte u salonu, pomoći ćemo da izaberete."),
+        ("Stakla Essilor i Pol Optic", "Od osnovnih stakala do stakala sa slojevima i progresivnih. Savetujemo šta odgovara vašem receptu i budžetu."),
+        ("Sopstvena radionica", "Stakla ugrađujemo u okvir u našoj radionici. Kada stakla stignu, izrada traje oko 30 minuta."),
+        ("Garancija", "30 dana garancije na ugradnju stakala u okvir. Podešavanje naočara kupljenih kod nas je besplatno."),
+    ],
+    price_kicker="Cene", price_h="Koliko košta <em>izrada naočara</em>",
+    prices=[
+        ("Dioptrijska stakla", "bez slojeva od 2.000 RSD par<br>sa antirefleksnim slojem od 3.200 RSD par"),
+        ("Stakla Essilor", "od 9.200 RSD par"),
+        ("Izrada", "besplatna uz okvir iz našeg salona"),
+        ("Rok", "stakla sa stanja od 1 dana<br>po porudžbini 3–15 radnih dana"),
+    ],
+    price_note="Plaćanje: gotovina, kartica, čekovi, na rate.",
+    link_txt="Progresivne naočare Varilux →",
+    faq_kicker="Česta pitanja", faq_h="Pitanja o <em>izradi</em> naočara",
+    faq=[
+        ("Koliko traje izrada naočara?", "Sa staklima sa stanja naočare su gotove od 1 dana. Stakla po porudžbini stižu od dobavljača za 3 do 15 radnih dana. Sama izrada u našoj radionici traje oko 30 minuta."),
+        ("Kako da saznam cenu stakala za moj recept?", "Upišite podatke iz recepta u formu na ovoj stranici — poslaćemo vam cene stakala i rok izrade na način koji vam odgovara."),
+        ("Koja stakla koristite?", "Radimo sa staklima Essilor (uključujući Varilux i Stellest) i Pol Optic."),
+        ("Šta pokriva garancija?", "30 dana garancije na ugradnju stakala u okvir. Podešavanje i sitne popravke naočara kupljenih kod nas su besplatni."),
+        ("Kako se plaća?", "Gotovinom, karticom, čekovima ili na rate."),
+    ],
+)
+INFO["izrada-naocara"]["hu"] = dict(
+    nav="Szemüvegkészítés", nav_sub="keretek, lencsék, saját műhely", crumb_home="Főoldal",
+    title="Dioptriás szemüveg készítése, Újvidék — árak | Optika Ginter",
+    desc="Szemüveg recept alapján: nagy keretválaszték, Essilor és Pol Optic lencsék 2000 RSD/pártól, saját műhely. Elkészítés 1 naptól. Trg Republike 25, Újvidék.",
+    kicker="Szolgáltatás", h1="Dioptriás <em>szemüveg készítése</em>",
+    lead="Válasszon keretet, megbeszéljük a lencséket — a szemüveget az üzlet saját műhelyében készítjük. Hozza el a receptet, vagy jöjjön dioptriameghatározásra.",
+    btn_call="Hívjon minket", btn_more="Keretkatalógus",
+    pts_kicker="Hogyan dolgozunk", pts_h="A kerettől a kész szemüvegig — <em>egy helyen</em>",
+    pts=[
+        ("Nagy keretválaszték", "Eredeti márkás optikai keretek nőknek, férfiaknak és gyerekeknek. Próbálja fel az üzletben, segítünk választani."),
+        ("Essilor és Pol Optic lencsék", "Az alap lencséktől a bevonatos és progresszív lencsékig. Tanácsot adunk, mi illik a receptjéhez és a költségvetéséhez."),
+        ("Saját műhely", "A lencséket saját műhelyünkben szereljük a keretbe. Ha a lencsék megérkeztek, az elkészítés kb. 30 perc."),
+        ("Garancia", "30 nap garancia a lencsék keretbe szerelésére. A nálunk vásárolt szemüvegek beállítása ingyenes."),
+    ],
+    price_kicker="Árak", price_h="Mennyibe kerül a <em>szemüveg elkészítése</em>",
+    prices=[
+        ("Dioptriás lencsék", "bevonat nélkül 2000 RSD/pártól<br>tükröződésmentes bevonattal 3200 RSD/pártól"),
+        ("Essilor lencsék", "9200 RSD/pártól"),
+        ("Elkészítés", "ingyenes az üzletünkben vásárolt kerettel"),
+        ("Határidő", "raktári lencsék 1 naptól<br>rendelésre 3–15 munkanap"),
+    ],
+    price_note="Fizetés: készpénz, kártya, csekk, részletfizetés.",
+    link_txt="Varilux progresszív szemüveg →",
+    faq_kicker="Gyakori kérdések", faq_h="Kérdések a <em>szemüveg elkészítéséről</em>",
+    faq=[
+        ("Mennyi ideig tart a szemüveg elkészítése?", "Raktári lencsékkel a szemüveg 1 naptól elkészül. A rendelésre gyártott lencsék 3–15 munkanap alatt érkeznek. Maga az elkészítés a műhelyünkben kb. 30 perc."),
+        ("Hogyan tudom meg a lencsék árát a receptemre?", "Írja be a recept adatait az oldalon lévő űrlapba — a lencsék árát és az elkészítés idejét az Önnek kényelmes módon küldjük el."),
+        ("Milyen lencsékkel dolgoznak?", "Essilor (köztük Varilux és Stellest) és Pol Optic lencsékkel."),
+        ("Mire vonatkozik a garancia?", "30 nap garancia a lencsék keretbe szerelésére. A nálunk vásárolt szemüvegek beállítása és apró javítása ingyenes."),
+        ("Hogyan lehet fizetni?", "Készpénzzel, kártyával, csekkel vagy részletre."),
+    ],
+)
+INFO["izrada-naocara"]["en"] = dict(
+    nav="Prescription glasses", nav_sub="frames, lenses, our own workshop", crumb_home="Home",
+    title="Prescription glasses made in Novi Sad — prices | Optika Ginter",
+    desc="Glasses made to your prescription: a wide choice of frames, Essilor and Pol Optic lenses from 2,000 RSD a pair, our own workshop. Ready from 1 day. Trg Republike 25.",
+    kicker="Service", h1="Prescription <em>glasses made to order</em>",
+    lead="Choose a frame, we agree on the lenses — and make the glasses in our own workshop in the shop. Bring your prescription or come in to have your dioptre determined.",
+    btn_call="Call us", btn_more="Frame catalogue",
+    pts_kicker="How we work", pts_h="From frame to finished glasses — <em>in one place</em>",
+    pts=[
+        ("A wide choice of frames", "Optical frames from genuine brands for women, men and children. Try them on in the shop — we'll help you choose."),
+        ("Essilor and Pol Optic lenses", "From basic lenses to coated and progressive ones. We advise what suits your prescription and budget."),
+        ("Our own workshop", "We fit the lenses into the frame in our own workshop. Once the lenses arrive, making the glasses takes about 30 minutes."),
+        ("Warranty", "A 30-day warranty on fitting the lenses into the frame. Adjusting glasses bought from us is free."),
+    ],
+    price_kicker="Prices", price_h="How much do <em>prescription glasses</em> cost",
+    prices=[
+        ("Prescription lenses", "uncoated from 2,000 RSD a pair<br>anti-reflective from 3,200 RSD a pair"),
+        ("Essilor lenses", "from 9,200 RSD a pair"),
+        ("Making the glasses", "free with a frame from our shop"),
+        ("Lead time", "stock lenses from 1 day<br>made to order 3–15 working days"),
+    ],
+    price_note="Payment: cash, card, cheques, instalments.",
+    link_txt="Varilux progressive glasses →",
+    faq_kicker="FAQ", faq_h="Questions about <em>making</em> glasses",
+    faq=[
+        ("How long does it take to make glasses?", "With stock lenses, glasses are ready from 1 day. Lenses made to order arrive from the supplier in 3 to 15 working days. Making the glasses in our workshop takes about 30 minutes."),
+        ("How can I find out the lens price for my prescription?", "Enter your prescription in the form on this page — we'll send lens prices and the lead time whichever way suits you."),
+        ("Which lenses do you use?", "We work with Essilor lenses (including Varilux and Stellest) and Pol Optic."),
+        ("What does the warranty cover?", "A 30-day warranty on fitting the lenses into the frame. Adjustments and small repairs of glasses bought from us are free."),
+        ("How can I pay?", "Cash, card, cheques or in instalments."),
+    ],
+)
+INFO["izrada-naocara"]["ru"] = dict(
+    nav="Изготовление очков", nav_sub="оправы, линзы, своя мастерская", crumb_home="Главная",
+    title="Изготовление очков с диоптриями, Нови-Сад — цены | Optika Ginter",
+    desc="Очки по рецепту: большой выбор оправ, линзы Essilor и Pol Optic от 2 000 RSD пара, своя мастерская. Готово от 1 дня. Trg Republike 25, Нови-Сад.",
+    kicker="Услуга", h1="Изготовление очков <em>с диоптриями</em>",
+    lead="Выберите оправу, договоримся о линзах — очки изготовим в собственной мастерской в салоне. Принесите рецепт или приходите на определение диоптрий.",
+    btn_call="Позвонить", btn_more="Каталог оправ",
+    pts_kicker="Как мы работаем", pts_h="От оправы до готовых очков — <em>в одном месте</em>",
+    pts=[
+        ("Большой выбор оправ", "Оригинальные брендовые оправы для женщин, мужчин и детей. Примерьте в салоне — поможем выбрать."),
+        ("Линзы Essilor и Pol Optic", "От базовых линз до линз с покрытиями и прогрессивных. Подскажем, что подойдёт под ваш рецепт и бюджет."),
+        ("Своя мастерская", "Линзы вставляем в оправу в нашей мастерской. Когда линзы пришли, изготовление занимает около 30 минут."),
+        ("Гарантия", "30 дней гарантии на установку линз в оправу. Подгонка очков, купленных у нас, бесплатная."),
+    ],
+    price_kicker="Цены", price_h="Сколько стоит <em>изготовление очков</em>",
+    prices=[
+        ("Линзы для очков", "без покрытий от 2 000 RSD пара<br>с антибликовым покрытием от 3 200 RSD пара"),
+        ("Линзы Essilor", "от 9 200 RSD пара"),
+        ("Изготовление", "бесплатно с оправой из нашего салона"),
+        ("Срок", "линзы со склада от 1 дня<br>под заказ 3–15 рабочих дней"),
+    ],
+    price_note="Оплата: наличные, карта, чеки, в рассрочку.",
+    link_txt="Прогрессивные очки Varilux →",
+    faq_kicker="Частые вопросы", faq_h="Вопросы об <em>изготовлении</em> очков",
+    faq=[
+        ("Сколько изготавливаются очки?", "С линзами со склада очки готовы от 1 дня. Линзы под заказ приходят от поставщика за 3–15 рабочих дней. Само изготовление в нашей мастерской — около 30 минут."),
+        ("Как узнать цену линз по моему рецепту?", "Впишите данные рецепта в форму на этой странице — пришлём цены линз и срок изготовления удобным вам способом."),
+        ("С какими линзами вы работаете?", "С линзами Essilor (в том числе Varilux и Stellest) и Pol Optic."),
+        ("Что покрывает гарантия?", "30 дней гарантии на установку линз в оправу. Подгонка и мелкий ремонт очков, купленных у нас, бесплатны."),
+        ("Как можно оплатить?", "Наличными, картой, чеками или в рассрочку."),
+    ],
+)

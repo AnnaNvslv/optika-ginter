@@ -13,7 +13,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "31"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "32"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -125,13 +125,18 @@ def lang_switch(lang, root, slug=""):
     return f'<nav class="lang" aria-label="Language">{sw}</nav>'
 
 # Meni «Usluge» — padajući na desktopu, podstavke u mobilnom meniju
-SVC_SUB = {
-    "sr": [("KS_URL", None, "porudžbina sočiva"), ("VX_URL", "Varilux", "progresivna sočiva"), ("STELLEST_URL", "Stellest", "kontrola miopije kod dece"), ("KIDS_URL", INFO["decije-naocare"]["sr"]["nav"], INFO["decije-naocare"]["sr"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["sr"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["sr"]["nav_sub"]), ("RX_URL", PROMO["sr"]["rx_nav"], PROMO["sr"]["rx_sub"])],
-    "hu": [("KS_URL", None, "lencserendelés"), ("VX_URL", "Varilux", "progresszív lencsék"), ("STELLEST_URL", "Stellest", "myopia-kontroll gyerekeknek"), ("KIDS_URL", INFO["decije-naocare"]["hu"]["nav"], INFO["decije-naocare"]["hu"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["hu"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["hu"]["nav_sub"]), ("RX_URL", PROMO["hu"]["rx_nav"], PROMO["hu"]["rx_sub"])],
-    "en": [("KS_URL", None, "ordering"), ("VX_URL", "Varilux", "progressive lenses"), ("STELLEST_URL", "Stellest", "myopia control for children"), ("KIDS_URL", INFO["decije-naocare"]["en"]["nav"], INFO["decije-naocare"]["en"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["en"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["en"]["nav_sub"]), ("RX_URL", PROMO["en"]["rx_nav"], PROMO["en"]["rx_sub"])],
-    "ru": [("KS_URL", None, "заказ линз"), ("VX_URL", "Varilux", "прогрессивные линзы"), ("STELLEST_URL", "Stellest", "контроль миопии у детей"), ("KIDS_URL", INFO["decije-naocare"]["ru"]["nav"], INFO["decije-naocare"]["ru"]["nav_sub"]), ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"]["ru"]["nav"], INFO["suncane-naocare-sa-dioptrijom"]["ru"]["nav_sub"]), ("RX_URL", PROMO["ru"]["rx_nav"], PROMO["ru"]["rx_sub"])],
-}
-SVC_SLUG = {"KS_URL": KS_SLUG, "VX_URL": "progresivne-naocare", "STELLEST_URL": "stellest", "KIDS_URL": "decije-naocare", "SUN_URL": "suncane-naocare-sa-dioptrijom", "RX_URL": RX_SLUG}
+SVC_KS = {"sr": "porudžbina sočiva", "hu": "lencserendelés", "en": "ordering", "ru": "заказ линз"}
+SVC_VX = {"sr": "progresivna stakla", "hu": "progresszív lencsék", "en": "progressive lenses", "ru": "прогрессивные линзы"}
+SVC_ST = {"sr": "kontrola miopije kod dece", "hu": "myopia-kontroll gyerekeknek", "en": "myopia control for children", "ru": "контроль миопии у детей"}
+# Redosled (Ana, 18.12.2026): izrada, cena stakala, progresivne, dečije, Stellest, sunčane; kontaktna sočiva na kraju
+SVC_SUB = {l: [("MAKE_URL", INFO["izrada-naocara"][l]["nav"], INFO["izrada-naocara"][l]["nav_sub"]),
+               ("RX_URL", PROMO[l]["rx_nav"], PROMO[l]["rx_sub"]),
+               ("VX_URL", "Varilux", SVC_VX[l]),
+               ("KIDS_URL", INFO["decije-naocare"][l]["nav"], INFO["decije-naocare"][l]["nav_sub"]),
+               ("STELLEST_URL", "Stellest", SVC_ST[l]),
+               ("SUN_URL", INFO["suncane-naocare-sa-dioptrijom"][l]["nav"], INFO["suncane-naocare-sa-dioptrijom"][l]["nav_sub"]),
+               ("KS_URL", None, SVC_KS[l])] for l in ("sr", "hu", "en", "ru")}
+SVC_SLUG = {"KS_URL": KS_SLUG, "VX_URL": "progresivne-naocare", "STELLEST_URL": "stellest", "KIDS_URL": "decije-naocare", "SUN_URL": "suncane-naocare-sa-dioptrijom", "RX_URL": RX_SLUG, "MAKE_URL": "izrada-naocara"}
 
 def svc_nav(lang, v, home, slug=""):
     items = [(v[k], name or v["ks_nav"], sub, SVC_SLUG[k] == slug) for k, name, sub in SVC_SUB[lang]]
@@ -165,7 +170,7 @@ def base_vars(lang):
     v.update({"lang": lang,
         "PHONE_DISPLAY": PHONE_DISPLAY, "PHONE_TEL": PHONE_TEL, "EMAIL": EMAIL, "INSTAGRAM": INSTAGRAM,
         "INSTAGRAM_HANDLE": INSTAGRAM_HANDLE, "ADDRESS": ADDRESS, "CITY": CITY, "PIB": PIB, "MB": MB,
-        "ks_nav": KS[lang]["nav"], "home_rx": PROMO[lang]["hero_rx"]})
+        "ks_nav": KS[lang]["nav"], "home_rx": PROMO[lang]["hero_rx"], "team_tg": PROMO[lang]["team_tg"], "TELEGRAM": TELEGRAM})
     d["team_tg"] = PROMO[lang]["team_tg"]
     for k, n in {"FULL": "logo-full", "OG": "logo-og", "HZ": "logo-horizontal"}.items():
         v["VB_" + k] = P[n]["vb"]; v["D_" + k] = P[n]["d"]; v["AR_" + k] = ar(P[n]["vb"])
@@ -193,7 +198,7 @@ def build(lang):
         **asset_vars(root), "ROOT": root, "HOME": root or "./", "FRAMES_URL": "okviri/", "PRIVACY_URL": "privatnost/",
         "HEAD_SEO": head_seo(lang, d), "SCHEMA": schema(lang, d), "FAQ_SCHEMA": faq_schema(d),
         "LANG_SWITCH": lang_switch(lang, root),
-        "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "KIDS_URL": "decije-naocare/", "RX_URL": RX_SLUG + "/", "SUN_URL": "suncane-naocare-sa-dioptrijom/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
+        "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "KIDS_URL": "decije-naocare/", "RX_URL": RX_SLUG + "/", "MAKE_URL": "izrada-naocara/", "SUN_URL": "suncane-naocare-sa-dioptrijom/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
         "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
         "LENSES": "".join(brand_tile(b, root, KS_SLUG + "/" if b in CL_BRANDS else None) for b in LENSES),
         "alt_salon": ALT[lang][0], "H1": d["title"].split(" | ")[0],
@@ -827,13 +832,13 @@ def info_page(lang, slug, d, v, root):
   {f'<p class="ks-pay-note">{t["price_note"]}</p>' if t['price_note'] else ''}
   <p style="margin-top:20px"><a class="link-gold" href="{link}">{t['link_txt']}</a></p>
 </div></section>
-{(ast_block(lang) + rx_form(lang, "dete").replace("{{PRIV}}", "../privatnost/")) if slug == "decije-naocare" else ""}
+{(ast_block(lang) + rx_form(lang, "dete").replace("{{PRIV}}", "../privatnost/")) if slug == "decije-naocare" else (rx_form(lang, "odrasli").replace("{{PRIV}}", "../privatnost/") if slug == "izrada-naocara" else "")}
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
   <div class="accordion">{faq}</div>
 </div></section>
 {schema_js}"""
-    kids = slug == "decije-naocare"
+    kids = slug in ("decije-naocare", "izrada-naocara")
     v.update({"SUB_TITLE": t["title"], "SUB_DESC": t["desc"], "BODY": body,
               "SUB_SCRIPT": (rx_script(lang, root, slug) + "\n" if kids else "") + ST_JS,
               "SUB_CSS_LINK": v["SUB_CSS_LINK"] + "\n" + ST_CSS + "\n" + KS_CSS + ("\n" + RX_CSS if kids else "")})
@@ -858,9 +863,16 @@ def _pick_brands(fs, n):
     return out
 
 def _hs_card(f, lang, root):
-    t = thumb_attrs(f).replace('sizes="(max-width: 760px) 94vw, 300px"', 'sizes="(min-width:900px) 18vw, 45vw"')
-    return (f'<a class="hs-f" href="{root}okviri/{f["bslug"]}/{f["slug"]}/"><span class="hs-ph"><img {t} alt="{H.escape(f["bname"] + " " + f["model"])}" loading="lazy" width="400" height="300"></span>'
-            f'<span class="hs-b">{H.escape(f["bname"])}</span><span class="hs-p">{price_html(f, lang)}</span></a>')
+    t = thumb_attrs(f).replace('sizes="(max-width: 760px) 94vw, 300px"', 'sizes="(min-width:900px) 20vw, 45vw"')
+    pct = round((1 - f["sale_price"] / f["price"]) * 100) if f["is_sale"] else 0
+    badge = f'<span class="hs-pct">−{pct}%</span>' if pct else ""
+    old = f'<s>{money(f["price"], lang)}</s>' if pct else ""
+    return (f'<a class="hs-f" href="{root}okviri/{f["bslug"]}/{f["slug"]}/"><span class="hs-ph"><img {t} alt="{H.escape(f["bname"] + " " + f["model"])}" loading="lazy" width="400" height="300">{badge}</span>'
+            f'<span class="hs-t"><span class="hs-b">{H.escape(f["bname"])}</span><span class="hs-p">{old}{money(f["final"], lang)}</span></span></a>')
+
+def _hs_bg(name, root):
+    return (f'<img class="hs-bg" src="{root}img/hs-{name}-1400.webp" srcset="{root}img/hs-{name}-700.webp 700w, {root}img/hs-{name}-1400.webp 1400w" '
+            f'sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true">')
 
 def hero_slides(lang, root):
     P = PROMO[lang]; iv = info_vals(lang); allf = _fr_all(); slides = []
@@ -868,27 +880,27 @@ def hero_slides(lang, root):
     new = sorted(allf, key=lambda f: (bool(f.get("new_until") and f["new_until"] >= today), str(f.get("created_at") or "")), reverse=True)
     if new:
         cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(new[:16], 4))
-        slides.append(("new", P["sl_new_k"], P["sl_new_h"], f'<p class="hs-lead">{P["sl_new_p"]}</p><div class="hs-grid">{cards}</div>',
+        slides.append(("new", "guess", P["sl_new_k"], P["sl_new_h"], f'<p class="hs-lead">{P["sl_new_p"]}</p><div class="hs-grid">{cards}</div>',
                        f'<a class="hs-cta" href="{root}okviri/?sort=new">{P["sl_new_cta"]} <span aria-hidden="true">→</span></a>'))
     sun = [f for f in allf if f.get("category") == "suncani" and f["is_sale"]]
     if sun:
         pct = max(round((1 - f["sale_price"] / f["price"]) * 100) for f in sun)
         cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(sorted(sun, key=lambda f: f["final"]), 4))
-        slides.append(("sale", P["sl_sale_k"], P["sl_sale_h"], f'<p class="hs-lead">{P["sl_sale_p"].format(pct=pct)}</p><div class="hs-grid">{cards}</div>',
+        slides.append(("sale", "frames", P["sl_sale_k"], P["sl_sale_h"], f'<p class="hs-lead">{P["sl_sale_p"].format(pct=pct)}</p><div class="hs-grid">{cards}</div>',
                        f'<a class="hs-cta" href="{root}okviri/?vrsta=suncani&amp;akcija=1">{P["sl_sale_cta"]} <span aria-hidden="true">→</span></a>'))
     kids = sorted([f for f in allf if f.get("gender") == "deciji"], key=lambda f: str(f.get("created_at") or ""), reverse=True)
-    steps = "".join(f'<li><span class="why-mark dash"></span>{s.format(**iv)}</li>' for s in P["sl_kids_steps"])
-    cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(kids, 2))
-    slides.append(("kids", P["sl_kids_k"], P["sl_kids_h"], f'<div class="hs-kids"><ul class="hs-steps">{steps}</ul><div class="hs-grid hs-grid-2">{cards}</div></div>',
+    steps = "".join(f'<li>{s.format(**iv)}</li>' for s in P["sl_kids_steps"])
+    cards = "".join(_hs_card(f, lang, root) for f in _pick_brands(kids, 4))
+    slides.append(("kids", "salon", P["sl_kids_k"], P["sl_kids_h"], f'<ul class="hs-steps">{steps}</ul><div class="hs-grid">{cards}</div>',
                    f'<a class="hs-cta" href="{root}{RX_SLUG}/?za=dete">{P["sl_kids_cta"]} <span aria-hidden="true">→</span></a>'
                    f'<a class="hs-cta hs-cta-2" href="{root}decije-naocare/">{P["sl_kids_more"]} <span aria-hidden="true">→</span></a>'))
     out = []
-    for i, (k, kick, h, body, cta) in enumerate(slides):
+    for i, (k, bg, kick, h, body, cta) in enumerate(slides):
         hid = "" if not i else ' aria-hidden="true"'
         out.append(f'<div class="hs-slide hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>'
-                   f'<span class="kicker">{kick}</span><h2 class="hs-h">{h}</h2>{body}<div class="hs-ctas">{cta}</div></div>')
-    dots = "".join(f'<button type="button" class="hs-dot{" is-on" if not i else ""}" aria-label="{s[2]}"></button>' for i, s in enumerate(slides))
-    nav = (f'<div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="{P["sl_prev"]}">←</button>{dots}'
+                   f'{_hs_bg(bg, root)}<div class="hs-in"><span class="hs-k">{kick}</span><h2 class="hs-h">{h}</h2>{body}<div class="hs-ctas">{cta}</div></div></div>')
+    bars = "".join(f'<button type="button" class="hs-dot{" is-on" if not i else ""}" aria-label="{s[3]}"><i></i></button>' for i, s in enumerate(slides))
+    nav = (f'<div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="{P["sl_prev"]}">←</button><div class="hs-bars">{bars}</div>'
            f'<button type="button" class="hs-arr" data-d="1" aria-label="{P["sl_next"]}">→</button></div>') if len(slides) > 1 else ""
     return f'<div class="hs" id="heroSlider" aria-roledescription="carousel">{"".join(out)}{nav}</div>'
 
@@ -1011,6 +1023,7 @@ def build_sub(lang, slug):
               "KS_URL": f"../{KS_SLUG}/" if slug != KS_SLUG else "./",
               "KIDS_URL": "../decije-naocare/" if slug != "decije-naocare" else "./",
               "RX_URL": f"../{RX_SLUG}/" if slug != RX_SLUG else "./",
+              "MAKE_URL": "../izrada-naocara/" if slug != "izrada-naocara" else "./",
               "SUN_URL": "../suncane-naocare-sa-dioptrijom/" if slug != "suncane-naocare-sa-dioptrijom" else "./",
               "FRAMES_ACTIVE": ' class="active" aria-current="page"' if slug == "okviri" else "",
               "LANG_SWITCH": lang_switch(lang, root, slug)})
@@ -1269,7 +1282,7 @@ def nested_vars(lang, depth, path):
     v.update({**asset_vars(root), "ROOT": root, "HOME": up, "FRAMES_URL": up + "okviri/",
               "PRIVACY_URL": up + "privatnost/", "STELLEST_URL": up + "stellest/",
               "VX_URL": up + "progresivne-naocare/", "KS_URL": f"{up}{KS_SLUG}/",
-              "KIDS_URL": up + "decije-naocare/", "SUN_URL": up + "suncane-naocare-sa-dioptrijom/", "RX_URL": f"{up}{RX_SLUG}/",
+              "KIDS_URL": up + "decije-naocare/", "SUN_URL": up + "suncane-naocare-sa-dioptrijom/", "RX_URL": f"{up}{RX_SLUG}/", "MAKE_URL": up + "izrada-naocara/",
               "FRAMES_ACTIVE": ' class="active"', "LANG_SWITCH": lang_switch(lang, root, path)})
     svc_nav(lang, v, up)
     v["SUB_CSS_LINK"] = v["SUB_CSS_LINK"] + "\n" + ST_CSS

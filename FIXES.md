@@ -1,5 +1,12 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 (3) — tim, kontakt, meni «Usluge», stranica izrade, novi slajder (Ana)
+- Tim: Bojana Ginter (bez obuke za kontaktna sočiva; «glava, ruke i srce»), Ervin Ginter (suosnivač · medicinski optičar), Anna Novoselova
+- Kontakt: Email i Instagram (sa ikonom) odvojeno; pored «Zakažite termin» dugme «Pišite u Telegram»
+- Nova stranica `/izrada-naocara/` (INFO u info_content.py, 4 jezika, u sitemap-u) + forma recepta
+- Meni «Usluge»: izrada, cena stakala, Varilux, dečije, Stellest, sunčane, kontaktna sočiva (`SVC_SUB`)
+- Slajder: zamućena fotografija u pozadini (img/hs-*.webp: Guess vitrina, okviri, salon), velike kartice, okrugle strelice, široke trake sa napretkom 7 s; telefon — 2 kartice. ASSET_V → 32
+
 ## 2026-12-18 (2) — izmene forme recepta i početne (Ana)
 - Forma: SPH / CYL / AX (umesto sfera, cilindar, osa); liste se otvaraju na sredini — gore plusevi, «—», 0 (plan), dole minusi; uklonjen PD
 - Odgovor: E-mail / Viber / Telegram / WhatsApp / Poziv + kvačica «Ne zovite me — samo poruka»; uklonjeno «ne zovemo» iz tekstova
