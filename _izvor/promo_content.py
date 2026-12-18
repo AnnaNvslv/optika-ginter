@@ -232,3 +232,12 @@ _SL = {
             sl_rx_rows=[("Линзы", "от 2 000 RSD пара"), ("С антибликовым покрытием", "от 3 200 RSD пара"), ("Готово", "от 1 дня")]),
 }
 for _l in PROMO: PROMO[_l].update(_SL[_l])
+
+# ── Posle slanja recepta (Ana, 18.12.2026) ──
+_OK = {
+ "sr": dict(ok_h="Hvala, vaš recept je primljen", ok="Javićemo vam se uskoro.", ok_cat_p="U međuvremenu pogledajte okvire koje imamo u salonu.", ok_cat="Katalog okvira"),
+ "hu": dict(ok_h="Köszönjük, megkaptuk a receptjét", ok="Hamarosan jelentkezünk.", ok_cat_p="Addig is nézze meg az üzletünkben kapható kereteket.", ok_cat="Keretkatalógus"),
+ "en": dict(ok_h="Thank you, we've received your prescription", ok="We'll get in touch with you shortly.", ok_cat_p="Meanwhile, take a look at the frames we have in our shop.", ok_cat="Frame catalogue"),
+ "ru": dict(ok_h="Спасибо, ваш рецепт получен", ok="Мы свяжемся с вами в ближайшее время.", ok_cat_p="А пока можете посмотреть оправы, которые есть в нашей оптике.", ok_cat="Каталог оправ"),
+}
+for _l in PROMO: PROMO[_l].update(_OK[_l])

@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-18 (6) — forma recepta: potvrda i Telegram (Ana)
+- Posle slanja: «Hvala, vaš recept je primljen. Javićemo vam se uskoro.» + «U međuvremenu pogledajte okvire…» + dugme «Katalog okvira» (4 jezika). ASSET_V → 35
+- Edge `lens-inquiry` v3: «⛔ NE ZVATI» na vrhu poruke; link «Otvori chat» za WhatsApp (wa.me) i Telegram (t.me); broj u obliku +381…; posle poruke bot šalje karticu kontakta (Add to contacts → Viber/WhatsApp)
+
 ## 2026-12-18 (5) — slajder v3: marketinški tekstovi i fotografije salona (Ana)
 - Redosled: akcija sunčanih (ako postoji) → novi okviri → dečiji okviri od X RSD → «Saznajte cenu naočara od kuće» (kartica sa primerom recepta i cenama, link na /cena-stakala/)
 - Kratki naslovi sa cenom/popustom, jedna rečenica ispod; tekstovi u `promo_content.py` (_SL), 4 jezika

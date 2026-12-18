@@ -70,7 +70,7 @@ form.addEventListener('submit', async ev => {
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok) {
       const box = document.getElementById('rxBox');
-      box.innerHTML = `<div class="rok"><h3>${esc(T.ok_h)}</h3><p>${esc(T.ok)}</p></div>`;
+      box.innerHTML = `<div class="rok rx-ok"><h3>${esc(T.ok_h)}</h3><p>${esc(T.ok)}</p><p>${esc(T.ok_cat_p)}</p><a class="btn dark" href="${C.catalog}"><span>${esc(T.ok_cat)} →</span></a></div>`;
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }

@@ -13,7 +13,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "34"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "35"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -978,6 +978,10 @@ RX_CSS = """<style>
 .rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
 #rxForm textarea::placeholder{ color:var(--ink-faint); }
 #rxForm [hidden]{ display:none !important; }
+.rx-ok{ background:var(--bg); padding:32px 28px; border-top:2px solid var(--gold); }
+.rx-ok h3{ font-size:30px; }
+.rx-ok p{ margin-top:10px; color:var(--ink-soft); }
+.rx-ok .btn{ margin-top:22px; }
 .rx-help{ margin-top:24px; border-top:1px solid var(--gold); }
 .rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
 .rx-help-i h3{ font-size:21px; margin-bottom:4px; }
@@ -993,7 +997,8 @@ def rx_script(lang, root, page):
     P = PROMO[lang]
     t = {k: P[k] for k in P if k.startswith(("e_", "ok"))}
     t["plan"] = P["plan"]; t["c_lab"] = P["c_lab"]
-    cfg = {"lang": lang, "fn": SUPA_URL + "/functions/v1/lens-inquiry", "phone": PHONE_DISPLAY, "phoneTel": PHONE_TEL, "t": t, "page": page}
+    cfg = {"lang": lang, "fn": SUPA_URL + "/functions/v1/lens-inquiry", "phone": PHONE_DISPLAY, "phoneTel": PHONE_TEL, "t": t, "page": page,
+           "catalog": "../okviri/"}
     return ("<script>window.RX_CFG=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
             f'<script src="{root}assets/recept.js?v={ASSET_V}"></script>\n'
             "<script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>")
