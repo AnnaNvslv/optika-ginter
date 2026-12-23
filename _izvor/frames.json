@@ -4937,7 +4937,7 @@
   "has_strap": false,
   "id": "8732e04f-3305-4545-aa12-3c4b7ed2f082",
   "is_antivandal": false,
-  "is_sold": false,
+  "is_sold": true,
   "material": "plastika",
   "model": "CKJ 24619 260",
   "new_until": null,
