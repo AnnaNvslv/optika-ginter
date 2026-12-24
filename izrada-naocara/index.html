@@ -19,13 +19,32 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="sr_RS">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=37">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=37">
-<link rel="stylesheet" href="../assets/catalog.css?v=37">
+<link rel="stylesheet" href="../assets/site.css?v=38">
+<link rel="stylesheet" href="../assets/catalog.css?v=38">
 <style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -201,12 +220,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=37#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=37#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=38#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=38#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Meni">
-        <a href="../#about">O nama</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Usluge i cene</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="./" class="active" aria-current="page"><span>Izrada naočara</span><small>okviri, stakla, sopstvena radionica</small></a><a href="../cena-stakala/"><span>Cena stakala</span><small>cena po vašem receptu</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresivna stakla</small></a><a href="../decije-naocare/"><span>Dečije naočare</span><small>okviri i stakla za decu</small></a><a href="../stellest/"><span>Stellest</span><small>kontrola miopije kod dece</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Sunčane sa dioptrijom</span><small>zatamnjena, polarizovana, fotoosetljiva</small></a><a href="../kontaktna-sociva/"><span>Kontaktna sočiva</span><small>porudžbina sočiva</small></a></div></div></div><a href="../okviri/">Okviri</a><a href="../#team">Tim</a><a href="../#faq">Pitanja</a><a href="../#contacts">Kontakt</a>
+        <a href="../#about">O nama</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Usluge i cene</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="./" class="active" aria-current="page"><span>Izrada naočara</span><small>okviri, stakla, sopstvena radionica</small></a><a href="../cena-stakala/"><span>Cena stakala</span><small>cena po vašem receptu</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresivna stakla</small></a><a href="../decije-naocare/"><span>Dečije naočare</span><small>okviri i stakla za decu</small></a><a href="../stellest/"><span>Stellest</span><small>kontrola miopije kod dece</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Sunčane sa dioptrijom</span><small>zatamnjena, polarizovana, fotoosetljiva</small></a><a href="../kontaktna-sociva/"><span>Kontaktna sočiva</span><small>porudžbina sočiva</small></a></div></div></div><a href="../okviri/">Katalog</a><a href="../#team">Tim</a><a href="../#faq">Pitanja</a><a href="../#contacts">Kontakt</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../izrada-naocara/" hreflang="sr" lang="sr" class="active" aria-current="page">SR</a><a href="../hu/izrada-naocara/" hreflang="hu" lang="hu">HU</a><a href="../en/izrada-naocara/" hreflang="en" lang="en">EN</a><a href="../ru/izrada-naocara/" hreflang="ru" lang="ru">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Meni" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Meni</span><span class="bars"></span></button>
@@ -219,7 +238,7 @@
     <ul class="nav-list">
       <li><a href="../#about">O nama</a></li>
       <li><a href="../#services">Usluge i cene</a></li><li class="nav-sub"><a href="./">Izrada naočara<small>okviri, stakla, sopstvena radionica</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Cena stakala<small>cena po vašem receptu</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>progresivna stakla</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Dečije naočare<small>okviri i stakla za decu</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>kontrola miopije kod dece</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Sunčane sa dioptrijom<small>zatamnjena, polarizovana, fotoosetljiva</small></a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Kontaktna sočiva<small>porudžbina sočiva</small></a></li>
-      <li><a href="../okviri/">Okviri</a></li>
+      <li><a href="../okviri/">Katalog</a></li>
       <li><a href="../#team">Tim</a></li>
       <li><a href="../#faq">Pitanja</a></li>
       <li><a href="../#contacts">Kontakt</a></li>
@@ -233,13 +252,13 @@
 </div>
 
 <main>
-<section class="sub-top"><div class="wrap">
+<section class="sub-top st-top"><div class="wrap st-hero"><div>
   <span class="kicker">Usluga</span>
   <h1 class="h-sec">Izrada naočara <em>sa dioptrijom</em></h1>
   <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">Izaberite okvir, dogovorimo stakla — naočare izrađujemo u sopstvenoj radionici u salonu. Donesite recept ili dođite na određivanje dioptrije.</p>
   <div class="st-btns"><a href="tel:+381213832131" class="btn dark"><span>Pozovite nas<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Katalog okvira</span></a></div>
-</div></section>
+</div><div class="st-frame"><img src="../img/p-izrada-1200.webp?v=9" srcset="../img/p-izrada-800.webp?v=9 800w, ../img/p-izrada-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="900" alt="Izrada naočara sa dioptrijom"></div></div></section>
 <section><div class="wrap">
   <span class="kicker">Kako radimo</span><h2 class="h-sec">Od okvira do gotovih naočara — <em>na jednom mestu</em></h2>
   <div class="st-tips"><div class="st-tip"><span class="why-mark"></span><h3>Veliki izbor okvira</h3><p>Optički okviri originalnih brendova — za žene, muškarce i decu. Okvir isprobajte u salonu, pomoći ćemo da izaberete.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Stakla Essilor i Pol Optic</h3><p>Od povoljnih stakala bez slojeva do vrhunskih stakala sa savremenim slojevima i za složenu korekciju — za svaku potrebu i budžet.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Sopstvena radionica</h3><p>Stakla ugrađujemo u okvir u našoj radionici. Kada stakla stignu, izrada traje oko 30 minuta.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Garancija</h3><p>30 dana garancije na ugradnju stakala u okvir. Podešavanje naočara kupljenih kod nas je besplatno.</p></div></div>
@@ -247,7 +266,7 @@
 
 <section class="st-panel"><div class="wrap">
   <span class="kicker">Cene</span><h2 class="h-sec">Koliko košta <em>izrada naočara</em></h2>
-  <div class="why-grid" style="margin-top:48px"><div class="why-item"><span class="why-mark dash"></span><h3>Dioptrijska stakla</h3><p>bez slojeva od 2.000 RSD par<br>sa antirefleksnim slojem od 3.200 RSD par</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Stakla Essilor (Francuska)</h3><p>od 9.200 RSD par<br>garancija 2 godine</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Izrada</h3><p>besplatna uz okvir iz našeg salona</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Rok</h3><p>stakla sa stanja od 1 dana<br>po porudžbini 3–15 radnih dana</p></div></div>
+  <div class="lp"><div class="lp-r"><span>Stakla bez slojeva</span><b>od 2.000 RSD par</b></div><div class="lp-r"><span>Sa antirefleksnim slojem</span><b>od 3.200 RSD par</b></div><div class="lp-r"><span>Cilindar preko 2,00 D</span><b>od 2.400 RSD po staklu</b></div><div class="lp-r"><span>Essilor (Francuska)</span><b>od 9.200 RSD par · garancija 2 godine</b></div><div class="lp-r"><span>Rok</span><b>sa stanja od 1 dana · po porudžbini 3–15 radnih dana</b></div><div class="lp-r"><span>Izrada</span><b>besplatna uz okvir iz našeg salona</b></div></div><p class="lp-note">Stakla sa cilindrom do 2,00 D koštaju isto kao obična.</p>
   <p class="ks-pay-note">Plaćanje: gotovina, kartica, čekovi, na rate.</p>
   <p style="margin-top:20px"><a class="link-gold" href="../progresivne-naocare/">Progresivne naočare Varilux →</a></p>
 </div></section>
@@ -283,24 +302,23 @@
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koliko traje izrada naočara?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Sa staklima sa stanja naočare su gotove od 1 dana. Stakla po porudžbini stižu od dobavljača za 3 do 15 radnih dana. Sama izrada u našoj radionici traje oko 30 minuta.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Kako da saznam cenu stakala za moj recept?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Upišite podatke iz recepta u formu na ovoj stranici — poslaćemo vam cene stakala i rok izrade na način koji vam odgovara.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koja stakla koristite?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Radimo sa staklima Essilor (uključujući Varilux i Stellest) i Pol Optic.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Šta pokriva garancija?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">30 dana garancije na ugradnju stakala u okvir. Podešavanje i sitne popravke naočara kupljenih kod nas su besplatni.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Kako se plaća?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Gotovinom, karticom, čekovima ili na rate.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Šta pokriva garancija?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">30 dana garancije na ugradnju stakala u okvir. Podešavanje i sitne popravke naočara kupljenih kod nas su besplatni.</div></div></div></div>
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Izrada naočara sa dioptrijom", "description": "Izrada naočara po receptu: veliki izbor okvira, stakla Essilor i Pol Optic od 2.000 RSD par, sopstvena radionica. Gotovo od 1 dana. Trg Republike 25, Novi Sad.", "url": "https://optikaginter.rs/izrada-naocara/", "areaServed": "Novi Sad", "provider": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/", "telephone": "+381213832131", "address": {"@type": "PostalAddress", "streetAddress": "Trg Republike 25", "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Koliko traje izrada naočara?", "acceptedAnswer": {"@type": "Answer", "text": "Sa staklima sa stanja naočare su gotove od 1 dana. Stakla po porudžbini stižu od dobavljača za 3 do 15 radnih dana. Sama izrada u našoj radionici traje oko 30 minuta."}}, {"@type": "Question", "name": "Kako da saznam cenu stakala za moj recept?", "acceptedAnswer": {"@type": "Answer", "text": "Upišite podatke iz recepta u formu na ovoj stranici — poslaćemo vam cene stakala i rok izrade na način koji vam odgovara."}}, {"@type": "Question", "name": "Koja stakla koristite?", "acceptedAnswer": {"@type": "Answer", "text": "Radimo sa staklima Essilor (uključujući Varilux i Stellest) i Pol Optic."}}, {"@type": "Question", "name": "Šta pokriva garancija?", "acceptedAnswer": {"@type": "Answer", "text": "30 dana garancije na ugradnju stakala u okvir. Podešavanje i sitne popravke naočara kupljenih kod nas su besplatni."}}, {"@type": "Question", "name": "Kako se plaća?", "acceptedAnswer": {"@type": "Answer", "text": "Gotovinom, karticom, čekovima ili na rate."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Koliko traje izrada naočara?", "acceptedAnswer": {"@type": "Answer", "text": "Sa staklima sa stanja naočare su gotove od 1 dana. Stakla po porudžbini stižu od dobavljača za 3 do 15 radnih dana. Sama izrada u našoj radionici traje oko 30 minuta."}}, {"@type": "Question", "name": "Kako da saznam cenu stakala za moj recept?", "acceptedAnswer": {"@type": "Answer", "text": "Upišite podatke iz recepta u formu na ovoj stranici — poslaćemo vam cene stakala i rok izrade na način koji vam odgovara."}}, {"@type": "Question", "name": "Koja stakla koristite?", "acceptedAnswer": {"@type": "Answer", "text": "Radimo sa staklima Essilor (uključujući Varilux i Stellest) i Pol Optic."}}, {"@type": "Question", "name": "Šta pokriva garancija?", "acceptedAnswer": {"@type": "Answer", "text": "30 dana garancije na ugradnju stakala u okvir. Podešavanje i sitne popravke naočara kupljenih kod nas su besplatni."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://optikaginter.rs/"}, {"@type": "ListItem", "position": 2, "name": "Izrada naočara", "item": "https://optikaginter.rs/izrada-naocara/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=37#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=38#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigacija</span>
         <ul>
           <li><a href="../#about">O nama</a></li>
           <li><a href="../#services">Usluge i cene</a></li>
-          <li><a href="../okviri/">Okviri</a></li>
+          <li><a href="../okviri/">Katalog</a></li>
           <li><a href="./">Izrada naočara</a></li>
           <li><a href="../cena-stakala/">Cena stakala</a></li>
           <li><a href="../decije-naocare/">Dečije naočare</a></li>
@@ -348,7 +366,7 @@ document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',(
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') setNav(false); });
 </script>
 <script>window.RX_CFG={"lang": "sr", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Hvala, vaš recept je primljen", "ok": "Javićemo vam se uskoro.", "e_sph": "Upišite sferu bar za jedno oko.", "e_ax": "Osa je broj od 0 do 180.", "e_name": "Upišite ime.", "e_email": "Upišite ispravan e-mail.", "e_phone": "Upišite ispravan broj telefona.", "e_consent": "Potvrdite saglasnost za obradu podataka.", "e_rate": "Previše upita za kratko vreme. Pokušajte kasnije ili nas pozovite.", "e_server": "Greška pri slanju. Pozovite nas: ", "e_contact": "Upišite kontakt za odgovor.", "ok_cat_p": "U međuvremenu pogledajte okvire koje imamo u salonu.", "ok_cat": "Katalog okvira", "plan": "0 (plan)", "c_lab": {"email": "E-mail", "viber": "Broj za Viber", "telegram": "Telegram: @korisničko ime ili broj", "whatsapp": "Broj za WhatsApp", "poziv": "Broj telefona"}}, "page": "izrada-naocara", "catalog": "../okviri/"};</script>
-<script src="../assets/recept.js?v=37"></script>
+<script src="../assets/recept.js?v=38"></script>
 <script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>
 <script>
 document.querySelectorAll('.accordion').forEach(acc=>{

@@ -19,12 +19,31 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-varilux.jpg?v=9">
 <meta property="og:locale" content="sr_RS">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=37">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=37">
+<link rel="stylesheet" href="../assets/site.css?v=38">
 <style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -102,12 +121,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=37#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=37#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=38#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=38#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Meni">
-        <a href="../#about">O nama</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Usluge i cene</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Izrada naočara</span><small>okviri, stakla, sopstvena radionica</small></a><a href="../cena-stakala/"><span>Cena stakala</span><small>cena po vašem receptu</small></a><a href="./" class="active" aria-current="page"><span>Varilux</span><small>progresivna stakla</small></a><a href="../decije-naocare/"><span>Dečije naočare</span><small>okviri i stakla za decu</small></a><a href="../stellest/"><span>Stellest</span><small>kontrola miopije kod dece</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Sunčane sa dioptrijom</span><small>zatamnjena, polarizovana, fotoosetljiva</small></a><a href="../kontaktna-sociva/"><span>Kontaktna sočiva</span><small>porudžbina sočiva</small></a></div></div></div><a href="../okviri/">Okviri</a><a href="../#team">Tim</a><a href="../#faq">Pitanja</a><a href="../#contacts">Kontakt</a>
+        <a href="../#about">O nama</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Usluge i cene</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Izrada naočara</span><small>okviri, stakla, sopstvena radionica</small></a><a href="../cena-stakala/"><span>Cena stakala</span><small>cena po vašem receptu</small></a><a href="./" class="active" aria-current="page"><span>Varilux</span><small>progresivna stakla</small></a><a href="../decije-naocare/"><span>Dečije naočare</span><small>okviri i stakla za decu</small></a><a href="../stellest/"><span>Stellest</span><small>kontrola miopije kod dece</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Sunčane sa dioptrijom</span><small>zatamnjena, polarizovana, fotoosetljiva</small></a><a href="../kontaktna-sociva/"><span>Kontaktna sočiva</span><small>porudžbina sočiva</small></a></div></div></div><a href="../okviri/">Katalog</a><a href="../#team">Tim</a><a href="../#faq">Pitanja</a><a href="../#contacts">Kontakt</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../progresivne-naocare/" hreflang="sr" lang="sr" class="active" aria-current="page">SR</a><a href="../hu/progresivne-naocare/" hreflang="hu" lang="hu">HU</a><a href="../en/progresivne-naocare/" hreflang="en" lang="en">EN</a><a href="../ru/progresivne-naocare/" hreflang="ru" lang="ru">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Meni" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Meni</span><span class="bars"></span></button>
@@ -120,7 +139,7 @@
     <ul class="nav-list">
       <li><a href="../#about">O nama</a></li>
       <li><a href="../#services">Usluge i cene</a></li><li class="nav-sub"><a href="../izrada-naocara/">Izrada naočara<small>okviri, stakla, sopstvena radionica</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Cena stakala<small>cena po vašem receptu</small></a></li><li class="nav-sub"><a href="./">Varilux<small>progresivna stakla</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Dečije naočare<small>okviri i stakla za decu</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>kontrola miopije kod dece</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Sunčane sa dioptrijom<small>zatamnjena, polarizovana, fotoosetljiva</small></a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Kontaktna sočiva<small>porudžbina sočiva</small></a></li>
-      <li><a href="../okviri/">Okviri</a></li>
+      <li><a href="../okviri/">Katalog</a></li>
       <li><a href="../#team">Tim</a></li>
       <li><a href="../#faq">Pitanja</a></li>
       <li><a href="../#contacts">Kontakt</a></li>
@@ -143,18 +162,14 @@
     <span class="st-badge">Garancija prilagođavanja 60 dana</span>
     <div class="st-btns"><a href="tel:+381213832131" class="btn dark"><span>Zakažite termin<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Izaberite okvir</span></a></div>
   </div>
-  <div class="st-frame"><img src="../img/varilux-hero-1200.webp?v=9" srcset="../img/varilux-hero-800.webp?v=9 800w, ../img/varilux-hero-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="630" alt="Muškarac sa Varilux progresivnim naočarama i sunčanim naočarama"></div>
+  <div class="st-frame"><img src="../img/p-vx-1200.webp?v=9" srcset="../img/p-vx-800.webp?v=9 800w, ../img/p-vx-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="900" alt="Muškarac sa Varilux progresivnim naočarama i sunčanim naočarama"></div>
 </div></section>
 <section class="st-panel"><div class="wrap st-stat">
   <div class="st-text">
     <h2 class="h-sec">Kada su potrebna <em>progresivna</em> stakla</h2>
     <p>Posle 40. godine oko postepeno gubi sposobnost da izoštri sliku na blizinu — to je prezbiopija, prirodna promena koja se dešava svima. Telefon se drži sve dalje, slova postaju sitnija, a uz naočare za daljinu potrebne su i naočare za čitanje.</p><p>Progresivno staklo spaja sve u jedno (zato se zovu i multifokalna): gornji deo je za daljinu, sredina za računar i razgovor, donji deo za čitanje. Prelaz je postepen i nevidljiv — nema linije kao kod bifokalnih stakala, pa spolja izgledaju kao obične naočare.</p>
   </div>
-  <div class="st-frame"><img src="../img/varilux-reading-900.webp?v=9" srcset="../img/varilux-reading-600.webp?v=9 600w, ../img/varilux-reading-900.webp?v=9 900w" sizes="(min-width:960px) 45vw, 100vw" width="900" height="900" alt="Muškarac sa Varilux naočarama čita dokument za laptopom" loading="lazy"></div>
-</div></section>
-<section class="why"><div class="wrap">
-  <div class="sec-head"><span class="kicker">Kako deluje</span><h2 class="h-sec">Tri zone u <em>jednom staklu</em></h2></div>
-  <div class="why-grid" style="margin-top:48px"><div class="why-item"><span class="why-mark dash"></span><h3>Daljina</h3><p>Gornji deo stakla: vožnja, ulica, televizor.</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Srednja daljina</h3><p>Sredina: računar, kuhinja, razgovor za stolom.</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Blizina</h3><p>Donji deo: telefon, knjiga, sitna slova.</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Bez linije</h3><p>Postepen prelaz između zona, spolja izgleda kao obično staklo.</p></div></div>
+  <div class="lz" aria-hidden="true"><div class="lz-lens"><div class="lz-z lz-0"><b>Daljina</b><span>vožnja, ulica, televizor.</span></div><div class="lz-z lz-1"><b>Srednja daljina</b><span>računar, kuhinja, razgovor za stolom.</span></div><div class="lz-z lz-2"><b>Blizina</b><span>telefon, knjiga, sitna slova.</span></div></div></div>
 </div></section>
 <section id="cena"><div class="wrap">
   <span class="kicker">Varilux linije</span><h2 class="h-sec">Koje staklo <em>izabrati</em></h2>
@@ -175,25 +190,13 @@
   <ul class="st-list" style="max-width:900px"><li><b>Određivanje dioptrije</b>Određujemo dioptriju za daljinu i blizinu u optici, besplatno. Možete doneti i recept oftalmologa.</li><li><b>Izbor okvira</b>Za progresivna stakla okvir mora biti dovoljno visok (najmanje 14–17 mm od zenice do donje ivice, zavisno od stakla). Pomažemo da izaberete okvir u kom će sve zone biti iskorišćene.</li><li><b>Precizna merenja</b>Merimo razmak zenica i visinu za svako oko posebno. Kod progresivnih stakala svaki milimetar je važan za udoban vid.</li><li><b>Izrada</b>Rok isporuke Varilux stakala je 10 do 14 radnih dana.</li><li><b>Podešavanje i privikavanje</b>Prilikom preuzimanja podešavamo okvir na licu i objašnjavamo kako da gledate kroz zone. Ako nešto smeta — dođite, proverićemo.</li></ul>
   <div class="st-video st-frame"><video controls preload="none" playsinline poster="../img/varilux-poster.webp?v=9" width="1280" height="720" title="Varilux — video"><source src="../img/varilux-video.mp4" type="video/mp4"></video></div>
 </div></section>
-<section><div class="wrap">
-  <span class="kicker">Garancija</span><h2 class="h-sec">Sigurni uz <em>Essilor garanciju</em></h2>
-  <div class="st-tips vx-3"><div class="st-tip"><span class="why-mark"></span><h3>Prilagođavanje 60 dana</h3><p>Ako se ne naviknete na Varilux progresivna stakla u roku od 60 dana, Essilor ih menja za dva para monofokalnih stakala (za daljinu i za blizinu) od istog materijala, dioptrije i sloja.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Essilor Premium garancija 2 godine</h3><p>Ako se stakla na bilo koji način oštete u roku od 2 godine (ogrebotine, pucanje, lom), dobijate nov par istih stakala sa 75% popusta. Uključena u cenu.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Garancija kvaliteta</h3><p>Essilor garantuje autentičnost stakala i daje garanciju na greške u materijalu i sloju: 2 godine, a za Crizal slojeve 3 godine, uz račun.</p></div></div>
-</div></section>
-<section class="st-panel"><div class="wrap">
-  <span class="kicker">Saveti</span><h2 class="h-sec">Kako se <em>brže</em> naviknuti</h2>
-  <div class="st-tips"><div class="st-tip"><span class="why-mark"></span><h3>Nosite ih ceo dan</h3><p>Stavite naočare ujutru i nosite ih stalno. Mozak se najbrže navikne kada ne menjate naočare.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Okrećite glavu</h3><p>Za pogled u stranu okrenite glavu, a ne samo oči — tako gledate kroz najjasniji deo stakla.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Brada za blizinu</h3><p>Za čitanje spustite pogled, a ne glavu. Za računar blago podignite bradu dok slika ne postane oštra.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Stepenice polako</h3><p>Prvih dana na stepenicama blago spustite glavu i gledajte kroz gornji deo stakla.</p></div></div>
-</div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">Česta pitanja</span><h2 class="h-sec">Pitanja o <em>progresivnim</em> naočarama</h2>
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Šta su progresivne naočare?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Progresivne (multifokalne) naočare imaju stakla sa tri zone: gornji deo za daljinu, srednji za računar i donji za čitanje. Prelaz je postepen i bez vidljive linije, pa jedne naočare zamenjuju naočare za daljinu i za čitanje.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koliko traje navikavanje na progresivna stakla?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Većini ljudi je potrebno nekoliko dana do dve nedelje. Varilux stakla su dizajnirana za brzo prilagođavanje, a ako se ne naviknete za 60 dana, važi garancija prilagođavanja.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koliko koštaju Varilux progresivna stakla?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Preporučene cene Essilor po staklu (Orma 1.5, Crizal Easy PRO / Rock): Varilux Liberty 3.0 od 12.500 RSD, Comfort Max od 22.300 RSD, Physio extensee od 35.700 RSD, XR series od 41.700 RSD. Tačna cena zavisi od dioptrije, materijala i sloja. Okvir se plaća posebno.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koja je razlika između Comfort Max i Physio extensee?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Comfort Max je udobno svestrano staklo sa širokom zonom za čitanje i brzim prilagođavanjem. Physio extensee daje veću oštrinu i kontrast, posebno pri slabom svetlu i za sitna slova. Najčešće preporučujemo jedno od ova dva.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Da li mi treba recept?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Ne mora. Dioptriju za daljinu i blizinu određujemo u optici besplatno. Ako imate recept oftalmologa, donesite ga.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Mogu li da koristim svoj okvir?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Da, ako je dovoljno visok za progresivna stakla. Proverićemo okvir u optici. Ugradnja u vaš okvir: 500 RSD (okvir klijenta preuzimamo bez garancije).</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koliko se čeka na naočare?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Rok isporuke Varilux stakala je 10 do 14 radnih dana.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Mogu li progresivna stakla biti i za sunce?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Da — kao fotoosetljiva Transitions stakla koja se zatamne na suncu, ili kao zatamnjena i polarizovana Xperio stakla.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Šta ako se ne naviknem?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Važi Varilux garancija prilagođavanja: u roku od 60 dana stakla se menjaju za dva para monofokalnih (za daljinu i blizinu), bez doplate.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Da li mi treba recept?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Ne mora. Dioptriju za daljinu i blizinu određujemo u optici besplatno. Ako imate recept oftalmologa, donesite ga.</div></div></div></div>
 </div></section>
 <section class="st-cta"><div class="wrap">
   <h2 class="h-sec">Zakažite <em>termin</em></h2><p>Pozovite nas ili svratite u optiku na Trgu Republike 25 — odredićemo dioptriju, pomoći da izaberete okvir i preporučiti Varilux staklo za vaš način života.</p>
@@ -204,20 +207,20 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Varilux Physio extensee", "brand": {"@type": "Brand", "name": "Varilux"}, "description": "Vid bez napora i u najzahtevnijim situacijama. Oštriji vid i bolji kontrast pri svakom osvetljenju, jasna sitna slova na blizinu, kvalitetan binokularni vid. Za one kojima je važna maksimalna oštrina.", "url": "https://optikaginter.rs/progresivne-naocare/", "image": "https://optikaginter.rs/img/og-varilux.jpg?v=9", "offers": {"@type": "Offer", "price": "35700", "priceCurrency": "RSD", "url": "https://optikaginter.rs/progresivne-naocare/", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Varilux Liberty 3.0", "brand": {"@type": "Brand", "name": "Varilux"}, "description": "Proverena Varilux kvaliteta po pristupačnoj ceni. Dobar izbor za prve progresivne naočare kada je budžet presudan.", "url": "https://optikaginter.rs/progresivne-naocare/", "image": "https://optikaginter.rs/img/og-varilux.jpg?v=9", "offers": {"@type": "Offer", "price": "12500", "priceCurrency": "RSD", "url": "https://optikaginter.rs/progresivne-naocare/", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Varilux XR series", "brand": {"@type": "Brand", "name": "Varilux"}, "description": "Najnaprednija Varilux linija (XR design, XR track, XR pro), prilagođena individualnom načinu gledanja korisnika.", "url": "https://optikaginter.rs/progresivne-naocare/", "image": "https://optikaginter.rs/img/og-varilux.jpg?v=9", "offers": {"@type": "Offer", "price": "41700", "priceCurrency": "RSD", "url": "https://optikaginter.rs/progresivne-naocare/", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Šta su progresivne naočare?", "acceptedAnswer": {"@type": "Answer", "text": "Progresivne (multifokalne) naočare imaju stakla sa tri zone: gornji deo za daljinu, srednji za računar i donji za čitanje. Prelaz je postepen i bez vidljive linije, pa jedne naočare zamenjuju naočare za daljinu i za čitanje."}}, {"@type": "Question", "name": "Koliko traje navikavanje na progresivna stakla?", "acceptedAnswer": {"@type": "Answer", "text": "Većini ljudi je potrebno nekoliko dana do dve nedelje. Varilux stakla su dizajnirana za brzo prilagođavanje, a ako se ne naviknete za 60 dana, važi garancija prilagođavanja."}}, {"@type": "Question", "name": "Koliko koštaju Varilux progresivna stakla?", "acceptedAnswer": {"@type": "Answer", "text": "Preporučene cene Essilor po staklu (Orma 1.5, Crizal Easy PRO / Rock): Varilux Liberty 3.0 od 12.500 RSD, Comfort Max od 22.300 RSD, Physio extensee od 35.700 RSD, XR series od 41.700 RSD. Tačna cena zavisi od dioptrije, materijala i sloja. Okvir se plaća posebno."}}, {"@type": "Question", "name": "Koja je razlika između Comfort Max i Physio extensee?", "acceptedAnswer": {"@type": "Answer", "text": "Comfort Max je udobno svestrano staklo sa širokom zonom za čitanje i brzim prilagođavanjem. Physio extensee daje veću oštrinu i kontrast, posebno pri slabom svetlu i za sitna slova. Najčešće preporučujemo jedno od ova dva."}}, {"@type": "Question", "name": "Da li mi treba recept?", "acceptedAnswer": {"@type": "Answer", "text": "Ne mora. Dioptriju za daljinu i blizinu određujemo u optici besplatno. Ako imate recept oftalmologa, donesite ga."}}, {"@type": "Question", "name": "Mogu li da koristim svoj okvir?", "acceptedAnswer": {"@type": "Answer", "text": "Da, ako je dovoljno visok za progresivna stakla. Proverićemo okvir u optici. Ugradnja u vaš okvir: 500 RSD (okvir klijenta preuzimamo bez garancije)."}}, {"@type": "Question", "name": "Koliko se čeka na naočare?", "acceptedAnswer": {"@type": "Answer", "text": "Rok isporuke Varilux stakala je 10 do 14 radnih dana."}}, {"@type": "Question", "name": "Mogu li progresivna stakla biti i za sunce?", "acceptedAnswer": {"@type": "Answer", "text": "Da — kao fotoosetljiva Transitions stakla koja se zatamne na suncu, ili kao zatamnjena i polarizovana Xperio stakla."}}, {"@type": "Question", "name": "Šta ako se ne naviknem?", "acceptedAnswer": {"@type": "Answer", "text": "Važi Varilux garancija prilagođavanja: u roku od 60 dana stakla se menjaju za dva para monofokalnih (za daljinu i blizinu), bez doplate."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Šta su progresivne naočare?", "acceptedAnswer": {"@type": "Answer", "text": "Progresivne (multifokalne) naočare imaju stakla sa tri zone: gornji deo za daljinu, srednji za računar i donji za čitanje. Prelaz je postepen i bez vidljive linije, pa jedne naočare zamenjuju naočare za daljinu i za čitanje."}}, {"@type": "Question", "name": "Koliko traje navikavanje na progresivna stakla?", "acceptedAnswer": {"@type": "Answer", "text": "Većini ljudi je potrebno nekoliko dana do dve nedelje. Varilux stakla su dizajnirana za brzo prilagođavanje, a ako se ne naviknete za 60 dana, važi garancija prilagođavanja."}}, {"@type": "Question", "name": "Koliko koštaju Varilux progresivna stakla?", "acceptedAnswer": {"@type": "Answer", "text": "Preporučene cene Essilor po staklu (Orma 1.5, Crizal Easy PRO / Rock): Varilux Liberty 3.0 od 12.500 RSD, Comfort Max od 22.300 RSD, Physio extensee od 35.700 RSD, XR series od 41.700 RSD. Tačna cena zavisi od dioptrije, materijala i sloja. Okvir se plaća posebno."}}, {"@type": "Question", "name": "Koja je razlika između Comfort Max i Physio extensee?", "acceptedAnswer": {"@type": "Answer", "text": "Comfort Max je udobno svestrano staklo sa širokom zonom za čitanje i brzim prilagođavanjem. Physio extensee daje veću oštrinu i kontrast, posebno pri slabom svetlu i za sitna slova. Najčešće preporučujemo jedno od ova dva."}}, {"@type": "Question", "name": "Da li mi treba recept?", "acceptedAnswer": {"@type": "Answer", "text": "Ne mora. Dioptriju za daljinu i blizinu određujemo u optici besplatno. Ako imate recept oftalmologa, donesite ga."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://optikaginter.rs/"}, {"@type": "ListItem", "position": 2, "name": "Varilux", "item": "https://optikaginter.rs/progresivne-naocare/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=37#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=38#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigacija</span>
         <ul>
           <li><a href="../#about">O nama</a></li>
           <li><a href="../#services">Usluge i cene</a></li>
-          <li><a href="../okviri/">Okviri</a></li>
+          <li><a href="../okviri/">Katalog</a></li>
           <li><a href="../izrada-naocara/">Izrada naočara</a></li>
           <li><a href="../cena-stakala/">Cena stakala</a></li>
           <li><a href="../decije-naocare/">Dečije naočare</a></li>

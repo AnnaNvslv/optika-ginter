@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-24 — nacrt prenet na glavni sajt (Ana odobrila)
+- Pojednostavljen sajt (grana `nacrt`) spojen u main, 4 jezika: početna 6 blokova (uklonjena fotografija sa citatom «Radimo da biste dobro videli»), kartice usluga, brendovi u jednom redu, kraći FAQ, bez natpisa velikim slovima iznad naslova, «Katalog» u meniju, jedinstvena tabela cena stakala (`draft_content.py`), fotografije Essilor i salona na stranicama usluga, Varilux/Stellest kraći
+- `/nacrt/` obrisan. Clarity i traka kolačića ostaju. ASSET_V → 38
+
 ## 2026-12-18 (10) — pristanak na kolačiće (Ana)
 - Clarity se učitava tek posle «Prihvatam» na traci kolačića (4 jezika, crno/zlatno, dugmad iste veličine); izbor u localStorage `ginter_kolacici` (da/ne); `?kolacici` briše izbor i ponovo pokazuje traku. Cloudflare Web Analytics (bez kolačića) radi kao ranije
 - Privatnost: Clarity samo uz pristanak + link «podešavanja kolačića» (4 jezika)

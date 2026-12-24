@@ -19,13 +19,32 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="hu_HU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=37">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=37">
-<link rel="stylesheet" href="../../assets/catalog.css?v=37">
+<link rel="stylesheet" href="../../assets/site.css?v=38">
+<link rel="stylesheet" href="../../assets/catalog.css?v=38">
 <style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -170,12 +189,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=37#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=37#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=38#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=38#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Menü">
-        <a href="../#about">Rólunk</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Szolgáltatások és árak</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Szemüvegkészítés</span><small>keretek, lencsék, saját műhely</small></a><a href="../cena-stakala/"><span>Lencseár</span><small>ár az Ön receptje alapján</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresszív lencsék</small></a><a href="../decije-naocare/"><span>Gyerekszemüveg</span><small>keretek és lencsék gyerekeknek</small></a><a href="../stellest/"><span>Stellest</span><small>myopia-kontroll gyerekeknek</small></a><a href="./" class="active" aria-current="page"><span>Dioptriás napszemüveg</span><small>színezett, polarizált, fotokróm</small></a><a href="../kontaktna-sociva/"><span>Kontaktlencsék</span><small>lencserendelés</small></a></div></div></div><a href="../okviri/">Keretek</a><a href="../#team">Csapat</a><a href="../#faq">Kérdések</a><a href="../#contacts">Kapcsolat</a>
+        <a href="../#about">Rólunk</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Szolgáltatások és árak</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Szemüvegkészítés</span><small>keretek, lencsék, saját műhely</small></a><a href="../cena-stakala/"><span>Lencseár</span><small>ár az Ön receptje alapján</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresszív lencsék</small></a><a href="../decije-naocare/"><span>Gyerekszemüveg</span><small>keretek és lencsék gyerekeknek</small></a><a href="../stellest/"><span>Stellest</span><small>myopia-kontroll gyerekeknek</small></a><a href="./" class="active" aria-current="page"><span>Dioptriás napszemüveg</span><small>színezett, polarizált, fotokróm</small></a><a href="../kontaktna-sociva/"><span>Kontaktlencsék</span><small>lencserendelés</small></a></div></div></div><a href="../okviri/">Katalógus</a><a href="../#team">Csapat</a><a href="../#faq">Kérdések</a><a href="../#contacts">Kapcsolat</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../../suncane-naocare-sa-dioptrijom/" hreflang="sr" lang="sr">SR</a><a href="../../hu/suncane-naocare-sa-dioptrijom/" hreflang="hu" lang="hu" class="active" aria-current="page">HU</a><a href="../../en/suncane-naocare-sa-dioptrijom/" hreflang="en" lang="en">EN</a><a href="../../ru/suncane-naocare-sa-dioptrijom/" hreflang="ru" lang="ru">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Menü</span><span class="bars"></span></button>
@@ -188,7 +207,7 @@
     <ul class="nav-list">
       <li><a href="../#about">Rólunk</a></li>
       <li><a href="../#services">Szolgáltatások és árak</a></li><li class="nav-sub"><a href="../izrada-naocara/">Szemüvegkészítés<small>keretek, lencsék, saját műhely</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Lencseár<small>ár az Ön receptje alapján</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>progresszív lencsék</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Gyerekszemüveg<small>keretek és lencsék gyerekeknek</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>myopia-kontroll gyerekeknek</small></a></li><li class="nav-sub"><a href="./">Dioptriás napszemüveg<small>színezett, polarizált, fotokróm</small></a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Kontaktlencsék<small>lencserendelés</small></a></li>
-      <li><a href="../okviri/">Keretek</a></li>
+      <li><a href="../okviri/">Katalógus</a></li>
       <li><a href="../#team">Csapat</a></li>
       <li><a href="../#faq">Kérdések</a></li>
       <li><a href="../#contacts">Kapcsolat</a></li>
@@ -202,13 +221,13 @@
 </div>
 
 <main>
-<section class="sub-top"><div class="wrap">
+<section class="sub-top st-top"><div class="wrap st-hero"><div>
   <span class="kicker">Napra</span>
   <h1 class="h-sec">Napszemüveg <em>dioptriával</em></h1>
   <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">Éles látás és napvédelem egy szemüvegben, vezetéshez, tengerhez, síeléshez és minden naphoz. Napszemüveglencséket az Ön dioptriájára készítünk, egyfókuszút és progresszívet is.</p>
   <div class="st-btns"><a href="tel:+381213832131" class="btn dark"><span>Hívjon minket<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Keretek a katalógusban</span></a></div>
-</div></section>
+</div><div class="st-frame"><img src="../../img/p-sun-1200.webp?v=9" srcset="../../img/p-sun-800.webp?v=9 800w, ../../img/p-sun-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="900" alt="Napszemüveg dioptriával"></div></div></section>
 <section><div class="wrap">
   <span class="kicker">Lencsetípusok</span><h2 class="h-sec">Melyik lencsét <em>válassza</em></h2>
   <div class="st-tips"><div class="st-tip"><span class="why-mark"></span><h3>Színezett lencsék</h3><p>Klasszikus dioptriás napszemüveglencsék több színben és sötétítési fokozatban.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Polarizált lencsék</h3><p>Az Essilor Xperio polarizált lencsék eltüntetik a vízről, útról és hóról visszaverődő fényt. Kiváló választás vezetőknek és a tengerhez.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Fotokróm lencsék</h3><p>A Transitions lencsék beltérben világosak, a napon besötétednek. Egy szemüveg kettő helyett.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Progresszív napszemüveg</h3><p>A Varilux progresszív lencsék napszemüvegként is készülnek: távol, középtávol és közel, napvédelemmel.</p></div></div>
@@ -226,25 +245,23 @@
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Vezethetek dioptriás napszemüvegben?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Igen. Vezetéshez polarizált lencsét ajánlunk, mert eltünteti az útról visszaverődő fényt. A legsötétebb lencsék (4. kategória) vezetéshez nem engedélyezettek.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Melyik a jobb: polarizált vagy fotokróm?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A polarizált lencse mindig sötét és eltünteti a tükröződést, ideális vezetéshez, tengerhez, hóhoz. A fotokróm beltérben világos, kint besötétedik, kényelmes, ha nem akar szemüveget cserélni. Autóban a standard fotokróm lencsék kevésbé sötétednek, mert a szélvédő kiszűri az UV-sugarakat.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Beépíthetők dioptriás lencsék a saját napszemüvegkeretembe?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Gyakran igen, ha a keret formája és íve megengedi. Az üzletben megnézzük. A beépítés saját keretbe 500 RSD (az ügyfél keretére nincs garancia).</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Véd-e a sötétítés az UV-sugárzás ellen?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A sötétítés önmagában nem jelent UV-védelmet. A kiválasztott lencse pontos védelmi szintjét megmondjuk.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Lehet a progresszív szemüveg napszemüveg is?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Igen, a Varilux progresszív lencsék fotokróm Transitions és Xperio napszemüveglencseként is készülnek.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Mennyi ideig tart az elkészítés?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A dioptriás nap- és fotokróm lencsék rendelésre készülnek. A pontos határidőt az üzletben mondjuk meg.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Véd-e a sötétítés az UV-sugárzás ellen?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A sötétítés önmagában nem jelent UV-védelmet. A kiválasztott lencse pontos védelmi szintjét megmondjuk.</div></div></div></div>
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Napszemüveg dioptriával", "description": "Színezett, polarizált és fotokróm lencsék az Ön dioptriájával, progresszív is. Ingyenes dioptria-meghatározás. Trg Republike 25, Újvidék.", "url": "https://optikaginter.rs/hu/suncane-naocare-sa-dioptrijom/", "areaServed": "Novi Sad", "provider": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/", "telephone": "+381213832131", "address": {"@type": "PostalAddress", "streetAddress": "Trg Republike 25", "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vezethetek dioptriás napszemüvegben?", "acceptedAnswer": {"@type": "Answer", "text": "Igen. Vezetéshez polarizált lencsét ajánlunk, mert eltünteti az útról visszaverődő fényt. A legsötétebb lencsék (4. kategória) vezetéshez nem engedélyezettek."}}, {"@type": "Question", "name": "Melyik a jobb: polarizált vagy fotokróm?", "acceptedAnswer": {"@type": "Answer", "text": "A polarizált lencse mindig sötét és eltünteti a tükröződést, ideális vezetéshez, tengerhez, hóhoz. A fotokróm beltérben világos, kint besötétedik, kényelmes, ha nem akar szemüveget cserélni. Autóban a standard fotokróm lencsék kevésbé sötétednek, mert a szélvédő kiszűri az UV-sugarakat."}}, {"@type": "Question", "name": "Beépíthetők dioptriás lencsék a saját napszemüvegkeretembe?", "acceptedAnswer": {"@type": "Answer", "text": "Gyakran igen, ha a keret formája és íve megengedi. Az üzletben megnézzük. A beépítés saját keretbe 500 RSD (az ügyfél keretére nincs garancia)."}}, {"@type": "Question", "name": "Véd-e a sötétítés az UV-sugárzás ellen?", "acceptedAnswer": {"@type": "Answer", "text": "A sötétítés önmagában nem jelent UV-védelmet. A kiválasztott lencse pontos védelmi szintjét megmondjuk."}}, {"@type": "Question", "name": "Lehet a progresszív szemüveg napszemüveg is?", "acceptedAnswer": {"@type": "Answer", "text": "Igen, a Varilux progresszív lencsék fotokróm Transitions és Xperio napszemüveglencseként is készülnek."}}, {"@type": "Question", "name": "Mennyi ideig tart az elkészítés?", "acceptedAnswer": {"@type": "Answer", "text": "A dioptriás nap- és fotokróm lencsék rendelésre készülnek. A pontos határidőt az üzletben mondjuk meg."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vezethetek dioptriás napszemüvegben?", "acceptedAnswer": {"@type": "Answer", "text": "Igen. Vezetéshez polarizált lencsét ajánlunk, mert eltünteti az útról visszaverődő fényt. A legsötétebb lencsék (4. kategória) vezetéshez nem engedélyezettek."}}, {"@type": "Question", "name": "Melyik a jobb: polarizált vagy fotokróm?", "acceptedAnswer": {"@type": "Answer", "text": "A polarizált lencse mindig sötét és eltünteti a tükröződést, ideális vezetéshez, tengerhez, hóhoz. A fotokróm beltérben világos, kint besötétedik, kényelmes, ha nem akar szemüveget cserélni. Autóban a standard fotokróm lencsék kevésbé sötétednek, mert a szélvédő kiszűri az UV-sugarakat."}}, {"@type": "Question", "name": "Beépíthetők dioptriás lencsék a saját napszemüvegkeretembe?", "acceptedAnswer": {"@type": "Answer", "text": "Gyakran igen, ha a keret formája és íve megengedi. Az üzletben megnézzük. A beépítés saját keretbe 500 RSD (az ügyfél keretére nincs garancia)."}}, {"@type": "Question", "name": "Véd-e a sötétítés az UV-sugárzás ellen?", "acceptedAnswer": {"@type": "Answer", "text": "A sötétítés önmagában nem jelent UV-védelmet. A kiválasztott lencse pontos védelmi szintjét megmondjuk."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Főoldal", "item": "https://optikaginter.rs/hu/"}, {"@type": "ListItem", "position": 2, "name": "Dioptriás napszemüveg", "item": "https://optikaginter.rs/hu/suncane-naocare-sa-dioptrijom/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=37#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=38#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigáció</span>
         <ul>
           <li><a href="../#about">Rólunk</a></li>
           <li><a href="../#services">Szolgáltatások és árak</a></li>
-          <li><a href="../okviri/">Keretek</a></li>
+          <li><a href="../okviri/">Katalógus</a></li>
           <li><a href="../izrada-naocara/">Szemüvegkészítés</a></li>
           <li><a href="../cena-stakala/">Lencseár</a></li>
           <li><a href="../decije-naocare/">Gyerekszemüveg</a></li>

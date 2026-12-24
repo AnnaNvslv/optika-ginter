@@ -19,12 +19,31 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-varilux.jpg?v=9">
 <meta property="og:locale" content="ru_RU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=37">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=37">
+<link rel="stylesheet" href="../../assets/site.css?v=38">
 <style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -102,12 +121,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=37#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=37#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=38#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=38#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Меню">
-        <a href="../#about">О нас</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Услуги и цены</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Изготовление очков</span><small>оправы, линзы, своя мастерская</small></a><a href="../cena-stakala/"><span>Цена линз</span><small>цена по вашему рецепту</small></a><a href="./" class="active" aria-current="page"><span>Varilux</span><small>прогрессивные линзы</small></a><a href="../decije-naocare/"><span>Детские очки</span><small>оправы и линзы для детей</small></a><a href="../stellest/"><span>Stellest</span><small>контроль миопии у детей</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Солнцезащитные с диоптриями</span><small>тонированные, поляризационные, фотохромные</small></a><a href="../kontaktna-sociva/"><span>Контактные линзы</span><small>заказ линз</small></a></div></div></div><a href="../okviri/">Оправы</a><a href="../#team">Команда</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a>
+        <a href="../#about">О нас</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Услуги и цены</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Изготовление очков</span><small>оправы, линзы, своя мастерская</small></a><a href="../cena-stakala/"><span>Цена линз</span><small>цена по вашему рецепту</small></a><a href="./" class="active" aria-current="page"><span>Varilux</span><small>прогрессивные линзы</small></a><a href="../decije-naocare/"><span>Детские очки</span><small>оправы и линзы для детей</small></a><a href="../stellest/"><span>Stellest</span><small>контроль миопии у детей</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Солнцезащитные с диоптриями</span><small>тонированные, поляризационные, фотохромные</small></a><a href="../kontaktna-sociva/"><span>Контактные линзы</span><small>заказ линз</small></a></div></div></div><a href="../okviri/">Каталог</a><a href="../#team">Команда</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../../progresivne-naocare/" hreflang="sr" lang="sr">SR</a><a href="../../hu/progresivne-naocare/" hreflang="hu" lang="hu">HU</a><a href="../../en/progresivne-naocare/" hreflang="en" lang="en">EN</a><a href="../../ru/progresivne-naocare/" hreflang="ru" lang="ru" class="active" aria-current="page">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Меню</span><span class="bars"></span></button>
@@ -120,7 +139,7 @@
     <ul class="nav-list">
       <li><a href="../#about">О нас</a></li>
       <li><a href="../#services">Услуги и цены</a></li><li class="nav-sub"><a href="../izrada-naocara/">Изготовление очков<small>оправы, линзы, своя мастерская</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Цена линз<small>цена по вашему рецепту</small></a></li><li class="nav-sub"><a href="./">Varilux<small>прогрессивные линзы</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Детские очки<small>оправы и линзы для детей</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>контроль миопии у детей</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Солнцезащитные с диоптриями<small>тонированные, поляризационные, фотохромные</small></a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Контактные линзы<small>заказ линз</small></a></li>
-      <li><a href="../okviri/">Оправы</a></li>
+      <li><a href="../okviri/">Каталог</a></li>
       <li><a href="../#team">Команда</a></li>
       <li><a href="../#faq">Вопросы</a></li>
       <li><a href="../#contacts">Контакты</a></li>
@@ -143,18 +162,14 @@
     <span class="st-badge">Гарантия адаптации 60 дней</span>
     <div class="st-btns"><a href="tel:+381213832131" class="btn dark"><span>Записаться<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Выбрать оправу</span></a></div>
   </div>
-  <div class="st-frame"><img src="../../img/varilux-hero-1200.webp?v=9" srcset="../../img/varilux-hero-800.webp?v=9 800w, ../../img/varilux-hero-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="630" alt="Мужчина в прогрессивных очках Varilux и солнцезащитных очках"></div>
+  <div class="st-frame"><img src="../../img/p-vx-1200.webp?v=9" srcset="../../img/p-vx-800.webp?v=9 800w, ../../img/p-vx-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="900" alt="Мужчина в прогрессивных очках Varilux и солнцезащитных очках"></div>
 </div></section>
 <section class="st-panel"><div class="wrap st-stat">
   <div class="st-text">
     <h2 class="h-sec">Когда нужны <em>прогрессивные</em> линзы</h2>
     <p>После 40 лет глаз постепенно теряет способность фокусироваться вблизи — это пресбиопия, естественное возрастное изменение, которое происходит у всех. Телефон приходится держать всё дальше, буквы становятся мельче, и к очкам для дали добавляются очки для чтения.</p><p>Прогрессивная линза объединяет всё в одной: верхняя часть — для дали, середина — для компьютера и разговора, нижняя — для чтения. Переход плавный и невидимый — нет линии, как у бифокальных линз, снаружи это выглядит как обычные очки.</p>
   </div>
-  <div class="st-frame"><img src="../../img/varilux-reading-900.webp?v=9" srcset="../../img/varilux-reading-600.webp?v=9 600w, ../../img/varilux-reading-900.webp?v=9 900w" sizes="(min-width:960px) 45vw, 100vw" width="900" height="900" alt="Мужчина в очках Varilux читает документ за ноутбуком" loading="lazy"></div>
-</div></section>
-<section class="why"><div class="wrap">
-  <div class="sec-head"><span class="kicker">Как это работает</span><h2 class="h-sec">Три зоны в <em>одной линзе</em></h2></div>
-  <div class="why-grid" style="margin-top:48px"><div class="why-item"><span class="why-mark dash"></span><h3>Даль</h3><p>Верхняя часть линзы: вождение, улица, телевизор.</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Средняя дистанция</h3><p>Середина: компьютер, кухня, разговор за столом.</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Близь</h3><p>Нижняя часть: телефон, книга, мелкий шрифт.</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Без линии</h3><p>Плавный переход между зонами, снаружи выглядит как обычная линза.</p></div></div>
+  <div class="lz" aria-hidden="true"><div class="lz-lens"><div class="lz-z lz-0"><b>Даль</b><span>вождение, улица, телевизор.</span></div><div class="lz-z lz-1"><b>Средняя дистанция</b><span>компьютер, кухня, разговор за столом.</span></div><div class="lz-z lz-2"><b>Близь</b><span>телефон, книга, мелкий шрифт.</span></div></div></div>
 </div></section>
 <section id="cena"><div class="wrap">
   <span class="kicker">Линейки Varilux</span><h2 class="h-sec">Какую линзу <em>выбрать</em></h2>
@@ -175,25 +190,13 @@
   <ul class="st-list" style="max-width:900px"><li><b>Определение диоптрий</b>Бесплатно определяем диоптрии для дали и близи прямо в оптике. Можно принести и рецепт офтальмолога.</li><li><b>Выбор оправы</b>Для прогрессивных линз оправа должна быть достаточно высокой (не меньше 14–17 мм от зрачка до нижнего края, в зависимости от линзы). Поможем выбрать оправу, в которой будут работать все зоны.</li><li><b>Точные замеры</b>Измеряем межзрачковое расстояние и высоту для каждого глаза. У прогрессивных линз важен каждый миллиметр.</li><li><b>Изготовление</b>Срок изготовления линз Varilux — 10–14 рабочих дней.</li><li><b>Подгонка и адаптация</b>При выдаче подгоняем оправу по лицу и объясняем, как смотреть через зоны. Если что-то мешает — приходите, проверим.</li></ul>
   <div class="st-video st-frame"><video controls preload="none" playsinline poster="../../img/varilux-poster.webp?v=9" width="1280" height="720" title="Varilux — видео"><source src="../../img/varilux-video.mp4" type="video/mp4"></video></div>
 </div></section>
-<section><div class="wrap">
-  <span class="kicker">Гарантия</span><h2 class="h-sec">Под защитой <em>гарантии Essilor</em></h2>
-  <div class="st-tips vx-3"><div class="st-tip"><span class="why-mark"></span><h3>Адаптация 60 дней</h3><p>Если вы не привыкнете к прогрессивным линзам Varilux в течение 60 дней, Essilor заменит их на две пары однофокальных линз (для дали и для близи) из того же материала, с той же рефракцией и покрытием.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Гарантия Essilor Premium 2 года</h3><p>Если линзы повреждены любым образом в течение 2 лет (царапины, трещины, поломка), вы получаете новую пару таких же линз со скидкой 75%. Включена в цену.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Гарантия качества</h3><p>Essilor гарантирует подлинность линз и даёт гарантию на дефекты материала и покрытия: 2 года, для покрытий Crizal — 3 года, при наличии чека.</p></div></div>
-</div></section>
-<section class="st-panel"><div class="wrap">
-  <span class="kicker">Советы</span><h2 class="h-sec">Как привыкнуть <em>быстрее</em></h2>
-  <div class="st-tips"><div class="st-tip"><span class="why-mark"></span><h3>Носите весь день</h3><p>Надевайте очки утром и не снимайте. Мозг привыкает быстрее всего, когда вы не меняете очки.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Поворачивайте голову</h3><p>Чтобы посмотреть в сторону, поворачивайте голову, а не только глаза — так вы смотрите через самую чёткую часть линзы.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Взгляд вниз для чтения</h3><p>Для чтения опускайте взгляд, а не голову. За компьютером слегка приподнимите подбородок, пока изображение не станет чётким.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Лестницы — не спеша</h3><p>Первые дни на лестнице слегка наклоняйте голову и смотрите через верхнюю часть линзы.</p></div></div>
-</div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">Частые вопросы</span><h2 class="h-sec">Вопросы о <em>прогрессивных</em> очках</h2>
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Что такое прогрессивные очки?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Прогрессивные (мультифокальные) очки — это линзы с тремя зонами: верх для дали, середина для компьютера, низ для чтения. Переход плавный и без видимой линии, поэтому одни очки заменяют и очки для дали, и очки для чтения.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Сколько времени нужно, чтобы привыкнуть к прогрессивным линзам?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Большинству людей — от нескольких дней до двух недель. Линзы Varilux созданы для быстрой адаптации, а если вы не привыкнете за 60 дней, действует гарантия адаптации.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Сколько стоят прогрессивные линзы Varilux?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Рекомендованные цены Essilor за линзу (Orma 1.5, Crizal Easy PRO / Rock): Varilux Liberty 3.0 от 12 500 RSD, Comfort Max от 22 300 RSD, Physio extensee от 35 700 RSD, XR series от 41 700 RSD. Точная цена зависит от рецепта, материала и покрытия. Оправа оплачивается отдельно.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Чем отличаются Comfort Max и Physio extensee?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Comfort Max — комфортная универсальная линза с широкой зоной для чтения и быстрой адаптацией. Physio extensee даёт более высокую чёткость и контраст, особенно при слабом освещении и для мелкого шрифта. Чаще всего мы рекомендуем одну из этих двух.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Нужен ли рецепт?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Не обязательно. Диоптрии для дали и близи мы бесплатно определяем в оптике. Если есть рецепт офтальмолога — принесите его.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Можно ли использовать мою оправу?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Да, если она достаточно высокая для прогрессивных линз. Проверим её в оптике. Вставка линз в вашу оправу — 500 RSD (оправу клиента принимаем без гарантии).</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Сколько ждать очки?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Срок изготовления линз Varilux — 10–14 рабочих дней.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Бывают ли прогрессивные линзы солнцезащитными?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Да — фотохромные Transitions, которые темнеют на солнце, или тонированные и поляризационные Xperio.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">А если я не привыкну?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Действует гарантия адаптации Varilux: в течение 60 дней линзы меняются на две пары однофокальных (для дали и близи) без доплаты.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Нужен ли рецепт?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Не обязательно. Диоптрии для дали и близи мы бесплатно определяем в оптике. Если есть рецепт офтальмолога — принесите его.</div></div></div></div>
 </div></section>
 <section class="st-cta"><div class="wrap">
   <h2 class="h-sec">Запишитесь <em>на приём</em></h2><p>Позвоните нам или приходите в оптику на Trg Republike 25 — определим диоптрии, поможем выбрать оправу и подберём линзу Varilux под ваш образ жизни.</p>
@@ -204,20 +207,20 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Varilux Physio extensee", "brand": {"@type": "Brand", "name": "Varilux"}, "description": "Зрение без усилий даже в самых сложных ситуациях. Более высокая чёткость и контраст при любом освещении, чёткий мелкий шрифт вблизи, качественное бинокулярное зрение. Для тех, кому важна максимальная резкость.", "url": "https://optikaginter.rs/ru/progresivne-naocare/", "image": "https://optikaginter.rs/img/og-varilux.jpg?v=9", "offers": {"@type": "Offer", "price": "35700", "priceCurrency": "RSD", "url": "https://optikaginter.rs/ru/progresivne-naocare/", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Varilux Liberty 3.0", "brand": {"@type": "Brand", "name": "Varilux"}, "description": "Проверенное качество Varilux по доступной цене. Хороший выбор для первых прогрессивных очков, когда решает бюджет.", "url": "https://optikaginter.rs/ru/progresivne-naocare/", "image": "https://optikaginter.rs/img/og-varilux.jpg?v=9", "offers": {"@type": "Offer", "price": "12500", "priceCurrency": "RSD", "url": "https://optikaginter.rs/ru/progresivne-naocare/", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Varilux XR series", "brand": {"@type": "Brand", "name": "Varilux"}, "description": "Самая продвинутая линейка Varilux (XR design, XR track, XR pro), подстраивается под индивидуальную манеру смотреть.", "url": "https://optikaginter.rs/ru/progresivne-naocare/", "image": "https://optikaginter.rs/img/og-varilux.jpg?v=9", "offers": {"@type": "Offer", "price": "41700", "priceCurrency": "RSD", "url": "https://optikaginter.rs/ru/progresivne-naocare/", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое прогрессивные очки?", "acceptedAnswer": {"@type": "Answer", "text": "Прогрессивные (мультифокальные) очки — это линзы с тремя зонами: верх для дали, середина для компьютера, низ для чтения. Переход плавный и без видимой линии, поэтому одни очки заменяют и очки для дали, и очки для чтения."}}, {"@type": "Question", "name": "Сколько времени нужно, чтобы привыкнуть к прогрессивным линзам?", "acceptedAnswer": {"@type": "Answer", "text": "Большинству людей — от нескольких дней до двух недель. Линзы Varilux созданы для быстрой адаптации, а если вы не привыкнете за 60 дней, действует гарантия адаптации."}}, {"@type": "Question", "name": "Сколько стоят прогрессивные линзы Varilux?", "acceptedAnswer": {"@type": "Answer", "text": "Рекомендованные цены Essilor за линзу (Orma 1.5, Crizal Easy PRO / Rock): Varilux Liberty 3.0 от 12 500 RSD, Comfort Max от 22 300 RSD, Physio extensee от 35 700 RSD, XR series от 41 700 RSD. Точная цена зависит от рецепта, материала и покрытия. Оправа оплачивается отдельно."}}, {"@type": "Question", "name": "Чем отличаются Comfort Max и Physio extensee?", "acceptedAnswer": {"@type": "Answer", "text": "Comfort Max — комфортная универсальная линза с широкой зоной для чтения и быстрой адаптацией. Physio extensee даёт более высокую чёткость и контраст, особенно при слабом освещении и для мелкого шрифта. Чаще всего мы рекомендуем одну из этих двух."}}, {"@type": "Question", "name": "Нужен ли рецепт?", "acceptedAnswer": {"@type": "Answer", "text": "Не обязательно. Диоптрии для дали и близи мы бесплатно определяем в оптике. Если есть рецепт офтальмолога — принесите его."}}, {"@type": "Question", "name": "Можно ли использовать мою оправу?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если она достаточно высокая для прогрессивных линз. Проверим её в оптике. Вставка линз в вашу оправу — 500 RSD (оправу клиента принимаем без гарантии)."}}, {"@type": "Question", "name": "Сколько ждать очки?", "acceptedAnswer": {"@type": "Answer", "text": "Срок изготовления линз Varilux — 10–14 рабочих дней."}}, {"@type": "Question", "name": "Бывают ли прогрессивные линзы солнцезащитными?", "acceptedAnswer": {"@type": "Answer", "text": "Да — фотохромные Transitions, которые темнеют на солнце, или тонированные и поляризационные Xperio."}}, {"@type": "Question", "name": "А если я не привыкну?", "acceptedAnswer": {"@type": "Answer", "text": "Действует гарантия адаптации Varilux: в течение 60 дней линзы меняются на две пары однофокальных (для дали и близи) без доплаты."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое прогрессивные очки?", "acceptedAnswer": {"@type": "Answer", "text": "Прогрессивные (мультифокальные) очки — это линзы с тремя зонами: верх для дали, середина для компьютера, низ для чтения. Переход плавный и без видимой линии, поэтому одни очки заменяют и очки для дали, и очки для чтения."}}, {"@type": "Question", "name": "Сколько времени нужно, чтобы привыкнуть к прогрессивным линзам?", "acceptedAnswer": {"@type": "Answer", "text": "Большинству людей — от нескольких дней до двух недель. Линзы Varilux созданы для быстрой адаптации, а если вы не привыкнете за 60 дней, действует гарантия адаптации."}}, {"@type": "Question", "name": "Сколько стоят прогрессивные линзы Varilux?", "acceptedAnswer": {"@type": "Answer", "text": "Рекомендованные цены Essilor за линзу (Orma 1.5, Crizal Easy PRO / Rock): Varilux Liberty 3.0 от 12 500 RSD, Comfort Max от 22 300 RSD, Physio extensee от 35 700 RSD, XR series от 41 700 RSD. Точная цена зависит от рецепта, материала и покрытия. Оправа оплачивается отдельно."}}, {"@type": "Question", "name": "Чем отличаются Comfort Max и Physio extensee?", "acceptedAnswer": {"@type": "Answer", "text": "Comfort Max — комфортная универсальная линза с широкой зоной для чтения и быстрой адаптацией. Physio extensee даёт более высокую чёткость и контраст, особенно при слабом освещении и для мелкого шрифта. Чаще всего мы рекомендуем одну из этих двух."}}, {"@type": "Question", "name": "Нужен ли рецепт?", "acceptedAnswer": {"@type": "Answer", "text": "Не обязательно. Диоптрии для дали и близи мы бесплатно определяем в оптике. Если есть рецепт офтальмолога — принесите его."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://optikaginter.rs/ru/"}, {"@type": "ListItem", "position": 2, "name": "Varilux", "item": "https://optikaginter.rs/ru/progresivne-naocare/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=37#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=38#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Навигация</span>
         <ul>
           <li><a href="../#about">О нас</a></li>
           <li><a href="../#services">Услуги и цены</a></li>
-          <li><a href="../okviri/">Оправы</a></li>
+          <li><a href="../okviri/">Каталог</a></li>
           <li><a href="../izrada-naocara/">Изготовление очков</a></li>
           <li><a href="../cena-stakala/">Цена линз</a></li>
           <li><a href="../decije-naocare/">Детские очки</a></li>

@@ -19,13 +19,32 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="ru_RU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=37">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=37">
-<link rel="stylesheet" href="../../assets/catalog.css?v=37">
+<link rel="stylesheet" href="../../assets/site.css?v=38">
+<link rel="stylesheet" href="../../assets/catalog.css?v=38">
 <style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -170,12 +189,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=37#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=37#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=38#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=38#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Меню">
-        <a href="../#about">О нас</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Услуги и цены</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Изготовление очков</span><small>оправы, линзы, своя мастерская</small></a><a href="../cena-stakala/"><span>Цена линз</span><small>цена по вашему рецепту</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>прогрессивные линзы</small></a><a href="../decije-naocare/"><span>Детские очки</span><small>оправы и линзы для детей</small></a><a href="../stellest/"><span>Stellest</span><small>контроль миопии у детей</small></a><a href="./" class="active" aria-current="page"><span>Солнцезащитные с диоптриями</span><small>тонированные, поляризационные, фотохромные</small></a><a href="../kontaktna-sociva/"><span>Контактные линзы</span><small>заказ линз</small></a></div></div></div><a href="../okviri/">Оправы</a><a href="../#team">Команда</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a>
+        <a href="../#about">О нас</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Услуги и цены</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Изготовление очков</span><small>оправы, линзы, своя мастерская</small></a><a href="../cena-stakala/"><span>Цена линз</span><small>цена по вашему рецепту</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>прогрессивные линзы</small></a><a href="../decije-naocare/"><span>Детские очки</span><small>оправы и линзы для детей</small></a><a href="../stellest/"><span>Stellest</span><small>контроль миопии у детей</small></a><a href="./" class="active" aria-current="page"><span>Солнцезащитные с диоптриями</span><small>тонированные, поляризационные, фотохромные</small></a><a href="../kontaktna-sociva/"><span>Контактные линзы</span><small>заказ линз</small></a></div></div></div><a href="../okviri/">Каталог</a><a href="../#team">Команда</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../../suncane-naocare-sa-dioptrijom/" hreflang="sr" lang="sr">SR</a><a href="../../hu/suncane-naocare-sa-dioptrijom/" hreflang="hu" lang="hu">HU</a><a href="../../en/suncane-naocare-sa-dioptrijom/" hreflang="en" lang="en">EN</a><a href="../../ru/suncane-naocare-sa-dioptrijom/" hreflang="ru" lang="ru" class="active" aria-current="page">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Меню</span><span class="bars"></span></button>
@@ -188,7 +207,7 @@
     <ul class="nav-list">
       <li><a href="../#about">О нас</a></li>
       <li><a href="../#services">Услуги и цены</a></li><li class="nav-sub"><a href="../izrada-naocara/">Изготовление очков<small>оправы, линзы, своя мастерская</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Цена линз<small>цена по вашему рецепту</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>прогрессивные линзы</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Детские очки<small>оправы и линзы для детей</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>контроль миопии у детей</small></a></li><li class="nav-sub"><a href="./">Солнцезащитные с диоптриями<small>тонированные, поляризационные, фотохромные</small></a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Контактные линзы<small>заказ линз</small></a></li>
-      <li><a href="../okviri/">Оправы</a></li>
+      <li><a href="../okviri/">Каталог</a></li>
       <li><a href="../#team">Команда</a></li>
       <li><a href="../#faq">Вопросы</a></li>
       <li><a href="../#contacts">Контакты</a></li>
@@ -202,13 +221,13 @@
 </div>
 
 <main>
-<section class="sub-top"><div class="wrap">
+<section class="sub-top st-top"><div class="wrap st-hero"><div>
   <span class="kicker">От солнца</span>
   <h1 class="h-sec">Солнцезащитные очки <em>с диоптриями</em></h1>
   <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">Чёткое зрение и защита от солнца в одних очках: за рулём, на море, на лыжах и каждый день. Изготовим солнцезащитные линзы под ваши диоптрии, однофокальные и прогрессивные.</p>
   <div class="st-btns"><a href="tel:+381213832131" class="btn dark"><span>Позвоните нам<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Оправы в каталоге</span></a></div>
-</div></section>
+</div><div class="st-frame"><img src="../../img/p-sun-1200.webp?v=9" srcset="../../img/p-sun-800.webp?v=9 800w, ../../img/p-sun-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="900" alt="Солнцезащитные очки с диоптриями"></div></div></section>
 <section><div class="wrap">
   <span class="kicker">Виды линз</span><h2 class="h-sec">Какие линзы <em>выбрать</em></h2>
   <div class="st-tips"><div class="st-tip"><span class="why-mark"></span><h3>Тонированные линзы</h3><p>Классические солнцезащитные линзы с диоптриями, разных цветов и степени затемнения.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Поляризационные линзы</h3><p>Поляризационные линзы Essilor Xperio убирают блики от воды, дороги и снега. Отличный выбор для водителей и для моря.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Фотохромные линзы</h3><p>Линзы Transitions светлые в помещении и темнеют на солнце. Одни очки вместо двух.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Прогрессивные солнцезащитные</h3><p>Прогрессивные линзы Varilux бывают и солнцезащитными: даль, средняя дистанция и близь с защитой от солнца.</p></div></div>
@@ -226,25 +245,23 @@
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Можно ли водить в солнцезащитных очках с диоптриями?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Да. Для вождения советуем поляризационные линзы: они убирают блики от дороги. Самые тёмные линзы (категория 4) для вождения запрещены.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Что лучше: поляризационные или фотохромные?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Поляризационные всегда тёмные и убирают блики: идеально для вождения, моря и снега. Фотохромные светлые в помещении и темнеют на улице, удобно, если не хочется менять очки. В машине стандартные фотохромные линзы темнеют слабее, потому что лобовое стекло задерживает УФ-лучи.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Можно ли вставить линзы с диоптриями в мою солнцезащитную оправу?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Часто можно, если форма и изгиб оправы позволяют. Проверим оправу в салоне. Установка в вашу оправу стоит 500 RSD (оправу клиента принимаем без гарантии).</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Защищает ли затемнение от УФ-излучения?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Само по себе затемнение не означает УФ-защиту. Для выбранных линз скажем точный уровень защиты.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Бывают ли прогрессивные очки солнцезащитными?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Да, прогрессивные линзы Varilux делаются и фотохромными Transitions, и солнцезащитными Xperio.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Сколько ждать очки?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Солнцезащитные и фотохромные линзы с диоптриями делаются под заказ. Точный срок скажем в салоне.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Защищает ли затемнение от УФ-излучения?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Само по себе затемнение не означает УФ-защиту. Для выбранных линз скажем точный уровень защиты.</div></div></div></div>
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Солнцезащитные очки с диоптриями", "description": "Тонированные, поляризационные и фотохромные линзы с вашими диоптриями, есть прогрессивные. Бесплатное определение диоптрий. Нови-Сад, центр.", "url": "https://optikaginter.rs/ru/suncane-naocare-sa-dioptrijom/", "areaServed": "Novi Sad", "provider": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/", "telephone": "+381213832131", "address": {"@type": "PostalAddress", "streetAddress": "Trg Republike 25", "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли водить в солнцезащитных очках с диоптриями?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Для вождения советуем поляризационные линзы: они убирают блики от дороги. Самые тёмные линзы (категория 4) для вождения запрещены."}}, {"@type": "Question", "name": "Что лучше: поляризационные или фотохромные?", "acceptedAnswer": {"@type": "Answer", "text": "Поляризационные всегда тёмные и убирают блики: идеально для вождения, моря и снега. Фотохромные светлые в помещении и темнеют на улице, удобно, если не хочется менять очки. В машине стандартные фотохромные линзы темнеют слабее, потому что лобовое стекло задерживает УФ-лучи."}}, {"@type": "Question", "name": "Можно ли вставить линзы с диоптриями в мою солнцезащитную оправу?", "acceptedAnswer": {"@type": "Answer", "text": "Часто можно, если форма и изгиб оправы позволяют. Проверим оправу в салоне. Установка в вашу оправу стоит 500 RSD (оправу клиента принимаем без гарантии)."}}, {"@type": "Question", "name": "Защищает ли затемнение от УФ-излучения?", "acceptedAnswer": {"@type": "Answer", "text": "Само по себе затемнение не означает УФ-защиту. Для выбранных линз скажем точный уровень защиты."}}, {"@type": "Question", "name": "Бывают ли прогрессивные очки солнцезащитными?", "acceptedAnswer": {"@type": "Answer", "text": "Да, прогрессивные линзы Varilux делаются и фотохромными Transitions, и солнцезащитными Xperio."}}, {"@type": "Question", "name": "Сколько ждать очки?", "acceptedAnswer": {"@type": "Answer", "text": "Солнцезащитные и фотохромные линзы с диоптриями делаются под заказ. Точный срок скажем в салоне."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли водить в солнцезащитных очках с диоптриями?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Для вождения советуем поляризационные линзы: они убирают блики от дороги. Самые тёмные линзы (категория 4) для вождения запрещены."}}, {"@type": "Question", "name": "Что лучше: поляризационные или фотохромные?", "acceptedAnswer": {"@type": "Answer", "text": "Поляризационные всегда тёмные и убирают блики: идеально для вождения, моря и снега. Фотохромные светлые в помещении и темнеют на улице, удобно, если не хочется менять очки. В машине стандартные фотохромные линзы темнеют слабее, потому что лобовое стекло задерживает УФ-лучи."}}, {"@type": "Question", "name": "Можно ли вставить линзы с диоптриями в мою солнцезащитную оправу?", "acceptedAnswer": {"@type": "Answer", "text": "Часто можно, если форма и изгиб оправы позволяют. Проверим оправу в салоне. Установка в вашу оправу стоит 500 RSD (оправу клиента принимаем без гарантии)."}}, {"@type": "Question", "name": "Защищает ли затемнение от УФ-излучения?", "acceptedAnswer": {"@type": "Answer", "text": "Само по себе затемнение не означает УФ-защиту. Для выбранных линз скажем точный уровень защиты."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://optikaginter.rs/ru/"}, {"@type": "ListItem", "position": 2, "name": "Солнцезащитные с диоптриями", "item": "https://optikaginter.rs/ru/suncane-naocare-sa-dioptrijom/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=37#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=38#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Навигация</span>
         <ul>
           <li><a href="../#about">О нас</a></li>
           <li><a href="../#services">Услуги и цены</a></li>
-          <li><a href="../okviri/">Оправы</a></li>
+          <li><a href="../okviri/">Каталог</a></li>
           <li><a href="../izrada-naocara/">Изготовление очков</a></li>
           <li><a href="../cena-stakala/">Цена линз</a></li>
           <li><a href="../decije-naocare/">Детские очки</a></li>

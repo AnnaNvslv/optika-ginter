@@ -19,12 +19,31 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-stellest.jpg?v=9">
 <meta property="og:locale" content="sr_RS">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=37">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=37">
+<link rel="stylesheet" href="../assets/site.css?v=38">
 <style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -96,12 +115,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=37#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=37#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=38#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=38#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Meni">
-        <a href="../#about">O nama</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Usluge i cene</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Izrada naočara</span><small>okviri, stakla, sopstvena radionica</small></a><a href="../cena-stakala/"><span>Cena stakala</span><small>cena po vašem receptu</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresivna stakla</small></a><a href="../decije-naocare/"><span>Dečije naočare</span><small>okviri i stakla za decu</small></a><a href="./" class="active" aria-current="page"><span>Stellest</span><small>kontrola miopije kod dece</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Sunčane sa dioptrijom</span><small>zatamnjena, polarizovana, fotoosetljiva</small></a><a href="../kontaktna-sociva/"><span>Kontaktna sočiva</span><small>porudžbina sočiva</small></a></div></div></div><a href="../okviri/">Okviri</a><a href="../#team">Tim</a><a href="../#faq">Pitanja</a><a href="../#contacts">Kontakt</a>
+        <a href="../#about">O nama</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Usluge i cene</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Izrada naočara</span><small>okviri, stakla, sopstvena radionica</small></a><a href="../cena-stakala/"><span>Cena stakala</span><small>cena po vašem receptu</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresivna stakla</small></a><a href="../decije-naocare/"><span>Dečije naočare</span><small>okviri i stakla za decu</small></a><a href="./" class="active" aria-current="page"><span>Stellest</span><small>kontrola miopije kod dece</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Sunčane sa dioptrijom</span><small>zatamnjena, polarizovana, fotoosetljiva</small></a><a href="../kontaktna-sociva/"><span>Kontaktna sočiva</span><small>porudžbina sočiva</small></a></div></div></div><a href="../okviri/">Katalog</a><a href="../#team">Tim</a><a href="../#faq">Pitanja</a><a href="../#contacts">Kontakt</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../stellest/" hreflang="sr" lang="sr" class="active" aria-current="page">SR</a><a href="../hu/stellest/" hreflang="hu" lang="hu">HU</a><a href="../en/stellest/" hreflang="en" lang="en">EN</a><a href="../ru/stellest/" hreflang="ru" lang="ru">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Meni" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Meni</span><span class="bars"></span></button>
@@ -114,7 +133,7 @@
     <ul class="nav-list">
       <li><a href="../#about">O nama</a></li>
       <li><a href="../#services">Usluge i cene</a></li><li class="nav-sub"><a href="../izrada-naocara/">Izrada naočara<small>okviri, stakla, sopstvena radionica</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Cena stakala<small>cena po vašem receptu</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>progresivna stakla</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Dečije naočare<small>okviri i stakla za decu</small></a></li><li class="nav-sub"><a href="./">Stellest<small>kontrola miopije kod dece</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Sunčane sa dioptrijom<small>zatamnjena, polarizovana, fotoosetljiva</small></a></li><li class="nav-sub"><a href="../kontaktna-sociva/">Kontaktna sočiva<small>porudžbina sočiva</small></a></li>
-      <li><a href="../okviri/">Okviri</a></li>
+      <li><a href="../okviri/">Katalog</a></li>
       <li><a href="../#team">Tim</a></li>
       <li><a href="../#faq">Pitanja</a></li>
       <li><a href="../#contacts">Kontakt</a></li>
@@ -139,21 +158,14 @@
   </div>
   <div class="st-frame"><img src="../img/stellest-hero-1200.webp?v=9" srcset="../img/stellest-hero-800.webp?v=9 800w, ../img/stellest-hero-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="630" alt="Devojčica u naočarama sa Essilor Stellest staklima"></div>
 </div></section>
-<section class="st-panel"><div class="wrap st-text">
-  <h2 class="h-sec">Zašto je važno <em>usporiti</em> miopiju</h2>
-  <p>Sve više dece postaje kratkovido i to sve ranije — više vremena provode u zatvorenom i gledajući na blizinu, u telefon, tablet i knjigu. Što se kratkovidost ranije pojavi, to brže raste.</p><p>Kratkovidost od −1,00 D koja se pojavi sa 7 godina verovatno će do 16. godine doći do oko −6,00 D. Visoka kratkovidost kasnije u životu nosi veći rizik od ozbiljnih oboljenja oka. Zato danas nije cilj samo da dete dobro vidi, već i da dioptrija raste što sporije.</p>
-</div></section>
-<section class="why"><div class="wrap">
-  <div class="sec-head"><span class="kicker">Kako deluje</span><h2 class="h-sec">Dve zone u <em>jednom staklu</em></h2></div>
-  <div class="why-grid" style="margin-top:48px"><div class="why-item"><span class="why-mark dash"></span><h3>Oštar vid</h3><p>Centralna zona je obično staklo sa dioptrijom deteta. Dete vidi jednako jasno kao sa običnim naočarama.</p></div><div class="why-item"><span class="why-mark dash"></span><h3>H.A.L.T. tehnologija</h3><p>Oko centra je 1021 nevidljivo mikrosočivo raspoređeno u 11 prstenova (Highly Aspherical Lenslet Target).</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Signal za oko</h3><p>Mikrosočiva stvaraju „volumen signala” ispred mrežnjače koji usporava izduživanje oka — a time i rast kratkovidosti.</p></div><div class="why-item"><span class="why-mark dash"></span><h3>Brzo privikavanje</h3><p>Nema posebnih ograničenja. Sva deca se priviknu na Stellest stakla u okviru jedne nedelje.²</p></div></div>
-</div></section>
-<section><div class="wrap st-stat">
-  <div class="st-frame"><img src="../img/stellest-boy-900.webp?v=9" srcset="../img/stellest-boy-600.webp?v=9 600w, ../img/stellest-boy-900.webp?v=9 900w" sizes="(min-width:960px) 45vw, 100vw" width="900" height="900" alt="Dečak sa naočarama Essilor Stellest i školskim rancem" loading="lazy"></div>
-  <div>
-    <div class="st-num">67%</div><p class="st-num-t">u proseku sporiji napredak miopije u poređenju sa običnim staklima, kada se nose 12 sati dnevno, tokom 2 godine.¹</p>
-    <span class="kicker" style="margin-top:56px">Kome je namenjeno</span>
-    <h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">Za svako <em>kratkovido</em> dete</h2>
-    <ul class="st-list"><li>Deci kojoj je kratkovidost tek otkrivena i deci kod koje već napreduje.</li><li>Kratkovidost do −12,00 D i astigmatizam do 4,00 D (zavisno od prečnika stakla).</li><li>Stakla se izrađuju isključivo po receptu oftalmologa, posle oftalmološkog pregleda.</li><li>Materijal Airwear® 1.59 — lagan, tanak i otporan na udarce, idealan za aktivnu decu. Štiti od 100% UV zraka.</li></ul>
+<section class="st-panel"><div class="wrap st-stat st-why">
+  <div class="st-text">
+    <h2 class="h-sec">Zašto je važno <em>usporiti</em> miopiju</h2>
+    <p>Sve više dece postaje kratkovido i to sve ranije — više vremena provode u zatvorenom i gledajući na blizinu, u telefon, tablet i knjigu. Što se kratkovidost ranije pojavi, to brže raste.</p><p>Kratkovidost od −1,00 D koja se pojavi sa 7 godina verovatno će do 16. godine doći do oko −6,00 D. Visoka kratkovidost kasnije u životu nosi veći rizik od ozbiljnih oboljenja oka. Zato danas nije cilj samo da dete dobro vidi, već i da dioptrija raste što sporije.</p>
+  </div>
+  <div class="st-why-v">
+    <div class="st-frame"><img src="../img/stellest-boy-900.webp?v=9" srcset="../img/stellest-boy-600.webp?v=9 600w, ../img/stellest-boy-900.webp?v=9 900w" sizes="(min-width:960px) 40vw, 100vw" width="900" height="900" alt="Dečak sa naočarama Essilor Stellest i školskim rancem" loading="lazy"></div>
+    <div class="st-why-stat"><div class="st-num">67%</div><p class="st-num-t">u proseku sporiji napredak miopije u poređenju sa običnim staklima, kada se nose 12 sati dnevno, tokom 2 godine.¹</p></div>
   </div>
 </div></section>
 <section class="st-panel"><div class="wrap">
@@ -172,20 +184,13 @@
   <span class="kicker" style="margin-top:72px">Garancija</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">Stellest <em>garancija</em></h2>
   <p class="lead" style="max-width:760px">Uz Stellest stakla dobijate Essilor Premium garanciju. Pored toga važi Stellest garancija: ako se detetu dioptrija promeni za više od 0,50 D tokom prve godine nošenja, stakla se jednom besplatno menjaju za nova Stellest stakla — pod uslovom da je dete nosilo naočare najmanje 12 sati dnevno, da je bilo na svim kontrolama (posle 2 nedelje i na svakih 6 meseci) i uz Stellest pasoš.</p>
 </div></section>
-<section class="st-panel"><div class="wrap">
-  <span class="kicker">Saveti za roditelje</span><h2 class="h-sec">Kako da efekat bude <em>što bolji</em></h2>
-  <div class="st-tips"><div class="st-tip"><span class="why-mark"></span><h3>12 sati dnevno</h3><p>Što češće dete nosi Stellest naočare, to je usporavanje efikasnije. Preporuka: 12 sati dnevno, svaki dan.</p></div><div class="st-tip"><span class="why-mark"></span><h3>2 sata napolju</h3><p>Kad god je moguće, neka dete provede 2 sata dnevno napolju, na dnevnom svetlu.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Pauze od blizine</h3><p>Redovne pauze kada dugo čita, piše ili koristi telefon i tablet.</p></div><div class="st-tip"><span class="why-mark"></span><h3>Redovne kontrole</h3><p>Kontrola posle 2 nedelje i na svakih 6 meseci — tako pratimo da li dioptrija stoji.</p></div></div>
-</div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">Česta pitanja</span><h2 class="h-sec">Pitanja <em>roditelja</em></h2>
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Da li dete sa Stellest staklima vidi jednako dobro?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Da. Centralna zona stakla koriguje kratkovidost kao obično staklo, pa dete vidi jednako jasno kao sa običnim naočarama.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Da li je potreban recept?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Da. Stellest stakla se poručuju isključivo po receptu oftalmologa, posle oftalmološkog pregleda deteta.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koliko košta Stellest u Optici Ginter?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Preporučena cena Essilor je 19.600 RSD po staklu. U Optici Ginter Stellest je uvek 10% jeftiniji: 17.640 RSD po staklu, odnosno 35.280 RSD za par. Okvir se plaća posebno.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koliko dugo se čeka?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Rok isporuke Stellest stakala je 10 do 14 radnih dana.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koliko sati dnevno dete treba da nosi naočare?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Najmanje 12 sati dnevno, svaki dan. Što duže ih nosi, efekat je bolji.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Za koliko vremena se dete privikne?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Nema posebnih ograničenja. Sva deca se priviknu na Stellest stakla u okviru jedne nedelje.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Šta ako dioptrija ipak poraste?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Ako se dioptrija tokom prve godine promeni za više od 0,50 D, Stellest garancija omogućava jednokratnu besplatnu zamenu stakala (uz redovno nošenje, kontrole i Stellest pasoš).</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Da li Stellest postoji i kao sunčane naočare?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Da, Stellest Xperio Tinted — zatamnjena stakla za sunce (braon, siva, sivo-ljubičasta, plavo-ljubičasta, ljubičasta), za drugi par naočara napolju.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Koliko sati dnevno dete treba da nosi naočare?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Najmanje 12 sati dnevno, svaki dan. Što duže ih nosi, efekat je bolji.</div></div></div></div>
 </div></section>
 <section class="st-cta"><div class="wrap">
   <h2 class="h-sec">Zakažite <em>termin</em></h2><p>Pozovite nas ili svratite u optiku na Trgu Republike 25 sa receptom oftalmologa — pomoći ćemo da izaberete okvir i sve izmerimo.</p>
@@ -193,20 +198,20 @@
 </div></section>
 <div class="st-notes"><div class="wrap"><span class="kicker">Izvori</span><p>¹ U poređenju sa standardnim staklima jednake dioptrije, kada ih deca nose najmanje 12 sati dnevno svaki dan. Bao J. et al. Spectacle Lenses With Aspherical Lenslets for Myopia Control vs Single-Vision Spectacle Lenses: A Randomized Clinical Trial. JAMA Ophthalmol. 2022;140(5):472–478. doi:10.1001/jamaophthalmol.2022.0401</p><p>² Rezultati dvogodišnjeg kliničkog ispitivanja na 54 kratkovide dece sa Stellest staklima i 50 dece sa staklima jednake jačine. Essilor® i Stellest® su zaštićeni žigovi Essilor International.</p></div></div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Essilor Stellest", "brand": {"@type": "Brand", "name": "Essilor"}, "description": "Essilor Stellest stakla za decu sa kratkovidošću u Novom Sadu. Uvek 10% ispod preporučene cene. U proseku 67% sporiji napredak miopije.", "image": "https://optikaginter.rs/img/og-stellest.jpg?v=9", "url": "https://optikaginter.rs/stellest/", "offers": [{"@type": "Offer", "name": "Stellest · Crizal® Rock", "price": "17640", "priceCurrency": "RSD", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "url": "https://optikaginter.rs/stellest/", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}, {"@type": "Offer", "name": "Stellest · Xperio® Tinted", "price": "18810", "priceCurrency": "RSD", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "url": "https://optikaginter.rs/stellest/", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Da li dete sa Stellest staklima vidi jednako dobro?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Centralna zona stakla koriguje kratkovidost kao obično staklo, pa dete vidi jednako jasno kao sa običnim naočarama."}}, {"@type": "Question", "name": "Da li je potreban recept?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Stellest stakla se poručuju isključivo po receptu oftalmologa, posle oftalmološkog pregleda deteta."}}, {"@type": "Question", "name": "Koliko košta Stellest u Optici Ginter?", "acceptedAnswer": {"@type": "Answer", "text": "Preporučena cena Essilor je 19.600 RSD po staklu. U Optici Ginter Stellest je uvek 10% jeftiniji: 17.640 RSD po staklu, odnosno 35.280 RSD za par. Okvir se plaća posebno."}}, {"@type": "Question", "name": "Koliko dugo se čeka?", "acceptedAnswer": {"@type": "Answer", "text": "Rok isporuke Stellest stakala je 10 do 14 radnih dana."}}, {"@type": "Question", "name": "Koliko sati dnevno dete treba da nosi naočare?", "acceptedAnswer": {"@type": "Answer", "text": "Najmanje 12 sati dnevno, svaki dan. Što duže ih nosi, efekat je bolji."}}, {"@type": "Question", "name": "Za koliko vremena se dete privikne?", "acceptedAnswer": {"@type": "Answer", "text": "Nema posebnih ograničenja. Sva deca se priviknu na Stellest stakla u okviru jedne nedelje."}}, {"@type": "Question", "name": "Šta ako dioptrija ipak poraste?", "acceptedAnswer": {"@type": "Answer", "text": "Ako se dioptrija tokom prve godine promeni za više od 0,50 D, Stellest garancija omogućava jednokratnu besplatnu zamenu stakala (uz redovno nošenje, kontrole i Stellest pasoš)."}}, {"@type": "Question", "name": "Da li Stellest postoji i kao sunčane naočare?", "acceptedAnswer": {"@type": "Answer", "text": "Da, Stellest Xperio Tinted — zatamnjena stakla za sunce (braon, siva, sivo-ljubičasta, plavo-ljubičasta, ljubičasta), za drugi par naočara napolju."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Da li dete sa Stellest staklima vidi jednako dobro?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Centralna zona stakla koriguje kratkovidost kao obično staklo, pa dete vidi jednako jasno kao sa običnim naočarama."}}, {"@type": "Question", "name": "Da li je potreban recept?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Stellest stakla se poručuju isključivo po receptu oftalmologa, posle oftalmološkog pregleda deteta."}}, {"@type": "Question", "name": "Koliko košta Stellest u Optici Ginter?", "acceptedAnswer": {"@type": "Answer", "text": "Preporučena cena Essilor je 19.600 RSD po staklu. U Optici Ginter Stellest je uvek 10% jeftiniji: 17.640 RSD po staklu, odnosno 35.280 RSD za par. Okvir se plaća posebno."}}, {"@type": "Question", "name": "Koliko dugo se čeka?", "acceptedAnswer": {"@type": "Answer", "text": "Rok isporuke Stellest stakala je 10 do 14 radnih dana."}}, {"@type": "Question", "name": "Koliko sati dnevno dete treba da nosi naočare?", "acceptedAnswer": {"@type": "Answer", "text": "Najmanje 12 sati dnevno, svaki dan. Što duže ih nosi, efekat je bolji."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://optikaginter.rs/"}, {"@type": "ListItem", "position": 2, "name": "Stellest", "item": "https://optikaginter.rs/stellest/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=37#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=38#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigacija</span>
         <ul>
           <li><a href="../#about">O nama</a></li>
           <li><a href="../#services">Usluge i cene</a></li>
-          <li><a href="../okviri/">Okviri</a></li>
+          <li><a href="../okviri/">Katalog</a></li>
           <li><a href="../izrada-naocara/">Izrada naočara</a></li>
           <li><a href="../cena-stakala/">Cena stakala</a></li>
           <li><a href="../decije-naocare/">Dečije naočare</a></li>

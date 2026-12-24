@@ -19,13 +19,32 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="hu_HU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=37">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=37">
-<link rel="stylesheet" href="../../assets/catalog.css?v=37">
+<link rel="stylesheet" href="../../assets/site.css?v=38">
+<link rel="stylesheet" href="../../assets/catalog.css?v=38">
 <style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -170,12 +189,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=37#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=37#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=38#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=38#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Menü">
-        <a href="../#about">Rólunk</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Szolgáltatások és árak</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Szemüvegkészítés</span><small>keretek, lencsék, saját műhely</small></a><a href="../cena-stakala/"><span>Lencseár</span><small>ár az Ön receptje alapján</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresszív lencsék</small></a><a href="../decije-naocare/"><span>Gyerekszemüveg</span><small>keretek és lencsék gyerekeknek</small></a><a href="../stellest/"><span>Stellest</span><small>myopia-kontroll gyerekeknek</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Dioptriás napszemüveg</span><small>színezett, polarizált, fotokróm</small></a><a href="./" class="active" aria-current="page"><span>Kontaktlencsék</span><small>lencserendelés</small></a></div></div></div><a href="../okviri/">Keretek</a><a href="../#team">Csapat</a><a href="../#faq">Kérdések</a><a href="../#contacts">Kapcsolat</a>
+        <a href="../#about">Rólunk</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Szolgáltatások és árak</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Szemüvegkészítés</span><small>keretek, lencsék, saját műhely</small></a><a href="../cena-stakala/"><span>Lencseár</span><small>ár az Ön receptje alapján</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>progresszív lencsék</small></a><a href="../decije-naocare/"><span>Gyerekszemüveg</span><small>keretek és lencsék gyerekeknek</small></a><a href="../stellest/"><span>Stellest</span><small>myopia-kontroll gyerekeknek</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Dioptriás napszemüveg</span><small>színezett, polarizált, fotokróm</small></a><a href="./" class="active" aria-current="page"><span>Kontaktlencsék</span><small>lencserendelés</small></a></div></div></div><a href="../okviri/">Katalógus</a><a href="../#team">Csapat</a><a href="../#faq">Kérdések</a><a href="../#contacts">Kapcsolat</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../../kontaktna-sociva/" hreflang="sr" lang="sr">SR</a><a href="../../hu/kontaktna-sociva/" hreflang="hu" lang="hu" class="active" aria-current="page">HU</a><a href="../../en/kontaktna-sociva/" hreflang="en" lang="en">EN</a><a href="../../ru/kontaktna-sociva/" hreflang="ru" lang="ru">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Menü</span><span class="bars"></span></button>
@@ -188,7 +207,7 @@
     <ul class="nav-list">
       <li><a href="../#about">Rólunk</a></li>
       <li><a href="../#services">Szolgáltatások és árak</a></li><li class="nav-sub"><a href="../izrada-naocara/">Szemüvegkészítés<small>keretek, lencsék, saját műhely</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Lencseár<small>ár az Ön receptje alapján</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>progresszív lencsék</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Gyerekszemüveg<small>keretek és lencsék gyerekeknek</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>myopia-kontroll gyerekeknek</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Dioptriás napszemüveg<small>színezett, polarizált, fotokróm</small></a></li><li class="nav-sub"><a href="./">Kontaktlencsék<small>lencserendelés</small></a></li>
-      <li><a href="../okviri/">Keretek</a></li>
+      <li><a href="../okviri/">Katalógus</a></li>
       <li><a href="../#team">Csapat</a></li>
       <li><a href="../#faq">Kérdések</a></li>
       <li><a href="../#contacts">Kapcsolat</a></li>
@@ -228,25 +247,23 @@
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Segítenek kiválasztani a kontaktlencsét?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Igen. Meghatározzuk a dioptriát, és kiválasztjuk a megfelelő lencsét és paramétereit. Foglaljon időpontot telefonon.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Milyen kontaktlencséket tudnak rendelni?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Minden Szerbiában kapható kontaktlencsét — Alcon, Johnson & Johnson (Acuvue), CooperVision, Bausch + Lomb: napi, kéthetes, havi és tórikus lencséket.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Mennyit kell várni a lencsére?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A határidő a beszállítótól függ — amint ellenőriztük, jelezzük. A tórikus (asztigmiás) lencsék akár 8 hét alatt érkeznek.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Előre kell fizetni?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Standard lencséknél nem — átvételkor fizet, készpénzzel vagy kártyával. A tórikus és ritka paraméterű lencséket előre fizetéssel rendeljük, kivéve, ha már rendelt nálunk lencsét.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Postán is küldik a lencsét?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Nem, a lencsét személyesen veheti át az Optika Ginterben, Trg Republike 25, Újvidék.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Hol találom a lencséim paramétereit?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">A lencse dobozán vagy a recepten: SPH (dioptria), BC (bázisgörbület), DIA (átmérő), tórikusnál CYL és AX is.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Előre kell fizetni?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Standard lencséknél nem — átvételkor fizet, készpénzzel vagy kártyával. A tórikus és ritka paraméterű lencséket előre fizetéssel rendeljük, kivéve, ha már rendelt nálunk lencsét.</div></div></div></div>
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Kontaktlencsék Újvidéken", "serviceType": "Contact lenses", "description": "Kontaktlencse-kiválasztás és rendelés Újvidéken. Air Optix raktáron, napi, havi és tórikus lencsék rendelésre. Trg Republike 25.", "url": "https://optikaginter.rs/hu/kontaktna-sociva/", "areaServed": {"@type": "City", "name": "Novi Sad"}, "brand": [{"@type": "Brand", "name": "Alcon"}, {"@type": "Brand", "name": "Bausch + Lomb"}, {"@type": "Brand", "name": "CooperVision"}, {"@type": "Brand", "name": "Johnson & Johnson"}], "provider": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/", "telephone": "+381213832131", "address": {"@type": "PostalAddress", "streetAddress": "Trg Republike 25", "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Segítenek kiválasztani a kontaktlencsét?", "acceptedAnswer": {"@type": "Answer", "text": "Igen. Meghatározzuk a dioptriát, és kiválasztjuk a megfelelő lencsét és paramétereit. Foglaljon időpontot telefonon."}}, {"@type": "Question", "name": "Milyen kontaktlencséket tudnak rendelni?", "acceptedAnswer": {"@type": "Answer", "text": "Minden Szerbiában kapható kontaktlencsét — Alcon, Johnson & Johnson (Acuvue), CooperVision, Bausch + Lomb: napi, kéthetes, havi és tórikus lencséket."}}, {"@type": "Question", "name": "Mennyit kell várni a lencsére?", "acceptedAnswer": {"@type": "Answer", "text": "A határidő a beszállítótól függ — amint ellenőriztük, jelezzük. A tórikus (asztigmiás) lencsék akár 8 hét alatt érkeznek."}}, {"@type": "Question", "name": "Előre kell fizetni?", "acceptedAnswer": {"@type": "Answer", "text": "Standard lencséknél nem — átvételkor fizet, készpénzzel vagy kártyával. A tórikus és ritka paraméterű lencséket előre fizetéssel rendeljük, kivéve, ha már rendelt nálunk lencsét."}}, {"@type": "Question", "name": "Postán is küldik a lencsét?", "acceptedAnswer": {"@type": "Answer", "text": "Nem, a lencsét személyesen veheti át az Optika Ginterben, Trg Republike 25, Újvidék."}}, {"@type": "Question", "name": "Hol találom a lencséim paramétereit?", "acceptedAnswer": {"@type": "Answer", "text": "A lencse dobozán vagy a recepten: SPH (dioptria), BC (bázisgörbület), DIA (átmérő), tórikusnál CYL és AX is."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Segítenek kiválasztani a kontaktlencsét?", "acceptedAnswer": {"@type": "Answer", "text": "Igen. Meghatározzuk a dioptriát, és kiválasztjuk a megfelelő lencsét és paramétereit. Foglaljon időpontot telefonon."}}, {"@type": "Question", "name": "Milyen kontaktlencséket tudnak rendelni?", "acceptedAnswer": {"@type": "Answer", "text": "Minden Szerbiában kapható kontaktlencsét — Alcon, Johnson & Johnson (Acuvue), CooperVision, Bausch + Lomb: napi, kéthetes, havi és tórikus lencséket."}}, {"@type": "Question", "name": "Mennyit kell várni a lencsére?", "acceptedAnswer": {"@type": "Answer", "text": "A határidő a beszállítótól függ — amint ellenőriztük, jelezzük. A tórikus (asztigmiás) lencsék akár 8 hét alatt érkeznek."}}, {"@type": "Question", "name": "Előre kell fizetni?", "acceptedAnswer": {"@type": "Answer", "text": "Standard lencséknél nem — átvételkor fizet, készpénzzel vagy kártyával. A tórikus és ritka paraméterű lencséket előre fizetéssel rendeljük, kivéve, ha már rendelt nálunk lencsét."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kezdőlap", "item": "https://optikaginter.rs/hu/"}, {"@type": "ListItem", "position": 2, "name": "Kontaktlencsék", "item": "https://optikaginter.rs/hu/kontaktna-sociva/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=37#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=38#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigáció</span>
         <ul>
           <li><a href="../#about">Rólunk</a></li>
           <li><a href="../#services">Szolgáltatások és árak</a></li>
-          <li><a href="../okviri/">Keretek</a></li>
+          <li><a href="../okviri/">Katalógus</a></li>
           <li><a href="../izrada-naocara/">Szemüvegkészítés</a></li>
           <li><a href="../cena-stakala/">Lencseár</a></li>
           <li><a href="../decije-naocare/">Gyerekszemüveg</a></li>

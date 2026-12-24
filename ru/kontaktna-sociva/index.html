@@ -19,13 +19,32 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="ru_RU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=37">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=37">
-<link rel="stylesheet" href="../../assets/catalog.css?v=37">
+<link rel="stylesheet" href="../../assets/site.css?v=38">
+<link rel="stylesheet" href="../../assets/catalog.css?v=38">
 <style>
+.st-why .st-text p{ font-size:16px; }
+.st-why-v{ display:grid; gap:22px; }
+.st-why-stat{ background:var(--white); border-left:3px solid var(--gold); padding:20px 24px; }
+.st-why-stat .st-num{ font-size:clamp(56px,7vw,84px); }
+.st-why-stat .st-num-t{ font-size:15px; margin-top:6px; }
+.lz{ display:flex; justify-content:center; }
+.lz-lens{ width:min(380px,86vw); aspect-ratio:1/1.08; border-radius:48% 48% 46% 46%; border:2px solid var(--gold); overflow:hidden; display:grid; grid-template-rows:1.15fr 1fr .95fr; box-shadow:0 20px 50px rgba(18,16,13,.12); background:#fff; }
+.lz-z{ display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10px 22px; gap:4px; }
+.lz-z b{ font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); }
+.lz-z span{ font-size:13.5px; color:var(--ink-soft); }
+.lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
+.lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
+.lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
+.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
+.lp-r span{ color:var(--ink-soft); font-size:15.5px; }
+.lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
+@media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
 .st-hero{ display:grid; gap:48px; align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
@@ -170,12 +189,12 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=37#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=37#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=38#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=38#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Меню">
-        <a href="../#about">О нас</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Услуги и цены</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Изготовление очков</span><small>оправы, линзы, своя мастерская</small></a><a href="../cena-stakala/"><span>Цена линз</span><small>цена по вашему рецепту</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>прогрессивные линзы</small></a><a href="../decije-naocare/"><span>Детские очки</span><small>оправы и линзы для детей</small></a><a href="../stellest/"><span>Stellest</span><small>контроль миопии у детей</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Солнцезащитные с диоптриями</span><small>тонированные, поляризационные, фотохромные</small></a><a href="./" class="active" aria-current="page"><span>Контактные линзы</span><small>заказ линз</small></a></div></div></div><a href="../okviri/">Оправы</a><a href="../#team">Команда</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a>
+        <a href="../#about">О нас</a><div class="nav-drop"><a href="../#services" class="nav-drop-t active" aria-haspopup="true">Услуги и цены</a><div class="nav-drop-p"><div class="nav-drop-in"><a href="../izrada-naocara/"><span>Изготовление очков</span><small>оправы, линзы, своя мастерская</small></a><a href="../cena-stakala/"><span>Цена линз</span><small>цена по вашему рецепту</small></a><a href="../progresivne-naocare/"><span>Varilux</span><small>прогрессивные линзы</small></a><a href="../decije-naocare/"><span>Детские очки</span><small>оправы и линзы для детей</small></a><a href="../stellest/"><span>Stellest</span><small>контроль миопии у детей</small></a><a href="../suncane-naocare-sa-dioptrijom/"><span>Солнцезащитные с диоптриями</span><small>тонированные, поляризационные, фотохромные</small></a><a href="./" class="active" aria-current="page"><span>Контактные линзы</span><small>заказ линз</small></a></div></div></div><a href="../okviri/">Каталог</a><a href="../#team">Команда</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a>
       </nav>
       <nav class="lang" aria-label="Language"><a href="../../kontaktna-sociva/" hreflang="sr" lang="sr">SR</a><a href="../../hu/kontaktna-sociva/" hreflang="hu" lang="hu">HU</a><a href="../../en/kontaktna-sociva/" hreflang="en" lang="en">EN</a><a href="../../ru/kontaktna-sociva/" hreflang="ru" lang="ru" class="active" aria-current="page">RU</a></nav>
       <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-controls="overlay" aria-expanded="false"><span class="menu-word">Меню</span><span class="bars"></span></button>
@@ -188,7 +207,7 @@
     <ul class="nav-list">
       <li><a href="../#about">О нас</a></li>
       <li><a href="../#services">Услуги и цены</a></li><li class="nav-sub"><a href="../izrada-naocara/">Изготовление очков<small>оправы, линзы, своя мастерская</small></a></li><li class="nav-sub"><a href="../cena-stakala/">Цена линз<small>цена по вашему рецепту</small></a></li><li class="nav-sub"><a href="../progresivne-naocare/">Varilux<small>прогрессивные линзы</small></a></li><li class="nav-sub"><a href="../decije-naocare/">Детские очки<small>оправы и линзы для детей</small></a></li><li class="nav-sub"><a href="../stellest/">Stellest<small>контроль миопии у детей</small></a></li><li class="nav-sub"><a href="../suncane-naocare-sa-dioptrijom/">Солнцезащитные с диоптриями<small>тонированные, поляризационные, фотохромные</small></a></li><li class="nav-sub"><a href="./">Контактные линзы<small>заказ линз</small></a></li>
-      <li><a href="../okviri/">Оправы</a></li>
+      <li><a href="../okviri/">Каталог</a></li>
       <li><a href="../#team">Команда</a></li>
       <li><a href="../#faq">Вопросы</a></li>
       <li><a href="../#contacts">Контакты</a></li>
@@ -228,25 +247,23 @@
   <div class="accordion"><div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Вы подбираете контактные линзы?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Да. Определяем диоптрии и подбираем линзы и параметры, которые вам подходят. Запишитесь по телефону.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Какие контактные линзы вы заказываете?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Любые линзы, доступные в Сербии: Alcon, Johnson & Johnson (Acuvue), CooperVision, Bausch + Lomb — однодневные, двухнедельные, ежемесячные и торические.</div></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Сколько ждать линзы?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Срок зависит от поставщика — сообщим, как только проверим наличие. Торические линзы (при астигматизме) могут идти до 8 недель.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Нужно ли платить заранее?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">За стандартные линзы — нет, оплата при получении наличными или картой. Торические и линзы с редкими параметрами заказываем по предоплате, кроме клиентов, которые уже заказывали у нас линзы.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Отправляете ли линзы почтой?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Нет, линзы забираете сами в Optika Ginter, Trg Republike 25, Нови-Сад.</div></div></div>
-<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Где найти параметры моих линз?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">На коробке линз или в рецепте: SPH (сфера), BC (базовая кривизна), DIA (диаметр), для торических — ещё CYL и AX.</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Нужно ли платить заранее?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">За стандартные линзы — нет, оплата при получении наличными или картой. Торические и линзы с редкими параметрами заказываем по предоплате, кроме клиентов, которые уже заказывали у нас линзы.</div></div></div></div>
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Контактные линзы в Нови-Саде", "serviceType": "Contact lenses", "description": "Подбор и заказ контактных линз в Нови-Саде. Air Optix в наличии, однодневные, месячные и торические на заказ. Trg Republike 25.", "url": "https://optikaginter.rs/ru/kontaktna-sociva/", "areaServed": {"@type": "City", "name": "Novi Sad"}, "brand": [{"@type": "Brand", "name": "Alcon"}, {"@type": "Brand", "name": "Bausch + Lomb"}, {"@type": "Brand", "name": "CooperVision"}, {"@type": "Brand", "name": "Johnson & Johnson"}], "provider": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/", "telephone": "+381213832131", "address": {"@type": "PostalAddress", "streetAddress": "Trg Republike 25", "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Вы подбираете контактные линзы?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Определяем диоптрии и подбираем линзы и параметры, которые вам подходят. Запишитесь по телефону."}}, {"@type": "Question", "name": "Какие контактные линзы вы заказываете?", "acceptedAnswer": {"@type": "Answer", "text": "Любые линзы, доступные в Сербии: Alcon, Johnson & Johnson (Acuvue), CooperVision, Bausch + Lomb — однодневные, двухнедельные, ежемесячные и торические."}}, {"@type": "Question", "name": "Сколько ждать линзы?", "acceptedAnswer": {"@type": "Answer", "text": "Срок зависит от поставщика — сообщим, как только проверим наличие. Торические линзы (при астигматизме) могут идти до 8 недель."}}, {"@type": "Question", "name": "Нужно ли платить заранее?", "acceptedAnswer": {"@type": "Answer", "text": "За стандартные линзы — нет, оплата при получении наличными или картой. Торические и линзы с редкими параметрами заказываем по предоплате, кроме клиентов, которые уже заказывали у нас линзы."}}, {"@type": "Question", "name": "Отправляете ли линзы почтой?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, линзы забираете сами в Optika Ginter, Trg Republike 25, Нови-Сад."}}, {"@type": "Question", "name": "Где найти параметры моих линз?", "acceptedAnswer": {"@type": "Answer", "text": "На коробке линз или в рецепте: SPH (сфера), BC (базовая кривизна), DIA (диаметр), для торических — ещё CYL и AX."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Вы подбираете контактные линзы?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Определяем диоптрии и подбираем линзы и параметры, которые вам подходят. Запишитесь по телефону."}}, {"@type": "Question", "name": "Какие контактные линзы вы заказываете?", "acceptedAnswer": {"@type": "Answer", "text": "Любые линзы, доступные в Сербии: Alcon, Johnson & Johnson (Acuvue), CooperVision, Bausch + Lomb — однодневные, двухнедельные, ежемесячные и торические."}}, {"@type": "Question", "name": "Сколько ждать линзы?", "acceptedAnswer": {"@type": "Answer", "text": "Срок зависит от поставщика — сообщим, как только проверим наличие. Торические линзы (при астигматизме) могут идти до 8 недель."}}, {"@type": "Question", "name": "Нужно ли платить заранее?", "acceptedAnswer": {"@type": "Answer", "text": "За стандартные линзы — нет, оплата при получении наличными или картой. Торические и линзы с редкими параметрами заказываем по предоплате, кроме клиентов, которые уже заказывали у нас линзы."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://optikaginter.rs/ru/"}, {"@type": "ListItem", "position": 2, "name": "Контактные линзы", "item": "https://optikaginter.rs/ru/kontaktna-sociva/"}]}</script>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=37#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=38#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Навигация</span>
         <ul>
           <li><a href="../#about">О нас</a></li>
           <li><a href="../#services">Услуги и цены</a></li>
-          <li><a href="../okviri/">Оправы</a></li>
+          <li><a href="../okviri/">Каталог</a></li>
           <li><a href="../izrada-naocara/">Изготовление очков</a></li>
           <li><a href="../cena-stakala/">Цена линз</a></li>
           <li><a href="../decije-naocare/">Детские очки</a></li>
