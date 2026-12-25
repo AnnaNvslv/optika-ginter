@@ -1,5 +1,10 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 (6) — SEO: cena stakala; Stellest okviri od 3.900 (Ana odobrila)
+- `/cena-stakala/`: novi title sa cenom i novi description, 4 jezika (`rx_title`, `rx_desc` u promo_content.py). Pri promeni cena ispraviti ručno
+- `/stellest/`: dečiji okviri «od 3.900 RSD» (bilo 4.500), 4 jezika
+- Title progresivnih i Stellest NE menjati do 16.01.2027: promenjeni su 16.12, čeka se poređenje u Search Console
+
 ## 2026-12-25 (5) — karusel i telefon (Ana)
 - Strelice: SVG umesto znakova ← →, uvek crni krug sa zlatnom ivicom (ranije su menjale boju i pomerale se). Slajd traje 4 s (bilo 7), prelaz 0,5 s
 - Redosled (`SLIDE_ORDER` u promo_content.py): Ray-Ban, cena stakala, dečiji okviri, Stellest, Vogue, na kraju sunčane na akciji
