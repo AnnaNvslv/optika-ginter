@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 (2) — baner Vogue; uklonjen slajd «Novi okviri» sa karticama (Ana)
+- Drugi slajd: Vogue, 4 okvira, isti izgled kao Ray-Ban. Baneri brendova su sada spisak `BRAND_BANNERS` u `promo_content.py` (brend, šifre fotografija, opis, rok `until`); novi baner = novi red + fotografije u `img/baner/`
+- Stari slajd sa karticama novih okvira uklonjen iz `hero_slides()`. ASSET_V → 40
+
 ## 2026-12-25 — baner Ray-Ban, prvi slajd na početnoj (Ana odobrila svetlu varijantu)
 - Novi prvi slajd «Novi Ray-Ban okviri su već u salonu!» (4 jezika): isečene fotografije tri okvira na svetloj pozadini, bez kartica i cena; dugme vodi na /okviri/ray-ban/ istog jezika
 - Fotografije: `img/baner/<šifra>-480|1180.webp` (providna pozadina); tekstovi i rok: `RB_BANNER` i `_RB` u `promo_content.py`; izgled: `.hs-s-rb` / `.rb-*` u `page.html`; HTML: `_rb_slide()` u `build.py`

@@ -7,14 +7,14 @@ from stellest_content import ST, st_prices, ST_PRICE
 from varilux_content import VX, vx_prices
 from info_content import INFO, INFO_SLUGS
 from frames_seo_content import FS, BRAND_NAME, plural
-from promo_content import RB_BANNER, PROMO, TELEGRAM, RX_SLUG
+from promo_content import BRAND_BANNERS, PROMO, TELEGRAM, RX_SLUG
 from draft_content import *
 
 DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "39"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "40"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -908,35 +908,31 @@ def _hs_bg(name, root):
     return (f'<img class="hs-bg" src="{root}img/hs-{name}-1400.webp" srcset="{root}img/hs-{name}-700.webp 700w, {root}img/hs-{name}-1400.webp 1400w" '
             f'sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true">')
 
-def _rb_slide(P, root, lp):
-    """Baner Ray-Ban: (naslov, sadržaj). Isečene fotografije (providna pozadina) u img/baner/."""
-    a, b, l2 = P["rb_h"]
-    head = f'{a} <br class="rb-m"><span class="rb-n">Ray-Ban</span>{" " + b if b else ""}<br><span class="rb-l">{l2}</span>'
-    imgs = "".join(f'<img class="rb-{c}" src="{root}img/baner/{n}-1180.webp" srcset="{root}img/baner/{n}-480.webp 480w, {root}img/baner/{n}-1180.webp 1180w" '
-                   f'sizes="(min-width:900px) {46 if c == "c" else 27}vw, {89 if c == "c" else 61}vw" alt="{alt}">' for (n, c), alt in zip(RB_BANNER["imgs"], P["rb_alt"]))
-    return (f'{a} Ray-Ban {b} {l2}'.replace("  ", " "),
-            f'<div class="hs-in rb-in"><h2 class="hs-h">{head}</h2><div class="rb-stage"><div class="rb-art"><span class="rb-plate" aria-hidden="true"></span>{imgs}</div></div>'
-            f'<div class="hs-ctas"><a class="hs-cta" href="{lp}okviri/ray-ban/">{P["rb_cta"]} <span aria-hidden="true">→</span></a><span class="rb-addr">{P["rb_addr"]}</span></div></div>')
+def _brand_slide(B, lang, P, root, lp):
+    """Baner brenda: (naslov, sadržaj). Isečene fotografije (providna pozadina) u img/baner/."""
+    a, b, l2 = P["bb_h"]; n = B["brand"]; cta = P["bb_cta"].format(b=n)
+    head = f'{a} <br class="rb-m"><span class="rb-n">{n}</span>{" " + b if b else ""}<br><span class="rb-l">{l2}</span>'
+    imgs = "".join(f'<img class="rb-{c}" src="{root}img/baner/{f}-1180.webp" srcset="{root}img/baner/{f}-480.webp 480w, {root}img/baner/{f}-1180.webp 1180w" '
+                   f'sizes="(min-width:900px) {46 if big else 27}vw, {89 if big else 61}vw" alt="{n}, {alt}">' for (f, c, big), alt in zip(B["imgs"], B["alt"][lang]))
+    return (f'{a} {n} {b} {l2}'.replace("  ", " "),
+            f'<div class="hs-in rb-in"><h2 class="hs-h">{head}</h2><div class="rb-stage"><div class="rb-art rb-n{len(B["imgs"])}"><span class="rb-plate" aria-hidden="true"></span>{imgs}</div></div>'
+            f'<div class="hs-ctas"><a class="hs-cta" href="{lp}okviri/{B["slug"]}/">{cta} <span aria-hidden="true">→</span></a><span class="rb-addr">{P["bb_addr"]}</span></div></div>')
 
 def hero_slides(lang, root, lp=""):
     """root — put do korena sajta (slike); lp — put do početne ovog jezika (linkovi ostaju na istom jeziku)."""
     P = PROMO[lang]; iv = info_vals(lang); allf = _fr_all(); slides = []
     today = TODAY_D
     arrow = ' <span aria-hidden="true">→</span>'
-    if today <= RB_BANNER["until"]:
-        rbt, rbb = _rb_slide(P, root, lp)
-        slides.append(("rb", "", "", rbt, "", rbb, ""))
+    for B in BRAND_BANNERS:
+        if today <= B["until"]:
+            bt, bb = _brand_slide(B, lang, P, root, lp)
+            slides.append(("rb", "", "", bt, "", bb, ""))
     sun = [f for f in allf if f.get("category") == "suncani" and f["is_sale"]]
     if sun:
         pct = max(round((1 - f["sale_price"] / f["price"]) * 100) for f in sun)
         cards = "".join(_hs_card(f, lang, root, lp) for f in _pick_brands(sorted(sun, key=lambda f: f["final"]), 4))
         slides.append(("sale", "sun", P["sl_sale_k"], P["sl_sale_h"].format(pct=pct), P["sl_sale_p"], f'<div class="hs-grid">{cards}</div>',
                        f'<a class="hs-cta" href="{lp}okviri/?vrsta=suncani&amp;akcija=1">{P["sl_sale_cta"]}{arrow}</a>'))
-    new = sorted(allf, key=lambda f: (bool(f.get("new_until") and f["new_until"] >= today), str(f.get("created_at") or "")), reverse=True)
-    if new:
-        cards = "".join(_hs_card(f, lang, root, lp) for f in _pick_brands(new[:16], 4))
-        slides.append(("new", "new", P["sl_new_k"], P["sl_new_h"], P["sl_new_p"], f'<div class="hs-grid">{cards}</div>',
-                       f'<a class="hs-cta" href="{lp}okviri/?sort=new">{P["sl_new_cta"]}{arrow}</a>'))
     kids = sorted([f for f in allf if f.get("gender") == "deciji"], key=lambda f: str(f.get("created_at") or ""), reverse=True)
     cards = "".join(_hs_card(f, lang, root, lp) for f in _pick_brands(kids, 4))
     slides.append(("kids", "kids", P["sl_kids_k"], P["sl_kids_h"].format(**iv), P["sl_kids_p"], f'<div class="hs-grid">{cards}</div>',

@@ -245,20 +245,25 @@ for _l in PROMO: PROMO[_l].update(_OK[_l])
 _AX = {"sr": "Osa je broj od 0 do 180.", "hu": "A tengely 0 és 180 közötti szám.", "en": "The axis is a number from 0 to 180.", "ru": "Ось — число от 0 до 180."}
 for _l in PROMO: PROMO[_l]["e_ax"] = _AX[_l]
 
-# ── Baner Ray-Ban (Ana, 25.12.2026) — prvi slajd na početnoj: isečene fotografije okvira, bez kartica ──
-RB_BANNER = dict(
-    until="2027-01-24",  # posle ovog datuma slajd nestaje sam (kad ističe i oznaka «Novo»)
-    # (fajl img/baner/<sifra>-480|1180.webp, klasa, širina, visina)
-    imgs=[("1163", "a"), ("1164", "b"), ("1156", "c")],
-)
-_RB = {
-    "sr": dict(rb_h=("Novi", "okviri", "su već u salonu!"), rb_cta="Pogledajte Ray-Ban", rb_addr="Trg Republike 25, Novi Sad",
-               rb_alt=("Ray-Ban, svetlobraon ovalni okvir", "Ray-Ban, metalni okvir sa zelenim drškama", "Ray-Ban, havana okvir")),
-    "hu": dict(rb_h=("Az új", "keretek", "már az üzletünkben!"), rb_cta="Ray-Ban keretek", rb_addr="Trg Republike 25, Újvidék",
-               rb_alt=("Ray-Ban, világosbarna ovális keret", "Ray-Ban, fémkeret zöld szárakkal", "Ray-Ban, havanna színű keret")),
-    "en": dict(rb_h=("New", "frames", "are now in store!"), rb_cta="View Ray-Ban", rb_addr="Trg Republike 25, Novi Sad",
-               rb_alt=("Ray-Ban, light brown oval frame", "Ray-Ban, metal frame with green temples", "Ray-Ban, havana frame")),
-    "ru": dict(rb_h=("Новые оправы", "", "уже в салоне!"), rb_cta="Смотреть Ray-Ban", rb_addr="Trg Republike 25, Нови-Сад",
-               rb_alt=("Ray-Ban, светло-коричневая овальная оправа", "Ray-Ban, металлическая оправа с зелёными заушниками", "Ray-Ban, оправа цвета гавана")),
+# ── Baneri brendova (Ana, 25.12.2026) — prvi slajdovi na početnoj: isečene fotografije okvira, bez kartica ──
+# until — posle ovog datuma slajd nestaje sam (kad ističe oznaka «Novo»).
+# imgs — (šifra = img/baner/<šifra>-480|1180.webp, klasa položaja u page.html, da li je veliki okvir); redosled opisa u alt je isti
+BRAND_BANNERS = [
+    dict(key="rayban", brand="Ray-Ban", slug="ray-ban", until="2027-01-24", imgs=[("1163", "a", 0), ("1164", "b", 0), ("1156", "c", 1)], alt=dict(
+        sr=("svetlobraon ovalni okvir", "metalni okvir sa zelenim drškama", "havana okvir"),
+        hu=("világosbarna ovális keret", "fémkeret zöld szárakkal", "havanna színű keret"),
+        en=("light brown oval frame", "metal frame with green temples", "havana frame"),
+        ru=("светло-коричневая овальная оправа", "металлическая оправа с зелёными заушниками", "оправа цвета гавана"))),
+    dict(key="vogue", brand="Vogue", slug="vogue", until="2027-01-24", imgs=[("1150", "d", 0), ("1166", "e", 0), ("1171", "f", 1), ("1167", "g", 0)], alt=dict(
+        sr=("okvir bez rama sa zlatnim karikama", "metalni okvir cat-eye oblika", "crni ovalni okvir", "okrugli metalni okvir"),
+        hu=("keret nélküli szemüveg arany láncszemekkel", "cat-eye fémkeret", "fekete ovális keret", "kerek fémkeret"),
+        en=("rimless frame with gold links", "metal cat-eye frame", "black oval frame", "round metal frame"),
+        ru=("оправа без ободка с золотистыми звеньями", "металлическая оправа «кошачий глаз»", "чёрная овальная оправа", "круглая металлическая оправа"))),
+]
+_BB = {  # naslov: reč pre brenda, reč posle brenda, drugi red; {b} = brend
+    "sr": dict(bb_h=("Novi", "okviri", "su već u salonu!"), bb_cta="Pogledajte {b}", bb_addr="Trg Republike 25, Novi Sad"),
+    "hu": dict(bb_h=("Az új", "keretek", "már az üzletünkben!"), bb_cta="{b} keretek", bb_addr="Trg Republike 25, Újvidék"),
+    "en": dict(bb_h=("New", "frames", "are now in store!"), bb_cta="View {b}", bb_addr="Trg Republike 25, Novi Sad"),
+    "ru": dict(bb_h=("Новые оправы", "", "уже в салоне!"), bb_cta="Смотреть {b}", bb_addr="Trg Republike 25, Нови-Сад"),
 }
-for _l, _d in _RB.items(): PROMO[_l].update(_d)
+for _l, _d in _BB.items(): PROMO[_l].update(_d)
