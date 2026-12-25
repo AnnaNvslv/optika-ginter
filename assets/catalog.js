@@ -277,7 +277,7 @@ function openFrame(id, push = true, rez = false){
     const im = fmBody.querySelector('.fm-track img');
     toForm(); if (im && !im.complete) im.addEventListener('load', toForm, { once: true });
   }
-  if (push) history.replaceState(null, '', '#' + f.id);
+  if (push) history.pushState({ fm: f.id }, '', '#' + f.id);
   $('#fmClose').focus({ preventScroll: true }); // inače na računaru vraća karticu na vrh (dugme «Rezervišite»)
 }
 
@@ -306,10 +306,22 @@ function bindCarousel(n){
   mark(0);
 }
 
+function hideFrame(){ fm.classList.remove('open'); document.body.classList.remove('fm-open'); }
 function closeFrame(){
-  fm.classList.remove('open'); document.body.classList.remove('fm-open');
-  history.replaceState(null, '', location.pathname + location.search);
+  if (!fm.classList.contains('open')) return;
+  hideFrame();
+  if (history.state && history.state.fm) history.back();   // kartica otvorena iz kataloga — skida svoj korak iz istorije
+  else history.replaceState(null, '', location.pathname + location.search);
 }
+// «Nazad» (dugme telefona / pregledača): uvećana fotografija → kartica → katalog, korak po korak
+function syncHistory(){
+  const st = history.state || {}, id = location.hash.slice(1);
+  if (!st.lb && lb.classList.contains('open')) hideZoom();
+  if (!id) { if (fm.classList.contains('open')) hideFrame(); return; }
+  if (!fm.classList.contains('open')) openFrame(id, false);
+  if (st.lb && !lb.classList.contains('open') && fm.classList.contains('open')) showZoom(st.lb, st.alt);
+}
+addEventListener('popstate', syncHistory);
 $('#fmClose').addEventListener('click', closeFrame);
 fm.addEventListener('click', e => { if (e.target === fm) closeFrame(); });
 document.addEventListener('keydown', e => {
@@ -327,6 +339,7 @@ function openFromHash(){ const id = location.hash.slice(1); if (/^[0-9a-f-]{36}$
   const q = new URLSearchParams(location.search), rez = q.has('rez');
   if (rez) { q.delete('rez'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
   openFrame(id, false, rez);
+  if (history.state && history.state.lb) syncHistory();
 } }
 
 // ── uvećanje fotografije ──
@@ -360,12 +373,21 @@ function zoomAt(nz, px, py, anim){
   apply(anim);
 }
 function openZoom(src, alt){
+  showZoom(src, alt);
+  history.pushState({ ...(history.state || {}), lb: src, alt: alt || '' }, '', location.href);
+}
+function showZoom(src, alt){
   lbImg.src = src; lbImg.alt = alt || '';
   z = 1; tx = 0; ty = 0; apply();
   lb.classList.add('open');
   lb.querySelector('.lb-close').focus();
 }
-function closeZoom(){ lb.classList.remove('open'); pts.clear(); gest = null; }
+function hideZoom(){ lb.classList.remove('open'); pts.clear(); gest = null; }
+function closeZoom(){
+  if (!lb.classList.contains('open')) return;
+  hideZoom();
+  if (history.state && history.state.lb) history.back();
+}
 lb.querySelector('.lb-close').addEventListener('click', closeZoom);
 lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(z * Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY); }, { passive: false });
 lb.addEventListener('pointerdown', e => {

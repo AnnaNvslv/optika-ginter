@@ -1,5 +1,8 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 (8) — katalog: dugme «Nazad» korak po korak (Ana)
+- Uvećana fotografija → kartica okvira → katalog (isto mesto na strani); ranije je «Nazad» odmah izbacivalo iz kartice. `history.pushState` u `openFrame`/`openZoom`, `syncHistory()` u catalog.js. ASSET_V → 45
+
 ## 2026-12-25 (7) — katalog: bez skoka i brži filteri (Ana odobrila)
 - Skok pri učitavanju (CLS 0,27 → 0): mesto za okvire ostaje rezervisano i dok piše «učitavanje» (`.cat-grid.is-loading`); ranije je `:empty` prestajao da važi čim se pojavi poruka
 - Kartice van ekrana se ne crtaju dok se ne dođe do njih (`content-visibility:auto`)
