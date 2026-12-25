@@ -19,12 +19,12 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-image.jpg?v=9">
 <meta property="og:locale" content="sr_RS">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=42">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=43">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=42">
-<link rel="stylesheet" href="../assets/catalog.css?v=42">
+<link rel="stylesheet" href="../assets/site.css?v=43">
+<link rel="stylesheet" href="../assets/catalog.css?v=43">
 <style>
 .st-why .st-text p{ font-size:16px; }
 .st-why-v{ display:grid; gap:22px; }
@@ -209,6 +209,7 @@
 .main-nav a.active{ color:var(--gold-light); border-color:var(--gold-light); }
 .sub-top{ padding:150px 0 40px; }
 @media(min-width:900px){ .sub-top{ padding:170px 0 48px; } }
+@media(max-width:759px){ .sub-top{ padding:104px 0 26px; } }
 .sub-rule{ display:block; width:40px; height:1px; background:var(--gold); margin-top:26px; }
 .f-legal{ font-size:13px; line-height:1.9; opacity:.7; }
 .f-legal a{ border-bottom:1px solid rgba(210,180,126,.5); }
@@ -220,8 +221,8 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=42#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=42#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=43#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=43#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Meni">
@@ -316,7 +317,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=42#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=43#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigacija</span>
         <ul>
@@ -370,7 +371,7 @@ document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',(
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') setNav(false); });
 </script>
 <script>window.RX_CFG={"lang": "sr", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Hvala, vaš recept je primljen", "ok": "Javićemo vam se uskoro.", "e_sph": "Upišite sferu bar za jedno oko.", "e_ax": "Osa je broj od 0 do 180.", "e_name": "Upišite ime.", "e_email": "Upišite ispravan e-mail.", "e_phone": "Upišite ispravan broj telefona.", "e_consent": "Potvrdite saglasnost za obradu podataka.", "e_rate": "Previše upita za kratko vreme. Pokušajte kasnije ili nas pozovite.", "e_server": "Greška pri slanju. Pozovite nas: ", "e_contact": "Upišite kontakt za odgovor.", "ok_cat_p": "U međuvremenu pogledajte okvire koje imamo u salonu.", "ok_cat": "Katalog okvira", "plan": "0 (plan)", "c_lab": {"email": "E-mail", "viber": "Broj za Viber", "telegram": "Telegram: @korisničko ime ili broj", "whatsapp": "Broj za WhatsApp", "poziv": "Broj telefona"}}, "page": "decije-naocare", "catalog": "../okviri/"};</script>
-<script src="../assets/recept.js?v=42"></script>
+<script src="../assets/recept.js?v=43"></script>
 <script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>
 <script>
 document.querySelectorAll('.accordion').forEach(acc=>{

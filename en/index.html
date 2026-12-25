@@ -21,11 +21,11 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=42">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=43">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=42">
+<link rel="stylesheet" href="../assets/site.css?v=43">
 <style>
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .hide-sm{ display:none; } @media(min-width:560px){ .hide-sm{ display:inline; } }
@@ -61,6 +61,16 @@
 .hero-cat{ display:inline-flex; gap:10px; margin-top:22px; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; color:var(--gold-light); border-bottom:1px solid rgba(210,180,126,.5); padding-bottom:5px; transition:gap .3s, border-color .3s; }
 .hero-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:0 28px; }
 .hero-cat:hover{ gap:16px; border-color:var(--gold-light); }
+.hero-logo-m{ display:none; }
+/* telefon: umesto velikog logotipa uzana traka — naziv, slogan, dva dugmeta; baneri su odmah na prvom ekranu */
+@media(max-width:759px){
+  .hero-panel{ padding:14px 22px 18px; }
+  .hero-logo, .hero-rule, .hero-panel .btn.gold{ display:none; }
+  .hero-logo-m{ display:block; width:200px; height:auto; aspect-ratio:570.93/37.24; color:var(--gold-light); margin:0 auto; }
+  .hero-tag{ margin-top:9px; font-size:clamp(17px,4.9vw,20px); line-height:1.25; max-width:none; }
+  .hero-links{ width:100%; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:13px; }
+  .hero-links .hero-cat{ margin:0; min-height:44px; align-items:center; justify-content:center; text-align:center; gap:6px; padding:4px 8px; font-size:11px; line-height:1.3; letter-spacing:.08em; border:1px solid var(--gold-light); }
+}
 .brand-group .link-gold{ margin-top:28px; }
 .btn-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:38px; }
 .btn-row .btn{ margin-top:0; }
@@ -79,15 +89,24 @@
 }
 .callbar svg{ width:16px; height:16px; fill:currentColor; }
 .f-legal{ font-size:13px; line-height:1.9; opacity:.7; }
+@media(max-width:759px){
+  .team-grid{ gap:22px; }
+  .member{ display:grid; grid-template-columns:112px 1fr; column-gap:16px; align-content:start; grid-template-rows:auto auto auto 1fr; }
+  .member > *{ grid-column:2; }
+  .member > .ph{ grid-column:1; grid-row:1/span 6; margin:0; align-self:start; }
+  .member h3{ font-size:23px; } .member .owner-role{ margin-top:4px; } .member p{ margin-top:8px; font-size:14.5px; line-height:1.5; }
+  .btn-row{ margin-top:24px; }
+  .pay{ margin-top:18px; }
+}
 
 /* ===== slajder akcija (hero, desno) ===== */
 .hero-promo{ background:var(--black); color:#fff; display:grid; }
 .hero-promo::after{ display:none; }
 .hero-promo img{ position:static; inset:auto; }
 .hs{ position:relative; display:grid; min-height:100%; overflow:hidden; }
-.hs-slide{ grid-area:1/1; position:relative; display:flex; flex-direction:column; justify-content:center; padding:40px 22px 112px; opacity:0; visibility:hidden; transition:opacity .8s var(--ease), visibility 0s .8s; }
-.hs-slide.is-on{ opacity:1; visibility:visible; transition:opacity .8s var(--ease); }
-.hero-promo .hs-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform 7s linear; }
+.hs-slide{ grid-area:1/1; position:relative; display:flex; flex-direction:column; justify-content:center; padding:40px 22px 112px; opacity:0; visibility:hidden; transition:opacity .5s var(--ease), visibility 0s .5s; }
+.hs-slide.is-on{ opacity:1; visibility:visible; transition:opacity .5s var(--ease); }
+.hero-promo .hs-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform 5s linear; }
 .hs-slide.is-on .hs-bg{ transform:scale(1.18); }
 .hs-slide::before{ content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(160deg,rgba(18,16,13,.72),rgba(18,16,13,.38) 60%,rgba(18,16,13,.6)); }
 .hs-in{ position:relative; z-index:2; }
@@ -128,11 +147,12 @@
 .hs-dot::before{ content:''; position:absolute; left:0; right:0; top:12px; height:5px; background:rgba(255,255,255,.35); border-radius:3px; }
 .hs-dot i{ position:absolute; left:0; top:12px; height:5px; width:0; background:#fff; border-radius:3px; }
 .hs-dot.is-on i{ width:100%; }
-.hs.playing .hs-dot.is-on i{ animation:hsfill 7s linear forwards; }
+.hs.playing .hs-dot.is-on i{ animation:hsfill 4s linear forwards; }
 .hs.paused .hs-dot.is-on i{ animation-play-state:paused; }
 @keyframes hsfill{ from{ width:0 } to{ width:100% } }
-.hs-arr{ flex:0 0 52px; width:52px; height:52px; border-radius:50%; border:0; background:#fff; color:var(--black); font-size:22px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.3); transition:background .3s, transform .3s; }
-.hs-arr:hover{ background:var(--gold-light); transform:scale(1.06); }
+.hs-arr{ -webkit-appearance:none; appearance:none; flex:0 0 48px; width:48px; height:48px; padding:0; border-radius:50%; border:1px solid var(--gold-light); background:var(--black); color:var(--gold-light); cursor:pointer; display:grid; place-items:center; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.hs-arr svg{ display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+@media(hover:hover){ .hs-arr{ transition:border-color .2s, color .2s; } .hs-arr:hover{ border-color:#fff; color:#fff; } }
 @media(min-width:900px){ .hs-slide{ padding:84px 56px 124px; } .hs-nav{ left:56px; right:56px; bottom:36px; } }
 @media(max-width:599px){ .hs-grid .hs-f:nth-child(n+3){ display:none; } }
 @media(max-width:759px){ .hs-p{ font-size:19px; } .hs-lead{ font-size:15.5px; } .hs-cta{ padding:13px 16px; letter-spacing:.14em; } }
@@ -163,7 +183,6 @@
 .rb-addr{ font-size:17px; color:#3d382e; }
 .hs:has(.hs-lt.is-on) .hs-dot::before{ background:rgba(18,16,13,.22); }
 .hs:has(.hs-lt.is-on) .hs-dot i{ background:var(--black); }
-.hs:has(.hs-lt.is-on) .hs-arr{ background:var(--black); color:#E9CF9C; }
 @media(min-width:600px){
   .hs-s-rb{ justify-content:center; }
   .rb-m{ display:none; }
@@ -212,6 +231,41 @@
   /* foto je produžena udesno (1600×630): na niskim širokim ekranima vidi se više pozadine, logotipi se ne seku */
   .hero-promo .st-ph img{ object-position:0 50%; }
 }
+/* računar: slajdovi staju i na niske ekrane (dugme ne ulazi u strelice) */
+@media(min-width:900px){
+  .hs-slide:not(.hs-lt){ align-self:start; height:max(584px,calc(100vh - 76px)); padding:clamp(18px,4.5vh,84px) 56px 108px; }
+  .hs-slide:not(.hs-lt) .hs-h{ font-size:clamp(34px,min(4.2vw,6.2vh),62px); margin-top:clamp(8px,1.6vh,16px); text-wrap:balance; }
+  .hs-slide:not(.hs-lt) .hs-lead{ margin-top:clamp(6px,1.2vh,12px); font-size:clamp(15px,2vh,17px); max-width:640px; }
+  .hs-grid, .hs-rx{ margin-top:clamp(12px,2.4vh,24px); }
+  .hs-ctas{ margin-top:clamp(12px,2.4vh,26px); }
+  .hs-ph{ aspect-ratio:auto; height:clamp(100px,19vh,230px); }
+}
+@media(min-width:900px) and (max-height:800px){ .hs-rx-top{ display:none; } .hs-rx{ padding:6px 20px 2px; } .hs-rx-r{ padding:7px 0; } .hs-cta{ padding:13px 20px; } .hs-t{ padding:7px 14px 9px; } }
+/* telefon: niži slajdovi */
+@media(max-width:599px){
+  .hs-slide{ padding:20px 22px 74px; }
+  .hs-nav{ bottom:14px; }
+  .hs-arr{ flex-basis:44px; width:44px; height:44px; }
+  .hs-k{ font-size:11px; padding:6px 10px; }
+  .hs-h{ margin-top:12px; font-size:clamp(28px,8.6vw,40px); }
+  .hs-lead{ margin-top:8px; }
+  .hs-grid, .hs-rx{ margin-top:16px; }
+  .hs-ctas{ margin-top:16px; }
+  .hs-s-rb{ padding:18px 22px 74px; }
+  .hs-s-rb .rb-m{ display:none; }
+  .hs-s-rb .hs-h, .hs-s-rb .hs-h:lang(hu){ font-size:clamp(25px,8.5vw,46px); }
+  .rb-stage{ margin-top:8px; }
+  .rb-art{ width:95%; margin:0 auto; } .rb-n4{ width:86%; }
+  .hs-h{ text-wrap:balance; }
+  .hs-ph{ aspect-ratio:3/2; } .hs-t{ padding:7px 12px 9px; }
+  .rb-plate{ width:140%; }
+  .hs-s-rb .hs-ctas{ margin-top:12px; }
+  .hs-s-st{ --pl:clamp(32px,10vw,60px); padding:0 0 74px; }
+  .st-ph{ aspect-ratio:1080/760; }
+  .hero-promo .st-ph img{ object-position:50% 0; }
+  .st-tx{ gap:14px 24px; }
+  .hs-s-st .hs-h{ font-size:clamp(25px,8.3vw,46px); }
+}
 @media(prefers-reduced-motion:reduce){ .hs-slide, .hero-promo .hs-bg{ transition:none; } .hs-slide.is-on .hs-bg{ transform:scale(1.08); } }
 .member-tg{ margin-top:18px; }
 .ig-link{ display:inline-flex; align-items:center; gap:12px; }
@@ -237,6 +291,23 @@
 .about-why li{ color:var(--ink-soft); font-size:15.5px; line-height:1.5; padding-left:18px; position:relative; }
 .about-why li::before{ content:''; position:absolute; left:0; top:.7em; width:6px; height:6px; background:var(--gold); }
 .about-why b{ color:var(--ink); font-weight:600; }
+@media(max-width:619px){
+  .sv-grid{ gap:0; border-top:1px solid var(--gold); }
+  .sv-card{ display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:14px; row-gap:1px; align-items:center; background:none; border:0; border-bottom:1px solid var(--line); padding:11px 24px 11px 0; }
+  .sv-n{ font-size:20px; padding-right:0; } .sv-s{ grid-column:1; font-size:13px; line-height:1.35; }
+  .sv-p{ grid-column:2; grid-row:1/span 2; margin:0; padding:0; font-size:13px; line-height:1.3; text-align:right; max-width:126px; }
+  .sv-p{ overflow-wrap:break-word; }
+  .sv-a{ top:50%; right:0; transform:translateY(-50%); }
+  .sv-card:hover{ transform:none; box-shadow:none; }
+}
+@media(max-width:359px){ .sv-p{ max-width:92px; } }
+@media(max-width:759px){
+  .br-strip{ margin-top:24px; } .br-row{ margin-right:-24px; padding-right:24px; } .br-row .brand-tile{ min-width:0; min-height:46px; }
+  .about-why{ margin-top:16px; gap:8px; }
+  .contacts-grid{ grid-template-columns:minmax(0,1fr); }
+  .btn-row{ gap:8px; flex-wrap:nowrap; } .btn-row .btn{ flex:1 1 auto; padding:14px 10px; font-size:11px; letter-spacing:.1em; text-align:center; display:inline-flex; align-items:center; justify-content:center; }
+  .member .ph-corners{ display:none; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/en/", "image": "https://optikaginter.rs/img/og-image.jpg?v=9", "logo": "https://optikaginter.rs/img/og-image.jpg?v=9", "telephone": "+381213832131", "email": "optikaginter@yahoo.com", "foundingDate": "2019", "priceRange": "RSD", "description": "Family-run optician in central Novi Sad: free eye refraction, glasses ready from 1 day, contact lenses, sunglasses. Trg Republike 25.", "address": {"@type": "PostalAddress", "streetAddress": "Trg Republike 25", "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00"}], "paymentAccepted": "Cash, Credit Card", "currenciesAccepted": "RSD", "knowsLanguage": ["sr", "hu", "en", "ru"], "brand": [{"@type": "Brand", "name": "Ray-Ban"}, {"@type": "Brand", "name": "Armani Exchange"}, {"@type": "Brand", "name": "Calvin Klein"}, {"@type": "Brand", "name": "Guess"}, {"@type": "Brand", "name": "Gant"}, {"@type": "Brand", "name": "Timberland"}, {"@type": "Brand", "name": "Vogue"}, {"@type": "Brand", "name": "INVU"}, {"@type": "Brand", "name": "Romeo"}], "sameAs": ["https://www.instagram.com/optika_ginter/"], "hasMap": "https://www.google.com/maps/search/?api=1&query=Optika+Ginter+Trg+Republike+25+Novi+Sad"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I have my prescription checked with you, or do I need a doctor's prescription?", "acceptedAnswer": {"@type": "Answer", "text": "You can always have your prescription checked with us — a doctor's prescription isn't required. We recommend booking ahead so the optometrist can give you their full attention."}}, {"@type": "Question", "name": "What if my prescription is complex?", "acceptedAnswer": {"@type": "Answer", "text": "No problem — we select and make glasses of any complexity."}}, {"@type": "Question", "name": "How long does it take to make glasses?", "acceptedAnswer": {"@type": "Answer", "text": "Lenses usually arrive within 1–5 days. Most often your glasses are ready the next day. Complex lenses can take a little longer."}}, {"@type": "Question", "name": "How much does fitting cost?", "acceptedAnswer": {"@type": "Answer", "text": "Fitting lenses into one of our frames is free."}}, {"@type": "Question", "name": "Can you put lenses into my own frame?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, fitting lenses into your frame costs 500 RSD. Client frames are accepted without warranty."}}]}</script>
@@ -247,8 +318,8 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="./" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=42#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=42#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../assets/logos.svg?v=43#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../assets/logos.svg?v=43#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Menu">
@@ -281,14 +352,15 @@
 <main>
 <section class="hero" id="top">
   <div class="hero-panel">
-    <h1 style="margin:0"><svg class="logo hero-logo" style="aspect-ratio:429.19/132.70" aria-hidden="true"><use href="../assets/logos.svg?v=42#lg-full"/></svg><span class="sr-only">Optika Ginter — optician in central Novi Sad</span></h1>
+    <h1 style="margin:0"><svg class="logo hero-logo" style="aspect-ratio:429.19/132.70" aria-hidden="true"><use href="../assets/logos.svg?v=43#lg-full"/></svg><span class="sr-only">Optika Ginter — optician in central Novi Sad</span></h1>
+    <svg class="logo hero-logo-m" aria-hidden="true"><use href="../assets/logos.svg?v=43#lg-hz"/></svg>
     <span class="hero-rule"></span>
     <p class="hero-tag">Good vision can be affordable.</p>
     <a href="tel:+381213832131" class="btn gold"><span>Book an appointment<span class="hide-sm"> · 021 383 2131</span></span></a>
     <div class="hero-links"><a href="okviri/" class="hero-cat">Frame catalogue <span aria-hidden="true">→</span></a><a href="cena-stakala/" class="hero-cat">Get a lens price <span aria-hidden="true">→</span></a></div>
   </div>
   <div class="hero-photo hero-promo">
-<div class="hs" id="heroSlider" aria-roledescription="carousel"><div class="hs-slide hs-lt hs-s-rb is-on" role="group" aria-roledescription="slide" aria-label="1 / 6"><div class="hs-in rb-in"><h2 class="hs-h">New <br class="rb-m"><span class="rb-n">Ray-Ban</span> frames<br><span class="rb-l">are now in store!</span></h2><div class="rb-stage"><div class="rb-art rb-n3"><span class="rb-plate" aria-hidden="true"></span><img class="rb-a" src="../img/baner/1163-1180.webp" srcset="../img/baner/1163-480.webp 480w, ../img/baner/1163-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Ray-Ban, light brown oval frame"><img class="rb-b" src="../img/baner/1164-1180.webp" srcset="../img/baner/1164-480.webp 480w, ../img/baner/1164-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Ray-Ban, metal frame with green temples"><img class="rb-c" src="../img/baner/1156-1180.webp" srcset="../img/baner/1156-480.webp 480w, ../img/baner/1156-1180.webp 1180w" sizes="(min-width:900px) 46vw, 89vw" alt="Ray-Ban, havana frame"></div></div><div class="hs-ctas"><a class="hs-cta" href="okviri/ray-ban/">View Ray-Ban <span aria-hidden="true">→</span></a><span class="rb-addr">Trg Republike 25, Novi Sad</span></div></div></div><div class="hs-slide hs-lt hs-s-rb" role="group" aria-roledescription="slide" aria-label="2 / 6" aria-hidden="true"><div class="hs-in rb-in"><h2 class="hs-h">New <br class="rb-m"><span class="rb-n">Vogue</span> frames<br><span class="rb-l">are now in store!</span></h2><div class="rb-stage"><div class="rb-art rb-n4"><span class="rb-plate" aria-hidden="true"></span><img class="rb-d" src="../img/baner/1150-1180.webp" srcset="../img/baner/1150-480.webp 480w, ../img/baner/1150-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Vogue, rimless frame with gold links"><img class="rb-e" src="../img/baner/1166-1180.webp" srcset="../img/baner/1166-480.webp 480w, ../img/baner/1166-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Vogue, metal cat-eye frame"><img class="rb-f" src="../img/baner/1171-1180.webp" srcset="../img/baner/1171-480.webp 480w, ../img/baner/1171-1180.webp 1180w" sizes="(min-width:900px) 46vw, 89vw" alt="Vogue, black oval frame"><img class="rb-g" src="../img/baner/1167-1180.webp" srcset="../img/baner/1167-480.webp 480w, ../img/baner/1167-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Vogue, round metal frame"></div></div><div class="hs-ctas"><a class="hs-cta" href="okviri/vogue/">View Vogue <span aria-hidden="true">→</span></a><span class="rb-addr">Trg Republike 25, Novi Sad</span></div></div></div><div class="hs-slide hs-lt hs-s-st" role="group" aria-roledescription="slide" aria-label="3 / 6" aria-hidden="true"><div class="st-ph"><picture><source media="(min-width:900px)" srcset="../img/baner/stellest-1600.webp"><img src="../img/baner/stellest-tel-1080.webp" alt="Boy wearing glasses with Stellest lenses"></picture><div class="st-pl"><s>19,600 RSD</s><b>17,640 RSD</b><span>per lens</span><i>−10%</i></div></div><div class="st-tx"><h2 class="hs-h"><span class="rb-n">Stellest</span> lenses<br><span class="rb-l">for kids with myopia</span></h2><a class="hs-cta" href="stellest/">Learn more <span aria-hidden="true">→</span></a></div></div><div class="hs-slide hs-s-sale" role="group" aria-roledescription="slide" aria-label="4 / 6" aria-hidden="true"><img class="hs-bg" src="../img/hs-sun-1400.webp?v=9" srcset="../img/hs-sun-700.webp?v=9 700w, ../img/hs-sun-1400.webp?v=9 1400w" sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true"><div class="hs-in"><span class="hs-k">Sale</span><h2 class="hs-h">Sunglasses up to −40%</h2><p class="hs-lead">Limited number of models.</p><div class="hs-grid"><a class="hs-f" href="okviri/invu/ib-22519-b-00e27e/"><span class="hs-ph"><img src="/img/k/00e27e25-d42e-462f-811c-88b73bde3511/1796137238165-f2lynx-480.webp" srcset="/img/k/00e27e25-d42e-462f-811c-88b73bde3511/1796137238165-f2lynx-480.webp 480w, /img/k/00e27e25-d42e-462f-811c-88b73bde3511/1796137238165-f2lynx-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="INVU IB 22519 B" loading="lazy" width="400" height="300"><span class="hs-pct">−40%</span></span><span class="hs-t"><span class="hs-b">INVU</span><span class="hs-p"><s>8,000 RSD</s>4,800 RSD</span></span></a><a class="hs-f" href="okviri/invu/v2804c-74c122/"><span class="hs-ph"><img src="/img/k/74c1220b-7e51-495d-a4aa-2fd476d36bc9/1796136555555-yljxp7-480.webp" srcset="/img/k/74c1220b-7e51-495d-a4aa-2fd476d36bc9/1796136555555-yljxp7-480.webp 480w, /img/k/74c1220b-7e51-495d-a4aa-2fd476d36bc9/1796136555555-yljxp7-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="INVU V2804C" loading="lazy" width="400" height="300"><span class="hs-pct">−40%</span></span><span class="hs-t"><span class="hs-b">INVU</span><span class="hs-p"><s>8,000 RSD</s>4,800 RSD</span></span></a><a class="hs-f" href="okviri/invu/ib-12514d-97aef7/"><span class="hs-ph"><img src="/img/k/97aef789-679e-44b2-b65b-5829651b5c3a/1797591153699-uiq63h-480.webp" srcset="/img/k/97aef789-679e-44b2-b65b-5829651b5c3a/1797591153699-uiq63h-480.webp 480w, /img/k/97aef789-679e-44b2-b65b-5829651b5c3a/1797591153699-uiq63h-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="INVU IB 12514D" loading="lazy" width="400" height="300"><span class="hs-pct">−30%</span></span><span class="hs-t"><span class="hs-b">INVU</span><span class="hs-p"><s>8,000 RSD</s>5,600 RSD</span></span></a><a class="hs-f" href="okviri/invu/ib-22505-g-977bf4/"><span class="hs-ph"><img src="/img/k/977bf4d4-da95-431e-bf4e-3a26c18c3e5a/1796137318478-yrymr4-480.webp" srcset="/img/k/977bf4d4-da95-431e-bf4e-3a26c18c3e5a/1796137318478-yrymr4-480.webp 480w, /img/k/977bf4d4-da95-431e-bf4e-3a26c18c3e5a/1796137318478-yrymr4-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="INVU IB 22505 G" loading="lazy" width="400" height="300"><span class="hs-pct">−40%</span></span><span class="hs-t"><span class="hs-b">INVU</span><span class="hs-p"><s>9,900 RSD</s>5,940 RSD</span></span></a></div><div class="hs-ctas"><a class="hs-cta" href="okviri/?vrsta=suncani&amp;akcija=1">Shop the sale <span aria-hidden="true">→</span></a></div></div></div><div class="hs-slide hs-s-kids" role="group" aria-roledescription="slide" aria-label="5 / 6" aria-hidden="true"><img class="hs-bg" src="../img/hs-kids-1400.webp?v=9" srcset="../img/hs-kids-700.webp?v=9 700w, ../img/hs-kids-1400.webp?v=9 1400w" sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true"><div class="hs-in"><span class="hs-k">For kids</span><h2 class="hs-h">Kids' frames from 3,900 RSD</h2><p class="hs-lead">Lenses from 2,000 RSD a pair · ready from 1 day</p><div class="hs-grid"><a class="hs-f" href="okviri/calissa/ca-0004-9191-fec589/"><span class="hs-ph"><img src="/img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-480.webp" srcset="/img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-480.webp 480w, /img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="Calissa CA 0004 9191" loading="lazy" width="400" height="300"></span><span class="hs-t"><span class="hs-b">Calissa</span><span class="hs-p">4,500 RSD</span></span></a><a class="hs-f" href="okviri/guess/gu-50143-090-46eea3/"><span class="hs-ph"><img src="/img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-480.webp" srcset="/img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-480.webp 480w, /img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="Guess GU 50143 090" loading="lazy" width="400" height="300"></span><span class="hs-t"><span class="hs-b">Guess</span><span class="hs-p">8,400 RSD</span></span></a><a class="hs-f" href="okviri/az-kids/9868g-f9c92e/"><span class="hs-ph"><img src="/img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-480.webp" srcset="/img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-480.webp 480w, /img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="AZ Kids 9868G" loading="lazy" width="400" height="300"></span><span class="hs-t"><span class="hs-b">AZ Kids</span><span class="hs-p">3,900 RSD</span></span></a><a class="hs-f" href="okviri/einar/j6040c-d52f6d/"><span class="hs-ph"><img src="/img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-480.webp" srcset="/img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-480.webp 480w, /img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="Einar J6040C" loading="lazy" width="400" height="300"></span><span class="hs-t"><span class="hs-b">Einar</span><span class="hs-p">3,900 RSD</span></span></a></div><div class="hs-ctas"><a class="hs-cta" href="okviri/?pol=deciji">Choose a kids' frame <span aria-hidden="true">→</span></a><a class="hs-cta hs-cta-2" href="cena-stakala/?za=dete">Price for your prescription <span aria-hidden="true">→</span></a></div></div></div><div class="hs-slide hs-s-rx" role="group" aria-roledescription="slide" aria-label="6 / 6" aria-hidden="true"><img class="hs-bg" src="../img/hs-wall-1400.webp?v=9" srcset="../img/hs-wall-700.webp?v=9 700w, ../img/hs-wall-1400.webp?v=9 1400w" sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true"><div class="hs-in"><span class="hs-k">No calls, no queues</span><h2 class="hs-h">Get your glasses price from home</h2><p class="hs-lead">Enter your prescription — we'll send the lens price and lead time via Viber, Telegram or e-mail.</p><div class="hs-rx"><div class="hs-rx-top"><span>OD</span><i>SPH −1,75</i><i>CYL −0,50</i><i>AX 180</i></div><div class="hs-rx-r"><span>Lenses</span><b>from 2,000 RSD a pair</b></div><div class="hs-rx-r"><span>Anti-reflective</span><b>from 3,200 RSD a pair</b></div><div class="hs-rx-r"><span>Ready</span><b>from 1 day</b></div></div><div class="hs-ctas"><a class="hs-cta" href="cena-stakala/">Get a price <span aria-hidden="true">→</span></a></div></div></div><div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="Previous">←</button><div class="hs-bars"><button type="button" class="hs-dot is-on" aria-label="New Ray-Ban frames are now in store!"><i></i></button><button type="button" class="hs-dot" aria-label="New Vogue frames are now in store!"><i></i></button><button type="button" class="hs-dot" aria-label="Stellest lenses for kids with myopia"><i></i></button><button type="button" class="hs-dot" aria-label="Sunglasses up to −40%"><i></i></button><button type="button" class="hs-dot" aria-label="Kids' frames from 3,900 RSD"><i></i></button><button type="button" class="hs-dot" aria-label="Get your glasses price from home"><i></i></button></div><button type="button" class="hs-arr" data-d="1" aria-label="Next">→</button></div></div>
+<div class="hs" id="heroSlider" aria-roledescription="carousel"><div class="hs-slide hs-lt hs-s-rb is-on" role="group" aria-roledescription="slide" aria-label="1 / 6"><div class="hs-in rb-in"><h2 class="hs-h">New <br class="rb-m"><span class="rb-n">Ray-Ban</span> frames<br><span class="rb-l">are now in store!</span></h2><div class="rb-stage"><div class="rb-art rb-n3"><span class="rb-plate" aria-hidden="true"></span><img class="rb-a" src="../img/baner/1163-1180.webp" srcset="../img/baner/1163-480.webp 480w, ../img/baner/1163-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Ray-Ban, light brown oval frame"><img class="rb-b" src="../img/baner/1164-1180.webp" srcset="../img/baner/1164-480.webp 480w, ../img/baner/1164-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Ray-Ban, metal frame with green temples"><img class="rb-c" src="../img/baner/1156-1180.webp" srcset="../img/baner/1156-480.webp 480w, ../img/baner/1156-1180.webp 1180w" sizes="(min-width:900px) 46vw, 89vw" alt="Ray-Ban, havana frame"></div></div><div class="hs-ctas"><a class="hs-cta" href="okviri/ray-ban/">View Ray-Ban <span aria-hidden="true">→</span></a><span class="rb-addr">Trg Republike 25, Novi Sad</span></div></div></div><div class="hs-slide hs-s-rx" role="group" aria-roledescription="slide" aria-label="2 / 6" aria-hidden="true"><img class="hs-bg" src="../img/hs-wall-1400.webp?v=9" srcset="../img/hs-wall-700.webp?v=9 700w, ../img/hs-wall-1400.webp?v=9 1400w" sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true"><div class="hs-in"><span class="hs-k">No calls, no queues</span><h2 class="hs-h">Get your glasses price from home</h2><p class="hs-lead">Enter your prescription — we'll send the lens price and lead time via Viber, Telegram or e-mail.</p><div class="hs-rx"><div class="hs-rx-top"><span>OD</span><i>SPH −1,75</i><i>CYL −0,50</i><i>AX 180</i></div><div class="hs-rx-r"><span>Lenses</span><b>from 2,000 RSD a pair</b></div><div class="hs-rx-r"><span>Anti-reflective</span><b>from 3,200 RSD a pair</b></div><div class="hs-rx-r"><span>Ready</span><b>from 1 day</b></div></div><div class="hs-ctas"><a class="hs-cta" href="cena-stakala/">Get a price <span aria-hidden="true">→</span></a></div></div></div><div class="hs-slide hs-s-kids" role="group" aria-roledescription="slide" aria-label="3 / 6" aria-hidden="true"><img class="hs-bg" src="../img/hs-kids-1400.webp?v=9" srcset="../img/hs-kids-700.webp?v=9 700w, ../img/hs-kids-1400.webp?v=9 1400w" sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true"><div class="hs-in"><span class="hs-k">For kids</span><h2 class="hs-h">Kids' frames from 3,900 RSD</h2><p class="hs-lead">Lenses from 2,000 RSD a pair · ready from 1 day</p><div class="hs-grid"><a class="hs-f" href="okviri/calissa/ca-0004-9191-fec589/"><span class="hs-ph"><img src="/img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-480.webp" srcset="/img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-480.webp 480w, /img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="Calissa CA 0004 9191" loading="lazy" width="400" height="300"></span><span class="hs-t"><span class="hs-b">Calissa</span><span class="hs-p">4,500 RSD</span></span></a><a class="hs-f" href="okviri/guess/gu-50143-090-46eea3/"><span class="hs-ph"><img src="/img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-480.webp" srcset="/img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-480.webp 480w, /img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="Guess GU 50143 090" loading="lazy" width="400" height="300"></span><span class="hs-t"><span class="hs-b">Guess</span><span class="hs-p">8,400 RSD</span></span></a><a class="hs-f" href="okviri/az-kids/9868g-f9c92e/"><span class="hs-ph"><img src="/img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-480.webp" srcset="/img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-480.webp 480w, /img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="AZ Kids 9868G" loading="lazy" width="400" height="300"></span><span class="hs-t"><span class="hs-b">AZ Kids</span><span class="hs-p">3,900 RSD</span></span></a><a class="hs-f" href="okviri/einar/j6040c-d52f6d/"><span class="hs-ph"><img src="/img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-480.webp" srcset="/img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-480.webp 480w, /img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="Einar J6040C" loading="lazy" width="400" height="300"></span><span class="hs-t"><span class="hs-b">Einar</span><span class="hs-p">3,900 RSD</span></span></a></div><div class="hs-ctas"><a class="hs-cta" href="okviri/?pol=deciji">Choose a kids' frame <span aria-hidden="true">→</span></a><a class="hs-cta hs-cta-2" href="cena-stakala/?za=dete">Price for your prescription <span aria-hidden="true">→</span></a></div></div></div><div class="hs-slide hs-lt hs-s-st" role="group" aria-roledescription="slide" aria-label="4 / 6" aria-hidden="true"><div class="st-ph"><picture><source media="(min-width:900px)" srcset="../img/baner/stellest-1600.webp"><img src="../img/baner/stellest-tel-1080.webp" alt="Boy wearing glasses with Stellest lenses"></picture><div class="st-pl"><s>19,600 RSD</s><b>17,640 RSD</b><span>per lens</span><i>−10%</i></div></div><div class="st-tx"><h2 class="hs-h"><span class="rb-n">Stellest</span> lenses<br><span class="rb-l">for kids with myopia</span></h2><a class="hs-cta" href="stellest/">Learn more <span aria-hidden="true">→</span></a></div></div><div class="hs-slide hs-lt hs-s-rb" role="group" aria-roledescription="slide" aria-label="5 / 6" aria-hidden="true"><div class="hs-in rb-in"><h2 class="hs-h">New <br class="rb-m"><span class="rb-n">Vogue</span> frames<br><span class="rb-l">are now in store!</span></h2><div class="rb-stage"><div class="rb-art rb-n4"><span class="rb-plate" aria-hidden="true"></span><img class="rb-d" src="../img/baner/1150-1180.webp" srcset="../img/baner/1150-480.webp 480w, ../img/baner/1150-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Vogue, rimless frame with gold links"><img class="rb-e" src="../img/baner/1166-1180.webp" srcset="../img/baner/1166-480.webp 480w, ../img/baner/1166-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Vogue, metal cat-eye frame"><img class="rb-f" src="../img/baner/1171-1180.webp" srcset="../img/baner/1171-480.webp 480w, ../img/baner/1171-1180.webp 1180w" sizes="(min-width:900px) 46vw, 89vw" alt="Vogue, black oval frame"><img class="rb-g" src="../img/baner/1167-1180.webp" srcset="../img/baner/1167-480.webp 480w, ../img/baner/1167-1180.webp 1180w" sizes="(min-width:900px) 27vw, 61vw" alt="Vogue, round metal frame"></div></div><div class="hs-ctas"><a class="hs-cta" href="okviri/vogue/">View Vogue <span aria-hidden="true">→</span></a><span class="rb-addr">Trg Republike 25, Novi Sad</span></div></div></div><div class="hs-slide hs-s-sale" role="group" aria-roledescription="slide" aria-label="6 / 6" aria-hidden="true"><img class="hs-bg" src="../img/hs-sun-1400.webp?v=9" srcset="../img/hs-sun-700.webp?v=9 700w, ../img/hs-sun-1400.webp?v=9 1400w" sizes="(min-width:900px) 60vw, 100vw" alt="" aria-hidden="true"><div class="hs-in"><span class="hs-k">Sale</span><h2 class="hs-h">Sunglasses up to −40%</h2><p class="hs-lead">Limited number of models.</p><div class="hs-grid"><a class="hs-f" href="okviri/invu/ib-22519-b-00e27e/"><span class="hs-ph"><img src="/img/k/00e27e25-d42e-462f-811c-88b73bde3511/1796137238165-f2lynx-480.webp" srcset="/img/k/00e27e25-d42e-462f-811c-88b73bde3511/1796137238165-f2lynx-480.webp 480w, /img/k/00e27e25-d42e-462f-811c-88b73bde3511/1796137238165-f2lynx-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="INVU IB 22519 B" loading="lazy" width="400" height="300"><span class="hs-pct">−40%</span></span><span class="hs-t"><span class="hs-b">INVU</span><span class="hs-p"><s>8,000 RSD</s>4,800 RSD</span></span></a><a class="hs-f" href="okviri/invu/v2804c-74c122/"><span class="hs-ph"><img src="/img/k/74c1220b-7e51-495d-a4aa-2fd476d36bc9/1796136555555-yljxp7-480.webp" srcset="/img/k/74c1220b-7e51-495d-a4aa-2fd476d36bc9/1796136555555-yljxp7-480.webp 480w, /img/k/74c1220b-7e51-495d-a4aa-2fd476d36bc9/1796136555555-yljxp7-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="INVU V2804C" loading="lazy" width="400" height="300"><span class="hs-pct">−40%</span></span><span class="hs-t"><span class="hs-b">INVU</span><span class="hs-p"><s>8,000 RSD</s>4,800 RSD</span></span></a><a class="hs-f" href="okviri/invu/ib-12514d-97aef7/"><span class="hs-ph"><img src="/img/k/97aef789-679e-44b2-b65b-5829651b5c3a/1797591153699-uiq63h-480.webp" srcset="/img/k/97aef789-679e-44b2-b65b-5829651b5c3a/1797591153699-uiq63h-480.webp 480w, /img/k/97aef789-679e-44b2-b65b-5829651b5c3a/1797591153699-uiq63h-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="INVU IB 12514D" loading="lazy" width="400" height="300"><span class="hs-pct">−30%</span></span><span class="hs-t"><span class="hs-b">INVU</span><span class="hs-p"><s>8,000 RSD</s>5,600 RSD</span></span></a><a class="hs-f" href="okviri/invu/ib-22505-g-977bf4/"><span class="hs-ph"><img src="/img/k/977bf4d4-da95-431e-bf4e-3a26c18c3e5a/1796137318478-yrymr4-480.webp" srcset="/img/k/977bf4d4-da95-431e-bf4e-3a26c18c3e5a/1796137318478-yrymr4-480.webp 480w, /img/k/977bf4d4-da95-431e-bf4e-3a26c18c3e5a/1796137318478-yrymr4-960.webp 960w" sizes="(min-width:900px) 20vw, 45vw" alt="INVU IB 22505 G" loading="lazy" width="400" height="300"><span class="hs-pct">−40%</span></span><span class="hs-t"><span class="hs-b">INVU</span><span class="hs-p"><s>9,900 RSD</s>5,940 RSD</span></span></a></div><div class="hs-ctas"><a class="hs-cta" href="okviri/?vrsta=suncani&amp;akcija=1">Shop the sale <span aria-hidden="true">→</span></a></div></div></div><div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="hs-bars"><button type="button" class="hs-dot is-on" aria-label="New Ray-Ban frames are now in store!"><i></i></button><button type="button" class="hs-dot" aria-label="Get your glasses price from home"><i></i></button><button type="button" class="hs-dot" aria-label="Kids' frames from 3,900 RSD"><i></i></button><button type="button" class="hs-dot" aria-label="Stellest lenses for kids with myopia"><i></i></button><button type="button" class="hs-dot" aria-label="New Vogue frames are now in store!"><i></i></button><button type="button" class="hs-dot" aria-label="Sunglasses up to −40%"><i></i></button></div><button type="button" class="hs-arr" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div>
   </div>
 </section>
 
@@ -385,7 +457,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=42#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../assets/logos.svg?v=43#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigation</span>
         <ul>
@@ -425,14 +497,14 @@
 
 <script>
 
-// Slajder akcija: sam menja slajdove (7 s, traka napretka), staje na hover/dodir; strelice, trake, swipe
+// Slajder akcija: sam menja slajdove (4 s, traka napretka), staje na hover/dodir; strelice, trake, swipe
 (function(){
   const r=document.getElementById('heroSlider'); if(!r) return;
   const S=[...r.querySelectorAll('.hs-slide')], D=[...r.querySelectorAll('.hs-dot')]; if(S.length<2) return;
   let i=0, t=null; const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const go=n=>{ i=(n+S.length)%S.length; S.forEach((s,k)=>{ s.classList.toggle('is-on',k===i); s.setAttribute('aria-hidden',k===i?'false':'true'); s.inert=k!==i; });
     D.forEach((d,k)=>{ d.classList.toggle('is-on',k===i); const b=d.firstElementChild; b.style.animation='none'; void b.offsetWidth; b.style.animation=''; }); };
-  const play=()=>{ if(still) return; clearInterval(t); r.classList.add('playing'); r.classList.remove('paused'); t=setInterval(()=>go(i+1),7000); };
+  const play=()=>{ if(still) return; clearInterval(t); r.classList.add('playing'); r.classList.remove('paused'); t=setInterval(()=>go(i+1),4000); };
   const stop=()=>{ clearInterval(t); r.classList.add('paused'); };
   S.forEach((s,k)=>{ s.inert=k!==0; });
   D.forEach((d,k)=>d.addEventListener('click',()=>{ go(k); play(); }));
