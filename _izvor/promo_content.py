@@ -267,3 +267,12 @@ _BB = {  # naslov: reč pre brenda, reč posle brenda, drugi red; {b} = brend
     "ru": dict(bb_h=("Новые оправы", "", "уже в салоне!"), bb_cta="Смотреть {b}", bb_addr="Trg Republike 25, Нови-Сад"),
 }
 for _l, _d in _BB.items(): PROMO[_l].update(_d)
+
+# ── Baner Stellest (Ana, 25.12.2026) — posle baner brendova; cena iz stellest_content.ST_PRICE, uvek −10% ──
+_STB = {
+    "sr": dict(stb_h=("", "stakla", "za decu sa miopijom"), stb_u="za jedno staklo", stb_cta="Saznajte više", stb_alt="Dečak u naočarima sa Stellest staklima"),
+    "hu": dict(stb_h=("", "lencsék", "myopiás gyerekeknek"), stb_u="egy lencse ára", stb_cta="Részletek", stb_alt="Kisfiú Stellest lencsés szemüvegben"),
+    "en": dict(stb_h=("", "lenses", "for kids with myopia"), stb_u="per lens", stb_cta="Learn more", stb_alt="Boy wearing glasses with Stellest lenses"),
+    "ru": dict(stb_h=("Линзы", "", "для детей с миопией"), stb_u="за одну линзу", stb_cta="Подробнее", stb_alt="Мальчик в очках с линзами Stellest"),
+}
+for _l, _d in _STB.items(): PROMO[_l].update(_d)

@@ -1,5 +1,8 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 (3) — baner Stellest, treći slajd (Ana)
+- Fotografija Essilor (dečak), žuta pločica: cena jednog stakla iz `ST_PRICE["clear"]` −10%, precrtana preporučena cena, krug «−10%»; dugme vodi na /stellest/ istog jezika. HTML: `_stellest_slide()`; tekstovi `_STB`; izgled `.hs-s-st`, `.st-*`; fotografije `img/baner/stellest-*.webp`. ASSET_V → 41
+
 ## 2026-12-25 (2) — baner Vogue; uklonjen slajd «Novi okviri» sa karticama (Ana)
 - Drugi slajd: Vogue, 4 okvira, isti izgled kao Ray-Ban. Baneri brendova su sada spisak `BRAND_BANNERS` u `promo_content.py` (brend, šifre fotografija, opis, rok `until`); novi baner = novi red + fotografije u `img/baner/`
 - Stari slajd sa karticama novih okvira uklonjen iz `hero_slides()`. ASSET_V → 40

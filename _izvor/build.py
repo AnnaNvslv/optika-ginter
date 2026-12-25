@@ -14,7 +14,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "40"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "41"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -918,6 +918,16 @@ def _brand_slide(B, lang, P, root, lp):
             f'<div class="hs-in rb-in"><h2 class="hs-h">{head}</h2><div class="rb-stage"><div class="rb-art rb-n{len(B["imgs"])}"><span class="rb-plate" aria-hidden="true"></span>{imgs}</div></div>'
             f'<div class="hs-ctas"><a class="hs-cta" href="{lp}okviri/{B["slug"]}/">{cta} <span aria-hidden="true">→</span></a><span class="rb-addr">{P["bb_addr"]}</span></div></div>')
 
+def _stellest_slide(lang, P, root, lp):
+    """Baner Stellest: fotografija Essilor, žuta pločica sa cenom jednog stakla (−10%)."""
+    a, b, l2 = P["stb_h"]; full = ST_PRICE["clear"]; nb = lambda x: money(x, lang).replace(" ", "\u00a0")
+    pre, post = (a + " " if a else ""), (" " + b if b else "")
+    return (f'{pre}Stellest{post} {l2}',
+            f'<div class="st-ph"><picture><source media="(min-width:900px)" srcset="{root}img/baner/stellest-1200.webp"><img src="{root}img/baner/stellest-tel-1080.webp" alt="{P["stb_alt"]}"></picture>'
+            f'<div class="st-pl"><s>{nb(full)}</s><b>{nb(round(full * .9))}</b><span>{P["stb_u"]}</span><i>−10%</i></div></div>'
+            f'<div class="st-tx"><h2 class="hs-h">{pre}<span class="rb-n">Stellest</span>{post}<br><span class="rb-l">{l2}</span></h2>'
+            f'<a class="hs-cta" href="{lp}stellest/">{P["stb_cta"]} <span aria-hidden="true">→</span></a></div>')
+
 def hero_slides(lang, root, lp=""):
     """root — put do korena sajta (slike); lp — put do početne ovog jezika (linkovi ostaju na istom jeziku)."""
     P = PROMO[lang]; iv = info_vals(lang); allf = _fr_all(); slides = []
@@ -927,6 +937,8 @@ def hero_slides(lang, root, lp=""):
         if today <= B["until"]:
             bt, bb = _brand_slide(B, lang, P, root, lp)
             slides.append(("rb", "", "", bt, "", bb, ""))
+    bt, bb = _stellest_slide(lang, P, root, lp)
+    slides.append(("st", "", "", bt, "", bb, ""))
     sun = [f for f in allf if f.get("category") == "suncani" and f["is_sale"]]
     if sun:
         pct = max(round((1 - f["sale_price"] / f["price"]) * 100) for f in sun)
@@ -948,8 +960,8 @@ def hero_slides(lang, root, lp=""):
     for i, (k, bg, kick, h, lead, body, cta) in enumerate(slides):
         h, lead = nb(h), nb(lead)
         hid = "" if not i else ' aria-hidden="true"'
-        if k == "rb":
-            out.append(f'<div class="hs-slide hs-s-rb{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>{body}</div>')
+        if k in ("rb", "st"):
+            out.append(f'<div class="hs-slide hs-lt hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>{body}</div>')
             continue
         out.append(f'<div class="hs-slide hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>'
                    f'{_hs_bg(bg, root)}<div class="hs-in"><span class="hs-k">{kick}</span><h2 class="hs-h">{h}</h2><p class="hs-lead">{lead}</p>{body}<div class="hs-ctas">{cta}</div></div></div>')
