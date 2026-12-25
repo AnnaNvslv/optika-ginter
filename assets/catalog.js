@@ -55,14 +55,16 @@ function sorted(rows){
 
 window.CAT_STATE = () => ({ cat: state.cat, gender: state.gender, sale: state.sale, brand: state.brand, price: state.price, sort: state.sort });
 async function load(){
+  grid.classList.add('is-loading');
   grid.innerHTML = `<p class="cat-msg">${esc(T.cat_loading)}</p>`;
-  const cols = 'id,code,brand,model,gender,category,price,sale_price,discount_type,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru,has_clip_on,has_strap,has_stoppers,is_antivandal,material,color,size,sun_lens_type,sun_lens_material,polarized,uv_protection,filter_category,photos,desc_sr,desc_hu,desc_en,desc_ru,new_until,created_at,sort_order,is_sold';
+  const cols = `id,code,brand,model,gender,category,price,sale_price,discount_type,discount_reason,discount_reason_hu,discount_reason_en,discount_reason_ru,has_clip_on,has_strap,has_stoppers,is_antivandal,material,color,size,sun_lens_type,sun_lens_material,polarized,uv_protection,filter_category,photos,desc_sr${L === 'sr' ? '' : ',desc_' + L},new_until,created_at,sort_order,is_sold`;
   const url = `${C.url}/rest/v1/frames?select=${cols}&is_published=eq.true&deleted_at=is.null&order=sort_order.asc,created_at.desc`;
   try {
     const r = await fetch(url, { headers: { apikey: C.key } });
     if (!r.ok) throw new Error(r.status);
     state.frames = await r.json();
   } catch (e) {
+    grid.classList.remove('is-loading');
     grid.innerHTML = `<p class="cat-msg">${esc(T.cat_error)}<a href="tel:${C.phoneTel}">${esc(C.phone)}</a></p>`;
     return;
   }
@@ -130,6 +132,7 @@ function filtered(){
 }
 
 function render(){
+  grid.classList.remove('is-loading');
   const rows = sorted(filtered());
   countEl.textContent = rows.length ? `${rows.length} / ${state.frames.length}` : '';
   if (!rows.length) {

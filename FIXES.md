@@ -1,5 +1,10 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 (7) — katalog: bez skoka i brži filteri (Ana odobrila)
+- Skok pri učitavanju (CLS 0,27 → 0): mesto za okvire ostaje rezervisano i dok piše «učitavanje» (`.cat-grid.is-loading`); ranije je `:empty` prestajao da važi čim se pojavi poruka
+- Kartice van ekrana se ne crtaju dok se ne dođe do njih (`content-visibility:auto`)
+- Iz baze se uzima opis samo na jeziku stranice (+ srpski kao rezerva). ASSET_V → 44
+
 ## 2026-12-25 (6) — SEO: cena stakala; Stellest okviri od 3.900 (Ana odobrila)
 - `/cena-stakala/`: novi title sa cenom i novi description, 4 jezika (`rx_title`, `rx_desc` u promo_content.py). Pri promeni cena ispraviti ručno
 - `/stellest/`: dečiji okviri «od 3.900 RSD» (bilo 4.500), 4 jezika
