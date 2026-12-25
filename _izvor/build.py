@@ -14,7 +14,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "41"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "42"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -923,7 +923,7 @@ def _stellest_slide(lang, P, root, lp):
     a, b, l2 = P["stb_h"]; full = ST_PRICE["clear"]; nb = lambda x: money(x, lang).replace(" ", "\u00a0")
     pre, post = (a + " " if a else ""), (" " + b if b else "")
     return (f'{pre}Stellest{post} {l2}',
-            f'<div class="st-ph"><picture><source media="(min-width:900px)" srcset="{root}img/baner/stellest-1200.webp"><img src="{root}img/baner/stellest-tel-1080.webp" alt="{P["stb_alt"]}"></picture>'
+            f'<div class="st-ph"><picture><source media="(min-width:900px)" srcset="{root}img/baner/stellest-1600.webp"><img src="{root}img/baner/stellest-tel-1080.webp" alt="{P["stb_alt"]}"></picture>'
             f'<div class="st-pl"><s>{nb(full)}</s><b>{nb(round(full * .9))}</b><span>{P["stb_u"]}</span><i>−10%</i></div></div>'
             f'<div class="st-tx"><h2 class="hs-h">{pre}<span class="rb-n">Stellest</span>{post}<br><span class="rb-l">{l2}</span></h2>'
             f'<a class="hs-cta" href="{lp}stellest/">{P["stb_cta"]} <span aria-hidden="true">→</span></a></div>')

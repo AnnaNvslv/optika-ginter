@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 (4) — baner Stellest: logotipi više nisu isečeni (Ana)
+- Na širokim niskim ekranima (npr. 1885×903) fotografija je sekla logotipe. Pozadina produžena udesno (`img/baner/stellest-1600.webp`), veličina teksta i pločice zavisi i od visine ekrana. Provera: 20 veličina ekrana × 4 jezika × 3 banera
+- Telefoni 320 px: okviri Ray-Ban/Vogue više ne izlaze iz slajda. ASSET_V → 42
+
 ## 2026-12-25 (3) — baner Stellest, treći slajd (Ana)
 - Fotografija Essilor (dečak), žuta pločica: cena jednog stakla iz `ST_PRICE["clear"]` −10%, precrtana preporučena cena, krug «−10%»; dugme vodi na /stellest/ istog jezika. HTML: `_stellest_slide()`; tekstovi `_STB`; izgled `.hs-s-st`, `.st-*`; fotografije `img/baner/stellest-*.webp`. ASSET_V → 41
 

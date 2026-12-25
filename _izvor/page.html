@@ -121,11 +121,13 @@
 @media(min-width:900px){ .hs-slide{ padding:84px 56px 124px; } .hs-nav{ left:56px; right:56px; bottom:36px; } }
 @media(max-width:599px){ .hs-grid .hs-f:nth-child(n+3){ display:none; } }
 @media(max-width:759px){ .hs-p{ font-size:19px; } .hs-lead{ font-size:15.5px; } .hs-cta{ padding:13px 16px; letter-spacing:.14em; } }
+.hs{ grid-template-columns:minmax(0,1fr); }
+.hs-slide{ min-width:0; }
 /* baneri brendova (3 ili 4 okvira): svetla pozadina, isečene fotografije okvira */
 .hs-s-rb{ background:var(--bg); padding:34px 22px 112px; justify-content:flex-start; overflow:hidden; }
 .hs-s-rb::before{ display:none; }
-.hs-s-rb .hs-h{ position:relative; z-index:2; margin:0; color:var(--ink); font-size:clamp(36px,11.2vw,64px); line-height:1.02; }
-.hs-s-rb .hs-h:lang(hu){ font-size:clamp(34px,10.7vw,62px); }
+.hs-s-rb .hs-h{ position:relative; z-index:2; margin:0; color:var(--ink); font-size:clamp(28px,11.2vw,64px); line-height:1.02; }
+.hs-s-rb .hs-h:lang(hu){ font-size:clamp(28px,10.7vw,62px); }
 .rb-n{ color:#93713D; white-space:nowrap; } .rb-l{ white-space:nowrap; }
 .rb-stage{ margin:14px -22px 0; }
 .rb-art{ position:relative; width:100%; aspect-ratio:390/330; }
@@ -172,7 +174,7 @@
   .hs-s-rb .hs-ctas{ margin-top:8px; }
 }
 /* baner Stellest: fotografija + žuta pločica sa cenom (bez crnih ploča — dečija tema) */
-.hs-s-st{ --pl:clamp(38px,11.3vw,76px); background:var(--bg); padding:0 0 112px; justify-content:flex-start; overflow:hidden; }
+.hs-s-st{ --pl:clamp(34px,11.3vw,76px); background:var(--bg); padding:0 0 112px; justify-content:flex-start; overflow:hidden; }
 .hs-s-st::before{ display:none; }
 .st-ph{ position:relative; width:100%; aspect-ratio:1080/858; margin-bottom:calc(var(--pl)*1.75); }
 .hero-promo .st-ph img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 58%; }
@@ -183,15 +185,17 @@
 .st-pl i{ position:absolute; right:-1.35em; top:-1.35em; width:3.4em; height:3.4em; border-radius:50%; background:#C9431F; color:#fff; font-style:normal; display:flex; align-items:center; justify-content:center; transform:rotate(8deg); }
 .st-pl i{ font-size:.4em; font-weight:700; }
 .st-tx{ padding:0 22px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px 24px; }
-.hs-s-st .hs-h{ margin:0; color:var(--ink); font-size:clamp(32px,9.5vw,62px); line-height:1.05; }
+.hs-s-st .hs-h{ margin:0; color:var(--ink); font-size:clamp(26px,9.5vw,62px); line-height:1.05; }
 .hs-s-st .hs-cta{ background:var(--black); color:#E9CF9C; }
 .hs-s-st .hs-cta:hover{ background:#93713D; color:#fff; }
 @media(min-width:900px){
-  .hs-s-st{ --pl:clamp(42px,4.7vw,86px); padding:0 0 116px; align-self:start; height:max(584px,calc(100vh - 76px)); }
+  .hs-s-st{ --pl:clamp(40px,min(4.7vw,7.2vh),86px); padding:0 0 108px; align-self:start; height:max(584px,calc(100vh - 76px)); }
   .st-ph{ aspect-ratio:1200/630; flex:0 1 auto; min-height:0; margin-bottom:calc(var(--pl)*1.3); }
   .st-pl{ bottom:calc(var(--pl)*-.95); }
   .st-tx{ flex:0 0 auto; padding:0 56px; }
-  .hs-s-st .hs-h{ font-size:clamp(36px,4.1vw,74px); }
+  .hs-s-st .hs-h{ font-size:clamp(32px,min(4.1vw,6.2vh),74px); }
+  /* foto je produžena udesno (1600×630): na niskim širokim ekranima vidi se više pozadine, logotipi se ne seku */
+  .hero-promo .st-ph img{ object-position:0 50%; }
 }
 @media(prefers-reduced-motion:reduce){ .hs-slide, .hero-promo .hs-bg{ transition:none; } .hs-slide.is-on .hs-bg{ transform:scale(1.08); } }
 .member-tg{ margin-top:18px; }
