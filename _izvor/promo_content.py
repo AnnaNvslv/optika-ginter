@@ -244,3 +244,21 @@ for _l in PROMO: PROMO[_l].update(_OK[_l])
 
 _AX = {"sr": "Osa je broj od 0 do 180.", "hu": "A tengely 0 és 180 közötti szám.", "en": "The axis is a number from 0 to 180.", "ru": "Ось — число от 0 до 180."}
 for _l in PROMO: PROMO[_l]["e_ax"] = _AX[_l]
+
+# ── Baner Ray-Ban (Ana, 25.12.2026) — prvi slajd na početnoj: isečene fotografije okvira, bez kartica ──
+RB_BANNER = dict(
+    until="2027-01-24",  # posle ovog datuma slajd nestaje sam (kad ističe i oznaka «Novo»)
+    # (fajl img/baner/<sifra>-480|1180.webp, klasa, širina, visina)
+    imgs=[("1163", "a"), ("1164", "b"), ("1156", "c")],
+)
+_RB = {
+    "sr": dict(rb_h=("Novi", "okviri", "su već u salonu!"), rb_cta="Pogledajte Ray-Ban", rb_addr="Trg Republike 25, Novi Sad",
+               rb_alt=("Ray-Ban, svetlobraon ovalni okvir", "Ray-Ban, metalni okvir sa zelenim drškama", "Ray-Ban, havana okvir")),
+    "hu": dict(rb_h=("Az új", "keretek", "már az üzletünkben!"), rb_cta="Ray-Ban keretek", rb_addr="Trg Republike 25, Újvidék",
+               rb_alt=("Ray-Ban, világosbarna ovális keret", "Ray-Ban, fémkeret zöld szárakkal", "Ray-Ban, havanna színű keret")),
+    "en": dict(rb_h=("New", "frames", "are now in store!"), rb_cta="View Ray-Ban", rb_addr="Trg Republike 25, Novi Sad",
+               rb_alt=("Ray-Ban, light brown oval frame", "Ray-Ban, metal frame with green temples", "Ray-Ban, havana frame")),
+    "ru": dict(rb_h=("Новые оправы", "", "уже в салоне!"), rb_cta="Смотреть Ray-Ban", rb_addr="Trg Republike 25, Нови-Сад",
+               rb_alt=("Ray-Ban, светло-коричневая овальная оправа", "Ray-Ban, металлическая оправа с зелёными заушниками", "Ray-Ban, оправа цвета гавана")),
+}
+for _l, _d in _RB.items(): PROMO[_l].update(_d)

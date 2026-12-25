@@ -121,6 +121,45 @@
 @media(min-width:900px){ .hs-slide{ padding:84px 56px 124px; } .hs-nav{ left:56px; right:56px; bottom:36px; } }
 @media(max-width:599px){ .hs-grid .hs-f:nth-child(n+3){ display:none; } }
 @media(max-width:759px){ .hs-p{ font-size:19px; } .hs-lead{ font-size:15.5px; } .hs-cta{ padding:13px 16px; letter-spacing:.14em; } }
+/* baner Ray-Ban: svetla pozadina, isečene fotografije okvira */
+.hs-s-rb{ background:var(--bg); padding:34px 22px 112px; justify-content:flex-start; overflow:hidden; }
+.hs-s-rb::before{ display:none; }
+.hs-s-rb .hs-h{ position:relative; z-index:2; margin:0; color:var(--ink); font-size:clamp(36px,11.2vw,64px); line-height:1.02; }
+.hs-s-rb .hs-h:lang(hu){ font-size:clamp(34px,10.7vw,62px); }
+.rb-n{ color:#93713D; white-space:nowrap; } .rb-l{ white-space:nowrap; }
+.rb-stage{ margin:14px -22px 0; }
+.rb-art{ position:relative; width:100%; aspect-ratio:390/330; }
+.hero-promo .rb-art img{ position:absolute; height:auto; transform:rotate(-7deg); filter:drop-shadow(0 10px 8px rgba(60,40,10,.28)); }
+.rb-plate{ position:absolute; left:28%; top:3%; width:120%; height:82%; background:#EBDDBF; transform:rotate(-7deg); transform-origin:0 50%; }
+.hero-promo .rb-art .rb-a{ left:3%; top:5.5%; width:60.5%; }
+.hero-promo .rb-art .rb-c{ left:6.2%; top:33.3%; width:88.7%; }
+.hero-promo .rb-art .rb-b{ left:38%; top:70%; width:60.5%; }
+.hs-s-rb .hs-ctas{ position:relative; z-index:2; margin-top:18px; align-items:center; gap:12px 26px; }
+.hs-s-rb .hs-cta{ background:var(--black); color:#E9CF9C; }
+.hs-s-rb .hs-cta:hover{ background:#93713D; color:#fff; }
+.rb-addr{ font-size:17px; color:#3d382e; }
+.hs:has(.hs-s-rb.is-on) .hs-dot::before{ background:rgba(18,16,13,.22); }
+.hs:has(.hs-s-rb.is-on) .hs-dot i{ background:var(--black); }
+.hs:has(.hs-s-rb.is-on) .hs-arr{ background:var(--black); color:#E9CF9C; }
+@media(min-width:600px){
+  .hs-s-rb{ justify-content:center; }
+  .rb-m{ display:none; }
+  .rb-art{ aspect-ratio:840/455; }
+  .rb-plate{ left:35.7%; top:6%; height:84%; }
+  .hero-promo .rb-art .rb-a{ left:3.6%; top:15.4%; width:45.2%; }
+  .hero-promo .rb-art .rb-b{ left:53%; top:4.4%; width:45.2%; }
+  .hero-promo .rb-art .rb-c{ left:15.5%; top:42.2%; width:78.5%; }
+}
+@media(max-width:599px){ .rb-addr{ display:none; } }
+@media(min-width:900px){
+  .hs-s-rb{ padding:44px 56px 116px; justify-content:flex-start; align-self:start; height:max(584px,calc(100vh - 76px)); }
+  .hs:has(.hs-s-rb.is-on){ background:var(--bg); }
+  .hs-s-rb .hs-h, .hs-s-rb .hs-h:lang(hu){ font-size:clamp(40px,4.85vw,84px); }
+  .rb-in{ flex:1; min-height:0; display:flex; flex-direction:column; }
+  .rb-stage{ flex:1; min-height:0; margin:0 -56px; container-type:size; display:flex; align-items:center; justify-content:center; }
+  .rb-art{ width:min(100cqw,184.6cqh); }
+  .hs-s-rb .hs-ctas{ margin-top:8px; }
+}
 @media(prefers-reduced-motion:reduce){ .hs-slide, .hero-promo .hs-bg{ transition:none; } .hs-slide.is-on .hs-bg{ transform:scale(1.08); } }
 .member-tg{ margin-top:18px; }
 .ig-link{ display:inline-flex; align-items:center; gap:12px; }

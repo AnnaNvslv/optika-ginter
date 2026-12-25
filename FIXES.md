@@ -1,5 +1,10 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 — baner Ray-Ban, prvi slajd na početnoj (Ana odobrila svetlu varijantu)
+- Novi prvi slajd «Novi Ray-Ban okviri su već u salonu!» (4 jezika): isečene fotografije tri okvira na svetloj pozadini, bez kartica i cena; dugme vodi na /okviri/ray-ban/ istog jezika
+- Fotografije: `img/baner/<šifra>-480|1180.webp` (providna pozadina); tekstovi i rok: `RB_BANNER` i `_RB` u `promo_content.py`; izgled: `.hs-s-rb` / `.rb-*` u `page.html`; HTML: `_rb_slide()` u `build.py`
+- Slajd nestaje sam posle 24.01.2027 (`until`). ASSET_V → 39
+
 ## 2026-12-24 — nacrt prenet na glavni sajt (Ana odobrila)
 - Pojednostavljen sajt (grana `nacrt`) spojen u main, 4 jezika: početna 6 blokova (uklonjena fotografija sa citatom «Radimo da biste dobro videli»), kartice usluga, brendovi u jednom redu, kraći FAQ, bez natpisa velikim slovima iznad naslova, «Katalog» u meniju, jedinstvena tabela cena stakala (`draft_content.py`), fotografije Essilor i salona na stranicama usluga, Varilux/Stellest kraći
 - `/nacrt/` obrisan. Clarity i traka kolačića ostaju. ASSET_V → 38
