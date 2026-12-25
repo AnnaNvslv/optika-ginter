@@ -46,6 +46,16 @@
 .hero-cat{ display:inline-flex; gap:10px; margin-top:22px; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; color:var(--gold-light); border-bottom:1px solid rgba(210,180,126,.5); padding-bottom:5px; transition:gap .3s, border-color .3s; }
 .hero-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:0 28px; }
 .hero-cat:hover{ gap:16px; border-color:var(--gold-light); }
+.hero-logo-m{ display:none; }
+/* telefon: umesto velikog logotipa uzana traka — naziv, slogan, dva dugmeta; baneri su odmah na prvom ekranu */
+@media(max-width:759px){
+  .hero-panel{ padding:14px 22px 18px; }
+  .hero-logo, .hero-rule, .hero-panel .btn.gold{ display:none; }
+  .hero-logo-m{ display:block; width:200px; height:auto; aspect-ratio:570.93/37.24; color:var(--gold-light); margin:0 auto; }
+  .hero-tag{ margin-top:9px; font-size:clamp(17px,4.9vw,20px); line-height:1.25; max-width:none; }
+  .hero-links{ width:100%; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:13px; }
+  .hero-links .hero-cat{ margin:0; min-height:44px; align-items:center; justify-content:center; text-align:center; gap:6px; padding:4px 8px; font-size:11px; line-height:1.3; letter-spacing:.08em; border:1px solid var(--gold-light); }
+}
 .brand-group .link-gold{ margin-top:28px; }
 .btn-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:38px; }
 .btn-row .btn{ margin-top:0; }
@@ -64,15 +74,24 @@
 }
 .callbar svg{ width:16px; height:16px; fill:currentColor; }
 .f-legal{ font-size:13px; line-height:1.9; opacity:.7; }
+@media(max-width:759px){
+  .team-grid{ gap:22px; }
+  .member{ display:grid; grid-template-columns:112px 1fr; column-gap:16px; align-content:start; grid-template-rows:auto auto auto 1fr; }
+  .member > *{ grid-column:2; }
+  .member > .ph{ grid-column:1; grid-row:1/span 6; margin:0; align-self:start; }
+  .member h3{ font-size:23px; } .member .owner-role{ margin-top:4px; } .member p{ margin-top:8px; font-size:14.5px; line-height:1.5; }
+  .btn-row{ margin-top:24px; }
+  .pay{ margin-top:18px; }
+}
 
 /* ===== slajder akcija (hero, desno) ===== */
 .hero-promo{ background:var(--black); color:#fff; display:grid; }
 .hero-promo::after{ display:none; }
 .hero-promo img{ position:static; inset:auto; }
 .hs{ position:relative; display:grid; min-height:100%; overflow:hidden; }
-.hs-slide{ grid-area:1/1; position:relative; display:flex; flex-direction:column; justify-content:center; padding:40px 22px 112px; opacity:0; visibility:hidden; transition:opacity .8s var(--ease), visibility 0s .8s; }
-.hs-slide.is-on{ opacity:1; visibility:visible; transition:opacity .8s var(--ease); }
-.hero-promo .hs-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform 7s linear; }
+.hs-slide{ grid-area:1/1; position:relative; display:flex; flex-direction:column; justify-content:center; padding:40px 22px 112px; opacity:0; visibility:hidden; transition:opacity .5s var(--ease), visibility 0s .5s; }
+.hs-slide.is-on{ opacity:1; visibility:visible; transition:opacity .5s var(--ease); }
+.hero-promo .hs-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform 5s linear; }
 .hs-slide.is-on .hs-bg{ transform:scale(1.18); }
 .hs-slide::before{ content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(160deg,rgba(18,16,13,.72),rgba(18,16,13,.38) 60%,rgba(18,16,13,.6)); }
 .hs-in{ position:relative; z-index:2; }
@@ -113,11 +132,12 @@
 .hs-dot::before{ content:''; position:absolute; left:0; right:0; top:12px; height:5px; background:rgba(255,255,255,.35); border-radius:3px; }
 .hs-dot i{ position:absolute; left:0; top:12px; height:5px; width:0; background:#fff; border-radius:3px; }
 .hs-dot.is-on i{ width:100%; }
-.hs.playing .hs-dot.is-on i{ animation:hsfill 7s linear forwards; }
+.hs.playing .hs-dot.is-on i{ animation:hsfill 4s linear forwards; }
 .hs.paused .hs-dot.is-on i{ animation-play-state:paused; }
 @keyframes hsfill{ from{ width:0 } to{ width:100% } }
-.hs-arr{ flex:0 0 52px; width:52px; height:52px; border-radius:50%; border:0; background:#fff; color:var(--black); font-size:22px; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.3); transition:background .3s, transform .3s; }
-.hs-arr:hover{ background:var(--gold-light); transform:scale(1.06); }
+.hs-arr{ -webkit-appearance:none; appearance:none; flex:0 0 48px; width:48px; height:48px; padding:0; border-radius:50%; border:1px solid var(--gold-light); background:var(--black); color:var(--gold-light); cursor:pointer; display:grid; place-items:center; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.hs-arr svg{ display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+@media(hover:hover){ .hs-arr{ transition:border-color .2s, color .2s; } .hs-arr:hover{ border-color:#fff; color:#fff; } }
 @media(min-width:900px){ .hs-slide{ padding:84px 56px 124px; } .hs-nav{ left:56px; right:56px; bottom:36px; } }
 @media(max-width:599px){ .hs-grid .hs-f:nth-child(n+3){ display:none; } }
 @media(max-width:759px){ .hs-p{ font-size:19px; } .hs-lead{ font-size:15.5px; } .hs-cta{ padding:13px 16px; letter-spacing:.14em; } }
@@ -148,7 +168,6 @@
 .rb-addr{ font-size:17px; color:#3d382e; }
 .hs:has(.hs-lt.is-on) .hs-dot::before{ background:rgba(18,16,13,.22); }
 .hs:has(.hs-lt.is-on) .hs-dot i{ background:var(--black); }
-.hs:has(.hs-lt.is-on) .hs-arr{ background:var(--black); color:#E9CF9C; }
 @media(min-width:600px){
   .hs-s-rb{ justify-content:center; }
   .rb-m{ display:none; }
@@ -197,6 +216,41 @@
   /* foto je produžena udesno (1600×630): na niskim širokim ekranima vidi se više pozadine, logotipi se ne seku */
   .hero-promo .st-ph img{ object-position:0 50%; }
 }
+/* računar: slajdovi staju i na niske ekrane (dugme ne ulazi u strelice) */
+@media(min-width:900px){
+  .hs-slide:not(.hs-lt){ align-self:start; height:max(584px,calc(100vh - 76px)); padding:clamp(18px,4.5vh,84px) 56px 108px; }
+  .hs-slide:not(.hs-lt) .hs-h{ font-size:clamp(34px,min(4.2vw,6.2vh),62px); margin-top:clamp(8px,1.6vh,16px); text-wrap:balance; }
+  .hs-slide:not(.hs-lt) .hs-lead{ margin-top:clamp(6px,1.2vh,12px); font-size:clamp(15px,2vh,17px); max-width:640px; }
+  .hs-grid, .hs-rx{ margin-top:clamp(12px,2.4vh,24px); }
+  .hs-ctas{ margin-top:clamp(12px,2.4vh,26px); }
+  .hs-ph{ aspect-ratio:auto; height:clamp(100px,19vh,230px); }
+}
+@media(min-width:900px) and (max-height:800px){ .hs-rx-top{ display:none; } .hs-rx{ padding:6px 20px 2px; } .hs-rx-r{ padding:7px 0; } .hs-cta{ padding:13px 20px; } .hs-t{ padding:7px 14px 9px; } }
+/* telefon: niži slajdovi */
+@media(max-width:599px){
+  .hs-slide{ padding:20px 22px 74px; }
+  .hs-nav{ bottom:14px; }
+  .hs-arr{ flex-basis:44px; width:44px; height:44px; }
+  .hs-k{ font-size:11px; padding:6px 10px; }
+  .hs-h{ margin-top:12px; font-size:clamp(28px,8.6vw,40px); }
+  .hs-lead{ margin-top:8px; }
+  .hs-grid, .hs-rx{ margin-top:16px; }
+  .hs-ctas{ margin-top:16px; }
+  .hs-s-rb{ padding:18px 22px 74px; }
+  .hs-s-rb .rb-m{ display:none; }
+  .hs-s-rb .hs-h, .hs-s-rb .hs-h:lang(hu){ font-size:clamp(25px,8.5vw,46px); }
+  .rb-stage{ margin-top:8px; }
+  .rb-art{ width:95%; margin:0 auto; } .rb-n4{ width:86%; }
+  .hs-h{ text-wrap:balance; }
+  .hs-ph{ aspect-ratio:3/2; } .hs-t{ padding:7px 12px 9px; }
+  .rb-plate{ width:140%; }
+  .hs-s-rb .hs-ctas{ margin-top:12px; }
+  .hs-s-st{ --pl:clamp(32px,10vw,60px); padding:0 0 74px; }
+  .st-ph{ aspect-ratio:1080/760; }
+  .hero-promo .st-ph img{ object-position:50% 0; }
+  .st-tx{ gap:14px 24px; }
+  .hs-s-st .hs-h{ font-size:clamp(25px,8.3vw,46px); }
+}
 @media(prefers-reduced-motion:reduce){ .hs-slide, .hero-promo .hs-bg{ transition:none; } .hs-slide.is-on .hs-bg{ transform:scale(1.08); } }
 .member-tg{ margin-top:18px; }
 .ig-link{ display:inline-flex; align-items:center; gap:12px; }
@@ -222,6 +276,23 @@
 .about-why li{ color:var(--ink-soft); font-size:15.5px; line-height:1.5; padding-left:18px; position:relative; }
 .about-why li::before{ content:''; position:absolute; left:0; top:.7em; width:6px; height:6px; background:var(--gold); }
 .about-why b{ color:var(--ink); font-weight:600; }
+@media(max-width:619px){
+  .sv-grid{ gap:0; border-top:1px solid var(--gold); }
+  .sv-card{ display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:14px; row-gap:1px; align-items:center; background:none; border:0; border-bottom:1px solid var(--line); padding:11px 24px 11px 0; }
+  .sv-n{ font-size:20px; padding-right:0; } .sv-s{ grid-column:1; font-size:13px; line-height:1.35; }
+  .sv-p{ grid-column:2; grid-row:1/span 2; margin:0; padding:0; font-size:13px; line-height:1.3; text-align:right; max-width:126px; }
+  .sv-p{ overflow-wrap:break-word; }
+  .sv-a{ top:50%; right:0; transform:translateY(-50%); }
+  .sv-card:hover{ transform:none; box-shadow:none; }
+}
+@media(max-width:359px){ .sv-p{ max-width:92px; } }
+@media(max-width:759px){
+  .br-strip{ margin-top:24px; } .br-row{ margin-right:-24px; padding-right:24px; } .br-row .brand-tile{ min-width:0; min-height:46px; }
+  .about-why{ margin-top:16px; gap:8px; }
+  .contacts-grid{ grid-template-columns:minmax(0,1fr); }
+  .btn-row{ gap:8px; flex-wrap:nowrap; } .btn-row .btn{ flex:1 1 auto; padding:14px 10px; font-size:11px; letter-spacing:.1em; text-align:center; display:inline-flex; align-items:center; justify-content:center; }
+  .member .ph-corners{ display:none; }
+}
 </style>
 <script type="application/ld+json">{{SCHEMA}}</script>
 <script type="application/ld+json">{{FAQ_SCHEMA}}</script>
@@ -267,6 +338,7 @@
 <section class="hero" id="top">
   <div class="hero-panel">
     <h1 style="margin:0"><svg class="logo hero-logo" style="aspect-ratio:{{AR_FULL}}" aria-hidden="true"><use href="{{SPRITE}}#lg-full"/></svg><span class="sr-only">{{H1}}</span></h1>
+    <svg class="logo hero-logo-m" aria-hidden="true"><use href="{{SPRITE}}#lg-hz"/></svg>
     <span class="hero-rule"></span>
     <p class="hero-tag">{{hero_tag}}</p>
     <a href="tel:{{PHONE_TEL}}" class="btn gold"><span>{{btn_book}}<span class="hide-sm"> · {{PHONE_DISPLAY}}</span></span></a>
@@ -399,14 +471,14 @@
 
 <script>
 
-// Slajder akcija: sam menja slajdove (7 s, traka napretka), staje na hover/dodir; strelice, trake, swipe
+// Slajder akcija: sam menja slajdove (4 s, traka napretka), staje na hover/dodir; strelice, trake, swipe
 (function(){
   const r=document.getElementById('heroSlider'); if(!r) return;
   const S=[...r.querySelectorAll('.hs-slide')], D=[...r.querySelectorAll('.hs-dot')]; if(S.length<2) return;
   let i=0, t=null; const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const go=n=>{ i=(n+S.length)%S.length; S.forEach((s,k)=>{ s.classList.toggle('is-on',k===i); s.setAttribute('aria-hidden',k===i?'false':'true'); s.inert=k!==i; });
     D.forEach((d,k)=>{ d.classList.toggle('is-on',k===i); const b=d.firstElementChild; b.style.animation='none'; void b.offsetWidth; b.style.animation=''; }); };
-  const play=()=>{ if(still) return; clearInterval(t); r.classList.add('playing'); r.classList.remove('paused'); t=setInterval(()=>go(i+1),7000); };
+  const play=()=>{ if(still) return; clearInterval(t); r.classList.add('playing'); r.classList.remove('paused'); t=setInterval(()=>go(i+1),4000); };
   const stop=()=>{ clearInterval(t); r.classList.add('paused'); };
   S.forEach((s,k)=>{ s.inert=k!==0; });
   D.forEach((d,k)=>d.addEventListener('click',()=>{ go(k); play(); }));

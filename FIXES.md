@@ -1,5 +1,12 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 (5) — karusel i telefon (Ana)
+- Strelice: SVG umesto znakova ← →, uvek crni krug sa zlatnom ivicom (ranije su menjale boju i pomerale se). Slajd traje 4 s (bilo 7), prelaz 0,5 s
+- Redosled (`SLIDE_ORDER` u promo_content.py): Ray-Ban, cena stakala, dečiji okviri, Stellest, Vogue, na kraju sunčane na akciji
+- Telefon, početna: umesto velikog logotipa uzana traka sa nazivom, sloganom i dva dugmeta; niži slajdovi; usluge kao spisak; tim — slika levo, tekst desno; manji razmaci (ceo sajt)
+- Telefon, stranica okvira: fotografija 4:3, manji razmaci, «još modela» u jednom redu koji se lista prstom
+- Računar, niski ekrani: dugme na slajdovima više ne ulazi u strelice. ASSET_V → 43
+
 ## 2026-12-25 (4) — baner Stellest: logotipi više nisu isečeni (Ana)
 - Na širokim niskim ekranima (npr. 1885×903) fotografija je sekla logotipe. Pozadina produžena udesno (`img/baner/stellest-1600.webp`), veličina teksta i pločice zavisi i od visine ekrana. Provera: 20 veličina ekrana × 4 jezika × 3 banera
 - Telefoni 320 px: okviri Ray-Ban/Vogue više ne izlaze iz slajda. ASSET_V → 42

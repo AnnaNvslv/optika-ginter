@@ -248,6 +248,8 @@ for _l in PROMO: PROMO[_l]["e_ax"] = _AX[_l]
 # ── Baneri brendova (Ana, 25.12.2026) — prvi slajdovi na početnoj: isečene fotografije okvira, bez kartica ──
 # until — posle ovog datuma slajd nestaje sam (kad ističe oznaka «Novo»).
 # imgs — (šifra = img/baner/<šifra>-480|1180.webp, klasa položaja u page.html, da li je veliki okvir); redosled opisa u alt je isti
+# Redosled na početnoj: Ray-Ban → cena stakala → dečiji okviri → Stellest → Vogue → sunčane na akciji (dok akcija traje)
+SLIDE_ORDER = ["rayban", "rx", "kids", "st", "vogue", "sale"]
 BRAND_BANNERS = [
     dict(key="rayban", brand="Ray-Ban", slug="ray-ban", until="2027-01-24", imgs=[("1163", "a", 0), ("1164", "b", 0), ("1156", "c", 1)], alt=dict(
         sr=("svetlobraon ovalni okvir", "metalni okvir sa zelenim drškama", "havana okvir"),

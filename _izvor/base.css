@@ -358,4 +358,28 @@ a.brand-tile{ text-decoration:none; cursor:pointer; }
 .why-mark{ display:none !important; }
 /* NACRT: bez malih natpisa velikim slovima iznad naslova */
 .kicker:has(+ .h-sec){ display:none; }
+
+/* ── Telefon: manji razmaci na celom sajtu (Ana, 25.12.2026) ── */
+@media(max-width:759px){
+  section{ padding:40px 0; }
+  .brands{ padding:48px 0; }
+  .h-sec{ font-size:clamp(28px,8vw,40px); }
+  .lead{ margin-top:16px; font-size:16px; }
+  .kicker{ margin-bottom:14px; }
+  .sec-head{ margin-bottom:24px; }
+  .about-grid{ gap:28px; }
+  .acc-btn{ padding:18px 0; }
+  .acc-panel-in{ padding-bottom:20px; }
+  .faq-grid{ gap:20px; }
+  .contacts-grid{ gap:28px; }
+  .contacts .h-sec{ margin-bottom:22px !important; }
+  .c-row{ padding:13px 0; } .c-row .kicker{ margin-bottom:3px; } .c-val{ font-size:21px; }
+  .map-box{ aspect-ratio:4/3; }
+  footer{ padding-top:40px; }
+  .f-top{ gap:26px; padding-bottom:28px; }
+  .f-logo{ width:190px; }
+  .f-col:nth-of-type(1) ul{ columns:2; column-gap:20px; }
+  .f-col li{ line-height:1.95; break-inside:avoid; }
+  .f-bottom{ padding-top:18px; }
+}
 </style>

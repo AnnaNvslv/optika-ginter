@@ -7,14 +7,14 @@ from stellest_content import ST, st_prices, ST_PRICE
 from varilux_content import VX, vx_prices
 from info_content import INFO, INFO_SLUGS
 from frames_seo_content import FS, BRAND_NAME, plural
-from promo_content import BRAND_BANNERS, PROMO, TELEGRAM, RX_SLUG
+from promo_content import BRAND_BANNERS, SLIDE_ORDER, PROMO, TELEGRAM, RX_SLUG
 from draft_content import *
 
 DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "42"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "43"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -936,7 +936,7 @@ def hero_slides(lang, root, lp=""):
     for B in BRAND_BANNERS:
         if today <= B["until"]:
             bt, bb = _brand_slide(B, lang, P, root, lp)
-            slides.append(("rb", "", "", bt, "", bb, ""))
+            slides.append((B["key"], "", "", bt, "", bb, ""))
     bt, bb = _stellest_slide(lang, P, root, lp)
     slides.append(("st", "", "", bt, "", bb, ""))
     sun = [f for f in allf if f.get("category") == "suncani" and f["is_sale"]]
@@ -955,19 +955,22 @@ def hero_slides(lang, root, lp=""):
               f'{rows}</div>')
     slides.append(("rx", "wall", P["sl_rx_k"], P["sl_rx_h"], P["sl_rx_p"], rxcard,
                    f'<a class="hs-cta" href="{lp}{RX_SLUG}/">{P["sl_rx_cta"]}{arrow}</a>'))
+    # redosled slajdova (Ana, 25.12.2026); slajd kog nema na spisku ide na kraj
+    slides.sort(key=lambda x: SLIDE_ORDER.index(x[0]) if x[0] in SLIDE_ORDER else 99)
     out = []
     nb = lambda t: re.sub(r"(\d) (?=\d|RSD)", "\\1\u00a0", t)
     for i, (k, bg, kick, h, lead, body, cta) in enumerate(slides):
         h, lead = nb(h), nb(lead)
         hid = "" if not i else ' aria-hidden="true"'
-        if k in ("rb", "st"):
+        if k == "st" or not bg:
+            k = "st" if k == "st" else "rb"
             out.append(f'<div class="hs-slide hs-lt hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>{body}</div>')
             continue
         out.append(f'<div class="hs-slide hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>'
                    f'{_hs_bg(bg, root)}<div class="hs-in"><span class="hs-k">{kick}</span><h2 class="hs-h">{h}</h2><p class="hs-lead">{lead}</p>{body}<div class="hs-ctas">{cta}</div></div></div>')
     bars = "".join(f'<button type="button" class="hs-dot{" is-on" if not i else ""}" aria-label="{s[3]}"><i></i></button>' for i, s in enumerate(slides))
-    nav = (f'<div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="{P["sl_prev"]}">←</button><div class="hs-bars">{bars}</div>'
-           f'<button type="button" class="hs-arr" data-d="1" aria-label="{P["sl_next"]}">→</button></div>') if len(slides) > 1 else ""
+    nav = (f'<div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="{P["sl_prev"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="hs-bars">{bars}</div>'
+           f'<button type="button" class="hs-arr" data-d="1" aria-label="{P["sl_next"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>') if len(slides) > 1 else ""
     return f'<div class="hs" id="heroSlider" aria-roledescription="carousel">{"".join(out)}{nav}</div>'
 
 def ast_block(lang):

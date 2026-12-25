@@ -161,7 +161,7 @@ body.fm-open{ overflow:hidden; }
   .fm{ z-index:150; padding:0; background:var(--bg); }
   .fm-box{ min-height:100%; padding:0 20px 36px; border-top:0; }
   .fm-grid > div:first-child{ margin:0 -20px; }
-  .fm-main{ aspect-ratio:4/5; }
+  .fm-main{ aspect-ratio:1/1; }
   .fm-thumbs{ padding:0 20px; gap:6px; }
   .fm-close{ position:fixed; top:10px; right:10px; width:44px; height:44px; background:rgba(248,245,239,.92); border:1px solid var(--line); color:var(--ink); }
   .lb{ z-index:200; }
@@ -218,6 +218,27 @@ a.fcard{ color:inherit; text-decoration:none; }
   .fp-bar a{ flex:1; display:flex; align-items:center; justify-content:center; text-align:center; min-height:50px; padding:0 10px; font-size:13px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; border:1px solid #12100D; }
   .fp-bar-r{ flex:1.7 !important; background:#12100D; color:#D2B47E; }
   .fp-bar-c{ color:var(--ink); }
+  /* zbijeno: fotografija 4:3, manji razmaci, slični okviri u jednom redu koji se lista prstom */
+  .sub-top.fp-top{ padding:90px 0 22px; }
+  .fp-top .fp-crumbs{ margin-bottom:12px; font-size:11px; letter-spacing:.08em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fp-grid .fp-info > .kicker{ font-size:10.5px; letter-spacing:.18em; }
+  .fp-h{ font-size:29px; margin-top:3px; } .fp-h .fm-model{ margin-top:2px; }
+  .fp-price{ margin-top:4px; }
+  .fp-photos{ margin:12px -24px 14px; }
+  .fp-photos img{ aspect-ratio:4/3; object-fit:cover; }
+  .fp-top .fm-desc{ margin-top:0; font-size:15px; line-height:1.5; }
+  .fp-top .spec{ margin-top:12px; } .fp-top .spec td{ padding:6px 0; }
+  .st-panel:has(+ .fp-bar){ padding:26px 0; }
+  .st-panel:has(+ .fp-bar) .h-sec{ font-size:24px; }
+  .st-panel:has(+ .fp-bar) p{ margin-top:8px; font-size:15px; line-height:1.5; }
+  .fp-bar ~ section{ padding:28px 0; }
+  .fp-bar ~ section + section{ padding-top:0; }
+  .fp-more-h{ font-size:24px; margin-bottom:14px; }
+  .cat-grid.fp-more{ display:flex; gap:10px; margin:0 -24px; padding:0 24px 4px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding:0 24px; scrollbar-width:none; }
+  .cat-grid.fp-more::-webkit-scrollbar{ display:none; }
+  .cat-grid.fp-more .fcard{ flex:0 0 62%; width:62%; scroll-snap-align:start; }
+  .fp-all{ margin-top:16px; }
+  .cat-grid-sec{ padding-bottom:48px; }
   body:has(.fp-bar) footer{ padding-bottom:96px; }
   body.nav-open .fp-bar{ display:none; }
 }
