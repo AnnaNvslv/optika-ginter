@@ -1,5 +1,8 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-25 (9) — katalog: listanje uvećanih fotografija (Ana)
+- Fotografija preko celog ekrana lista se prstom, strelicama i tastaturom; dole broj «2 / 3». Dok je fotografija uvećana, prst je pomera, ne lista. Kartica ispod ostaje na istoj fotografiji (`lbGo` u catalog.js). ASSET_V → 46
+
 ## 2026-12-25 (8) — katalog: dugme «Nazad» korak po korak (Ana)
 - Uvećana fotografija → kartica okvira → katalog (isto mesto na strani); ranije je «Nazad» odmah izbacivalo iz kartice. `history.pushState` u `openFrame`/`openZoom`, `syncHistory()` u catalog.js. ASSET_V → 45
 

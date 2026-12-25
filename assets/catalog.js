@@ -303,6 +303,7 @@ function bindCarousel(n){
   if (next) next.addEventListener('click', e => { e.stopPropagation(); go(cur + 1); });
   tr.addEventListener('click', () => { const im = tr.children[cur]; if (im) openZoom(im.src, im.alt); });
   fm._carGo = d => n > 1 && go(cur + d);
+  fm._carTo = i => { tr.scrollTo({ left: i * tr.clientWidth, behavior: 'instant' }); mark(i); };
   mark(0);
 }
 
@@ -346,7 +347,9 @@ function openFromHash(){ const id = location.hash.slice(1); if (/^[0-9a-f-]{36}$
 const lb = document.createElement('div');
 lb.className = 'lb';
 lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
-lb.innerHTML = '<img alt="" draggable="false"><button type="button" class="lb-close" aria-label="Close">&times;</button>';
+lb.innerHTML = '<img alt="" draggable="false"><button type="button" class="lb-close" aria-label="Close">&times;</button>'
+  + '<button type="button" class="fm-arr prev" aria-label="‹"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>'
+  + '<button type="button" class="fm-arr next" aria-label="›"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button><span class="lb-n"></span>';
 document.body.appendChild(lb);
 const lbImg = lb.querySelector('img');
 let z = 1, tx = 0, ty = 0;
@@ -376,7 +379,32 @@ function openZoom(src, alt){
   showZoom(src, alt);
   history.pushState({ ...(history.state || {}), lb: src, alt: alt || '' }, '', location.href);
 }
+// ── listanje uvećanih fotografija istog okvira: prst, strelice, tastatura ──
+let list = [], li = 0;
+const lbPrev = lb.querySelector('.prev'), lbNext = lb.querySelector('.next'), lbN = lb.querySelector('.lb-n');
+function lbMark(){
+  lbPrev.disabled = li <= 0; lbNext.disabled = li >= list.length - 1;
+  lbN.textContent = list.length > 1 ? `${li + 1} / ${list.length}` : '';
+}
+function lbGo(d){
+  const n = li + d;
+  if (n < 0 || n >= list.length) { apply(true); return; }
+  li = n; lbImg.src = list[n].src; lbImg.alt = list[n].alt;
+  z = 1; tx = 0; ty = 0; apply(); lbMark();
+  lbImg.animate([{ opacity: .3, transform: `translateX(${d * 60}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+  if (fm._carTo) fm._carTo(n);   // i kartica ispod ostaje na istoj fotografiji
+  if (history.state && history.state.lb) history.replaceState({ ...history.state, lb: list[n].src, alt: list[n].alt }, '', location.href);
+}
+lbPrev.addEventListener('click', () => lbGo(-1));
+lbNext.addEventListener('click', () => lbGo(1));
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'ArrowLeft') lbGo(-1); else if (e.key === 'ArrowRight') lbGo(1);
+});
 function showZoom(src, alt){
+  list = [...fmBody.querySelectorAll('.fm-track img')].map(im => ({ src: im.src, alt: im.alt }));
+  li = Math.max(0, list.findIndex(x => x.src === src)); lbMark();
+  list.forEach(x => { new Image().src = x.src; });
   lbImg.src = src; lbImg.alt = alt || '';
   z = 1; tx = 0; ty = 0; apply();
   lb.classList.add('open');
@@ -391,7 +419,7 @@ function closeZoom(){
 lb.querySelector('.lb-close').addEventListener('click', closeZoom);
 lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(z * Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY); }, { passive: false });
 lb.addEventListener('pointerdown', e => {
-  if (e.target.closest('.lb-close')) return;
+  if (e.target.closest('button')) return;
   lb.setPointerCapture(e.pointerId);
   pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pts.size === 1) gest = { mode: 'pan', x: e.clientX, y: e.clientY, tx, ty, moved: false, onImg: e.target === lbImg };
@@ -412,17 +440,25 @@ lb.addEventListener('pointermove', e => {
     const dx = e.clientX - gest.x, dy = e.clientY - gest.y;
     if (Math.abs(dx) + Math.abs(dy) > 6) gest.moved = true;
     if (gest.moved && z > 1) { tx = gest.tx + dx; ty = gest.ty + dy; apply(); }
+    else if (gest.moved && list.length > 1 && !gest.after) {   // bez uvećanja: fotografija prati prst
+      gest.dx = dx; lbImg.style.transition = 'none'; lbImg.style.transform = `translateX(${dx}px)`;
+    }
   }
 });
 function endPtr(e){
   if (!pts.has(e.pointerId)) return;
   pts.delete(e.pointerId);
+  if (gest && gest.mode === 'pan' && gest.dx != null && !pts.size) {
+    const dx = gest.dx; gest = null;
+    if (e.type === 'pointerup' && Math.abs(dx) > 45) lbGo(dx < 0 ? 1 : -1); else apply(true);
+    return;
+  }
   if (gest && gest.mode === 'pan' && !gest.moved && e.type === 'pointerup') {
     if (z > 1.01) zoomAt(1, e.clientX, e.clientY, true);
     else if (gest.onImg) zoomAt(2.5, e.clientX, e.clientY, true);
     else closeZoom();
   }
-  if (pts.size === 1) { const [p] = [...pts.values()]; gest = { mode: 'pan', x: p.x, y: p.y, tx, ty, moved: true }; }
+  if (pts.size === 1) { const [p] = [...pts.values()]; gest = { mode: 'pan', x: p.x, y: p.y, tx, ty, moved: true, after: true }; }
   else if (!pts.size) gest = null;
 }
 lb.addEventListener('pointerup', endPtr);
