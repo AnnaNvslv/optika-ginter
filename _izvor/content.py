@@ -12,7 +12,7 @@ PIB = "111512445"
 MB = "65466635"
 
 FRAMES = ["Ray-Ban", "Armani Exchange", "Calvin Klein", "Guess", "Gant", "Timberland", "Vogue", "INVU", "Romeo"]
-LENSES = ["Essilor", "POL", "Alcon", "Bausch + Lomb", "Johnson & Johnson", "CooperVision"]
+LENSES = ["Essilor", "Pol Optic", "Alcon", "Bausch + Lomb", "Johnson & Johnson", "CooperVision"]
 
 C = {}
 
@@ -65,7 +65,7 @@ C["sr"] = dict(
         ("Možete li ugraditi stakla u moj okvir?", "Da, ugradnja stakala u vaš okvir košta 500 RSD. Okvir klijenta preuzimamo bez garancije."),
         ("Da li proveravate vid deci?", "Prve dečije naočare izrađujemo po receptu dečijeg oftalmologa."),
         ("Da li postoji garancija?", "Garancija na montažu stakala u okvir je 1 mesec. Servis je za naše klijente besplatan: zamena silikonskih podmetača i ispravljanje okvira."),
-        ("Sa kojim staklima radite?", "Radimo sa staklima POL (Nemačka) i Essilor (Francuska)."),
+        ("Sa kojim staklima radite?", "Radimo sa staklima Pol Optic (Nemačka) i Essilor (Francuska)."),
         ("Mogu li da poručim kontaktna sočiva?", "Da, poručujemo sva kontaktna sočiva koja su dostupna u Srbiji."),
     ],
     c_kicker="Kontakt", c_h="Posetite <em>nas</em>",
@@ -125,7 +125,7 @@ C["hu"] = dict(
         ("Be tudják tenni a lencsét az én keretembe?", "Igen, a lencsebeillesztés az Ön keretébe 500 RSD. Az ügyfél keretét garancia nélkül vállaljuk."),
         ("Ellenőrzik a gyerekek látását?", "Az első gyermekszemüveget gyermekszemész receptje alapján készítjük."),
         ("Van garancia?", "A lencse keretbe szerelésére 1 hónap garancia jár. Ügyfeleinknek a szerviz ingyenes: orrpárnacsere és keretigazítás."),
-        ("Milyen lencsékkel dolgoznak?", "POL (Németország) és Essilor (Franciaország) lencsékkel dolgozunk."),
+        ("Milyen lencsékkel dolgoznak?", "Pol Optic (Németország) és Essilor (Franciaország) lencsékkel dolgozunk."),
         ("Rendelhetek kontaktlencsét?", "Igen, minden Szerbiában elérhető kontaktlencsét megrendelünk."),
     ],
     c_kicker="Kapcsolat", c_h="Látogasson <em>el hozzánk</em>",
@@ -185,7 +185,7 @@ C["en"] = dict(
         ("Can you put lenses into my own frame?", "Yes, fitting lenses into your frame costs 500 RSD. Client frames are accepted without warranty."),
         ("Do you check children's eyes?", "We make a child's first glasses from a paediatric ophthalmologist's prescription."),
         ("Is there a warranty?", "Lens fitting comes with a 1-month warranty. Service is free for our clients: nose pad replacement and frame adjustment."),
-        ("Which lenses do you work with?", "We work with POL (Germany) and Essilor (France) lenses."),
+        ("Which lenses do you work with?", "We work with Pol Optic (Germany) and Essilor (France) lenses."),
         ("Can I order contact lenses?", "Yes, we order any contact lenses available in Serbia."),
     ],
     c_kicker="Contact", c_h="Visit <em>us</em>",
@@ -245,7 +245,7 @@ C["ru"] = dict(
         ("Можно вставить линзы в мою оправу?", "Да, вставка линз в вашу оправу — 500 RSD. Оправу клиента берём в работу без гарантии."),
         ("Проверяете зрение детям?", "Первые детские очки делаем по рецепту детского офтальмолога."),
         ("Есть ли гарантия?", "Гарантия на крепление линз в оправе — 1 месяц. Сервис для наших клиентов бесплатный: замена носоупоров, выправка оправы."),
-        ("С какими линзами вы работаете?", "Работаем с линзами POL (Германия) и Essilor (Франция)."),
+        ("С какими линзами вы работаете?", "Работаем с линзами Pol Optic (Германия) и Essilor (Франция)."),
         ("Можно заказать контактные линзы?", "Да, закажем любые контактные линзы, которые есть в Сербии."),
     ],
     c_kicker="Контакты", c_h="Приходите <em>к нам</em>",

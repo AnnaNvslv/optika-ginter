@@ -145,7 +145,7 @@ body.fm-open{ overflow:hidden; }
 /* ===== mobilni katalog ===== */
 @media(max-width:759px){
   .sub-top:has(.cat-filters){ padding:112px 0 16px; }
-  .sub-top:has(.cat-filters) .kicker, .sub-top:has(.cat-filters) .sub-rule, .cat-intro{ display:none; }
+  .sub-top:has(.cat-filters) .kicker, .cat-intro{ display:none; }
   .sub-top:has(.cat-filters) .h-sec{ font-size:30px; }
   .cat-filters{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:16px; }
   .cat-filters select.chip{ min-width:0; width:100%; letter-spacing:.08em; padding:11px 28px 11px 12px; background-position:right 11px center; }

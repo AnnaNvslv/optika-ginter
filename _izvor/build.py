@@ -14,7 +14,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "48"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "49"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -100,6 +100,11 @@ def schema(lang, d):
         "brand": [{"@type": "Brand", "name": b} for b in FRAMES],
         "sameAs": [INSTAGRAM], "hasMap": "https://www.google.com/maps/search/?api=1&query=Optika+Ginter+Trg+Republike+25+Novi+Sad",
     }, ensure_ascii=False)
+
+def site_schema():
+    """Ime sajta za Google rezultate («Optika Ginter» umesto adrese) — samo na početnoj strani domena."""
+    return ('</script>\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "Optika Ginter",
+            "alternateName": ["Ginter optika", "optikaginter.rs"], "url": DOMAIN + "/"}, ensure_ascii=False))
 
 def faq_schema(d):
     return json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -201,7 +206,7 @@ def asset_vars(root):
 def base_vars(lang):
     d = {**C[lang], **CAT[lang]}
     v = {k: x for k, x in d.items() if isinstance(x, str)}
-    v.update({"lang": lang,
+    v.update({"lang": lang, "FONT_CYR": "&family=Commissioner:wght@400;500;600" if lang == "ru" else "",
         "PHONE_DISPLAY": PHONE_DISPLAY, "PHONE_TEL": PHONE_TEL, "EMAIL": EMAIL, "INSTAGRAM": INSTAGRAM,
         "INSTAGRAM_HANDLE": INSTAGRAM_HANDLE, "ADDRESS": ADDRESS, "CITY": CITY, "PIB": PIB, "MB": MB,
         "ks_nav": KS[lang]["nav"], "home_rx": PROMO[lang]["hero_rx"], "team_tg": PROMO[lang]["team_tg"], "TELEGRAM": TELEGRAM,
@@ -231,7 +236,7 @@ def build(lang):
     d, v = base_vars(lang); root = ROOT[lang]
     v.update({
         **asset_vars(root), "ROOT": root, "HOME": "./", "FRAMES_URL": "okviri/", "PRIVACY_URL": "privatnost/",
-        "HEAD_SEO": head_seo(lang, d), "SCHEMA": schema(lang, d), "FAQ_SCHEMA": faq_schema(d),
+        "HEAD_SEO": head_seo(lang, d), "SCHEMA": schema(lang, d) + (site_schema() if lang == "sr" else ""), "FAQ_SCHEMA": faq_schema(d),
         "LANG_SWITCH": lang_switch(lang, root),
         "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "KIDS_URL": "decije-naocare/", "RX_URL": RX_SLUG + "/", "MAKE_URL": "izrada-naocara/", "SUN_URL": "suncane-naocare-sa-dioptrijom/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
         "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
@@ -304,8 +309,7 @@ ST_CSS = """<style>
 .st-num{ font-family:var(--serif); font-size:clamp(84px,12vw,150px); line-height:1; color:var(--gold-deep); }
 .st-num-t{ color:var(--ink-soft); font-size:17px; max-width:460px; margin-top:14px; }
 .st-list{ list-style:none; margin-top:34px; border-top:1px solid var(--gold); }
-.st-list li{ position:relative; padding:20px 0 20px 64px; border-bottom:1px solid var(--line); color:var(--ink-soft); }
-.st-list li::before{ content:''; position:absolute; left:0; top:33px; width:40px; height:1px; background:var(--gold); }
+.st-list li{ position:relative; padding:20px 0; border-bottom:1px solid var(--line); color:var(--ink-soft); }
 .st-list li b{ display:block; font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); margin-bottom:4px; }
 .st-price{ margin-top:40px; border-top:1px solid var(--gold); }
 .st-prow{ display:grid; gap:14px 40px; padding:30px 0; border-bottom:1px solid var(--line); }
@@ -387,7 +391,6 @@ def stellest_page(lang, d, v, root):
   <div>
     <span class="kicker">{t['kicker']}</span>
     <h1 class="h-sec">{t['h1']}</h1>
-    <span class="sub-rule"></span>
     <p class="lead">{t['lead']}</p>
     <span class="st-badge">{t['badge']}</span>
     {btns}
@@ -474,7 +477,6 @@ def vx_page(lang, d, v, root):
   <div>
     <span class="kicker">{t['kicker']}</span>
     <h1 class="h-sec">{t['h1']}</h1>
-    <span class="sub-rule"></span>
     <p class="lead">{t['lead']}</p>
     <span class="st-badge">{t['badge']}</span>
     {btns}
@@ -567,7 +569,6 @@ KS_CSS = """<style>
 .ks-dot{ position:absolute; left:0; top:7px; width:13px; height:13px; border:1px solid var(--gold); background:var(--panel); transform:rotate(45deg); }
 .ks-step:last-child .ks-dot{ background:var(--gold); }
 .ks-step h3{ font-size:26px; margin-bottom:8px; }
-.ks-num{ display:block; font-family:var(--serif); font-size:44px; line-height:1; color:var(--gold-deep); margin:-6px 0 8px; }
 .ks-step p{ color:var(--ink-soft); font-size:15px; max-width:420px; }
 @media(min-width:900px){
   .ks-steps:not(.ks-steps-v){ grid-template-columns:repeat(4,1fr); column-gap:36px; }
@@ -617,7 +618,7 @@ def ks_page(lang, d, v, root, preview=False):
     fmt = (lambda x: x) if lang == "en" else (lambda x: x.replace(".", ","))
     rng = lambda a, b: t["sph_range"].format(a=fmt(f"{a:+.2f}"), b=fmt(f"{b:+.2f}"))
     tel = f"tel:{PHONE_TEL}"
-    steps = "".join(f'<li class="ks-step"><span class="ks-dot"></span><span class="ks-num">{i}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(t["steps"], 1))
+    steps = "".join(f'<li class="ks-step"><span class="ks-dot"></span><h3>{a}</h3><p>{b}</p></li>' for a, b in t["steps"])
     pay = "".join(f'<div class="ks-pay{" is-alt" if i else ""}"><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(t["pay"]))
     how = lambda vert: (f'<ol class="ks-steps{" ks-steps-v" if vert else ""}">{steps}</ol>'
                         f'<span class="kicker ks-pay-k">{t["pay_kicker"]}</span><div class="ks-pays">{pay}</div><p class="ks-pay-note">{t["pay_note"]}</p>')
@@ -633,7 +634,6 @@ def ks_page(lang, d, v, root, preview=False):
         body = f"""<section class="sub-top"><div class="wrap">
   <span class="kicker">{t['kicker']}</span>
   <h1 class="h-sec">{t['p_h1']}</h1>
-  <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">{t['p_lead']}</p>
   {btns}
 </div></section>
@@ -678,7 +678,6 @@ def ks_page(lang, d, v, root, preview=False):
     body = f"""<div class="ks-draft">{t["draft"]}</div><section class="sub-top"><div class="wrap">
   <span class="kicker">{t['kicker']}</span>
   <h1 class="h-sec">{t['h1']}</h1>
-  <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">{t['lead']}</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -735,7 +734,7 @@ def page_404():
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v={ASSET_V}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
 {css}
 <meta name="theme-color" content="#12100D">
 <style>
@@ -746,7 +745,6 @@ body{{ background:var(--black); color:var(--white); display:flex; flex-direction
 .e-logo{{ display:inline-block; color:var(--gold-light); width:min(260px,62vw); }}
 .e-logo svg{{ width:100%; height:auto; aspect-ratio:{ar(P['logo-full']['vb'])}; fill:currentColor; display:block; }}
 .e-num{{ font-family:var(--serif); font-weight:400; font-size:clamp(110px,22vw,220px); line-height:1; color:var(--gold-light); margin-top:48px; letter-spacing:.04em; }}
-.e-rule{{ display:block; width:40px; height:1px; background:var(--gold); margin:28px auto; }}
 .e-box h1{{ font-family:var(--serif); font-weight:400; font-size:clamp(30px,4.4vw,46px); color:var(--white); }}
 .e-box p{{ color:rgba(255,255,255,.72); font-size:17px; max-width:520px; margin:18px auto 0; }}
 .e-btns{{ display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:40px; }}
@@ -763,7 +761,6 @@ body{{ background:var(--black); color:var(--white); display:flex; flex-direction
 <main class="e-main"><div class="e-box">
   <a class="e-logo" href="/" aria-label="Optika Ginter"><svg viewBox="{P['logo-full']['vb']}"><path d="{P['logo-full']['d']}"/></svg></a>
   <div class="e-num">404</div>
-  <span class="e-rule"></span>
   <h1 data-k="h">{d['h']}</h1>
   <p data-k="p">{d['p']}</p>
   <div class="e-btns">
@@ -862,7 +859,6 @@ def info_page(lang, slug, d, v, root):
     hero = f"""
   <span class="kicker">{t['kicker']}</span>
   <h1 class="h-sec">{t['h1']}</h1>
-  <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">{t['lead']}</p>
   {btns}
 """
@@ -1103,7 +1099,6 @@ def rx_page(lang, d, v, root):
     hero = f"""
   <span class="kicker">{P['rx_kicker']}</span>
   <h1 class="h-sec">{P['rx_h1']}</h1>
-  <span class="sub-rule"></span>
   <p class="lead" style="max-width:720px">{P['rx_lead']}</p>
 """
     body = f"""{hero_wrap(hero, RX_SLUG, root, re.sub(r"<[^>]+>", "", P["rx_h1"]))}
@@ -1137,7 +1132,6 @@ def build_sub(lang, slug):
         body = f"""<section class="sub-top"><div class="wrap">
   <span class="kicker">{d['cat_kicker']}</span>
   <h1 class="h-sec">{d['cat_h']}</h1>
-  <span class="sub-rule"></span>
   <div class="cat-intro"><p class="lead">{d['cat_lead']}</p>
   <p class="cat-note">{d['cat_note']}</p></div>
   <div class="cat-filters" role="group">
@@ -1182,7 +1176,6 @@ def build_sub(lang, slug):
         body = f"""<section class="sub-top"><div class="wrap">
   <span class="kicker">{pr['priv_kicker']}</span>
   <h1 class="h-sec">{pr['priv_h']}</h1>
-  <span class="sub-rule"></span>
 </div></section>
 <section class="priv"><div class="wrap"><div class="priv-in">
 {secs}
@@ -1436,7 +1429,6 @@ def build_brand(lang, bslug, fr):
   {crumbs_html(cr)}
   <span class="kicker">{t['crumb_cat']}</span>
   <h1 class="h-sec">{t['b_h_sun' if sun else 'b_h_opt'].format(**fmt)}</h1>
-  <span class="sub-rule"></span>
   <p class="lead fp-lead">{t['b_lead_sun' if sun else 'b_lead_opt'].format(**fmt)}</p>
 </div></section>
 <section class="cat-grid-sec"><div class="wrap"><div class="cat-grid">{cards}</div>

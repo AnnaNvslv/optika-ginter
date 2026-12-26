@@ -1,5 +1,11 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-26 (6) — ruski font, bez crtica i brojeva, Pol Optic, ime sajta za Google (Ana odobrila)
+- Ruska verzija: Cabin nema ćirilicu → Commissioner (`--sans`, učitava se samo na /ru/). ASSET_V → 49
+- Uklonjene kratke zlatne crtice ispod H1 (`.sub-rule`), u listama koraka (`.st-list`) i na 404; brojevi 1–4 kod kontaktnih sočiva. Prvi ekran početne NIJE menjan (Ana)
+- «POL» → «Pol Optic» (brendovi i FAQ)
+- Početna /: schema WebSite sa imenom «Optika Ginter»
+
 ## 2026-12-26 (5) — utisci sa Google-a na početnoj (Ana odobrila)
 - Blok posle «O nama»: ocena, 3 skraćena citata, link na sve recenzije (`REVIEWS`, `GOOGLE_RATING` u content.py, `reviews_block` u build.py)
 
