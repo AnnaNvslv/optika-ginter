@@ -237,7 +237,7 @@ def build(lang):
         "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
         "LENSES": "".join(brand_tile(b, root, KS_SLUG + "/" if b in CL_BRANDS else None) for b in LENSES),
         "alt_salon": ALT[lang][0], "H1": d["title"].split(" | ")[0],
-        "HERO_SLIDES": hero_slides(lang, root)
+        "HERO_SLIDES": hero_slides(lang, root), "REVIEWS": reviews_block(lang)
     })
     svc_nav(lang, v, "")
     v["SVC_CARDS"] = svc_cards(lang, v)
@@ -983,6 +983,18 @@ def hero_slides(lang, root, lp=""):
     nav = (f'<div class="hs-nav"><button type="button" class="hs-arr" data-d="-1" aria-label="{P["sl_prev"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div class="hs-bars">{bars}</div>'
            f'<button type="button" class="hs-arr" data-d="1" aria-label="{P["sl_next"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>') if len(slides) > 1 else ""
     return f'<div class="hs" id="heroSlider" aria-roledescription="carousel">{"".join(out)}{nav}</div>'
+
+def reviews_block(lang):
+    r = REVIEWS[lang]; a, z = r["q"]
+    star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>'
+    q = "".join(f'<figure><blockquote>{a}{x}{z}</blockquote><figcaption>{r["t"] if tr else r["o"]}</figcaption></figure>' for x, tr in r["items"])
+    n = GOOGLE_RATING if lang == "en" else GOOGLE_RATING.replace(".", ",")
+    link = f'href="{GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener"'
+    return f"""<section class="rv" id="utisci"><div class="wrap">
+  <div class="rv-top reveal"><h2 class="h-sec">{r['h']}</h2><a class="rv-g" {link}><b>{n}</b><span class="rv-s">{star * 5}</span><small>{r['g']}</small></a></div>
+  <div class="rv-grid reveal">{q}</div>
+  <a class="link-gold" {link}>{r['all']}</a>
+</div></section>"""
 
 def ast_block(lang):
     P = PROMO[lang]

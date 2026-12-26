@@ -1,5 +1,8 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-26 (5) — utisci sa Google-a na početnoj (Ana odobrila)
+- Blok posle «O nama»: ocena, 3 skraćena citata, link na sve recenzije (`REVIEWS`, `GOOGLE_RATING` u content.py, `reviews_block` u build.py)
+
 ## 2026-12-26 (4) — dugme «Pozovite» na telefonu na svim stranicama (Ana)
 - `.callbar` prebačen u base.css i sub.html; pojavljuje se posle prvog skrola, sklanja se dok se kuca u formu; na stranicama modela ostaje njihova traka (`.fp-bar`). ASSET_V → 48
 

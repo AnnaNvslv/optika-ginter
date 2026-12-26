@@ -255,3 +255,19 @@ C["ru"] = dict(
     f_nav="Навигация", f_company="Реквизиты", f_est="Осн. 2019 · Нови-Сад",
     map_title="Карта — Optika Ginter, Trg Republike 25, Нови-Сад",
 )
+
+# ── Utisci sa Google-a na početnoj (Ana, 26.12.2026) ─────────────────────────────
+# Pravi citati iz recenzija, skraćeni, bez imena autora. Ne izmišljati i ne dodavati recenzije o obuci za sočiva.
+# Ocenu menjati ručno kada se promeni u profilu. Schema aggregateRating se NE dodaje (Google zabranjuje za sopstvenu ocenu).
+GOOGLE_RATING = "4.9"
+GOOGLE_REVIEWS_URL = "https://search.google.com/local/reviews?placeid=ChIJpyiiWYcRW0cRrlyoHzgjfsc"
+REVIEWS = {
+ "sr": dict(h="Šta kažu <em>naši klijenti</em>", g="ocena na Google-u", all="Sve recenzije na Google-u →", o="Recenzija sa Google-a", t="Recenzija sa Google-a, prevod", q=("„", "”"),
+   items=[("Ani nije bio cilj da mi uvali nešto skuplje, nego da zaista bolje vidim.", 1), ("Veliko hvala zaposlenima na strpljenju i profesionalnosti.", 1), ("Najbolji u Novom Sadu. Porodični posao broj jedan.", 1)]),
+ "hu": dict(h="Mit mondanak <em>ügyfeleink</em>", g="értékelés a Google-on", all="Összes Google-vélemény →", o="Google-vélemény", t="Google-vélemény, fordítás", q=("„", "”"),
+   items=[("Annának nem az volt a célja, hogy valami drágábbat sózzon rám, hanem hogy tényleg jobban lássak.", 1), ("Nagyon köszönjük a munkatársaknak a türelmet és a szakértelmet.", 1), ("A legjobb Újvidéken. Az első számú családi vállalkozás.", 1)]),
+ "en": dict(h="What <em>our customers</em> say", g="rating on Google", all="All Google reviews →", o="Google review", t="Google review, translated", q=("“", "”"),
+   items=[("Anna wasn’t trying to push something more expensive on me, but to genuinely make my vision better.", 1), ("A huge thank you to the staff for their patience and professionalism.", 0), ("Best in Novi Sad. Family business #1", 0)]),
+ "ru": dict(h="Что говорят <em>наши клиенты</em>", g="оценка в Google", all="Все отзывы в Google →", o="Отзыв в Google", t="Отзыв в Google, перевод", q=("«", "»"),
+   items=[("У Анны не было задачи впарить что-то подороже, а действительно сделать зрение лучше.", 0), ("Спасибо сотрудникам за терпение и профессионализм.", 1), ("Лучшие в Нови-Саде. Семейный бизнес номер один.", 1)]),
+}
