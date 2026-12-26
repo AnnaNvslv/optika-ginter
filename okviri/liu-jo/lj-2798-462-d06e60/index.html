@@ -19,12 +19,12 @@
 <meta property="og:image" content="https://flxewreibnkyfoccfjtg.supabase.co/storage/v1/object/public/frame-photos/d06e6003-52cb-4078-81bd-3c818430674c/1797526818232-o5hknt.jpg">
 <meta property="og:locale" content="sr_RS">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=46">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg?v=47">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=46">
-<link rel="stylesheet" href="../../../assets/catalog.css?v=46">
+<link rel="stylesheet" href="../../../assets/site.css?v=47">
+<link rel="stylesheet" href="../../../assets/catalog.css?v=47">
 <style>
 .st-why .st-text p{ font-size:16px; }
 .st-why-v{ display:grid; gap:22px; }
@@ -117,8 +117,8 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../../../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../../assets/logos.svg?v=46#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../../assets/logos.svg?v=46#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../../assets/logos.svg?v=47#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../../assets/logos.svg?v=47#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Meni">
@@ -166,7 +166,7 @@
 </div></section>
 <section class="st-panel"><div class="wrap st-text">
   <h2 class="h-sec">Gde probati i kupiti</h2>
-  <p>Okvir Liu Jo LJ 2798 462 možete probati u Optici Ginter na Trgu Republike 25 u Novom Sadu. Određivanje dioptrije je besplatno, a stakla po vašoj dioptriji obično stižu za 1 do 5 dana. Rezervišite model na sajtu — javićemo vam se da potvrdimo dostupnost i dogovorimo probu.</p>
+  <p>Okvir Liu Jo LJ 2798 462 možete probati u Optici Ginter na Trgu Republike 25 u Novom Sadu. Određivanje dioptrije je besplatno, a naočare su gotove od 1 dana (stakla po porudžbini: 3–15 radnih dana). Rezervišite model na sajtu — javićemo vam se da potvrdimo dostupnost i dogovorimo probu.</p>
 </div></section>
 <div class="fp-bar"><a href="../../?rez#d06e6003-52cb-4078-81bd-3c818430674c" rel="nofollow" class="fp-bar-r">Rezervišite model</a><a href="tel:+381213832131" class="fp-bar-c">Pozovite</a></div>
 <section><div class="wrap">
@@ -181,7 +181,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../../assets/logos.svg?v=46#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../../assets/logos.svg?v=47#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Navigacija</span>
         <ul>
@@ -218,16 +218,35 @@
 </footer>
 
 <script>
-// Promena jezika: korisnik ostaje na istom mestu (pozicija, filteri, otvorena kartica)
+// Promena jezika: korisnik ostaje na istom mestu — pamti se element koji gleda (isti redosled na svim jezicima), otvoreno pitanje i filteri kataloga
+const lpEls=()=>[...document.querySelectorAll('main section,main h1,main h2,main h3,main p,main li,main tr,main img,main button,footer li')];
 document.querySelectorAll('.lang a:not(.active)').forEach(a=>a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey) return;
   e.preventDefault();
-  const to=new URL(a.getAttribute('href'),location.href), h=document.documentElement.scrollHeight-innerHeight;
-  try{ sessionStorage.setItem('langPos',JSON.stringify({to:to.pathname,y:h>0?scrollY/h:0,st:window.CAT_STATE?window.CAT_STATE():null})); }catch(_){}
-  location.href=to.pathname+location.search+location.hash;
+  const to=new URL(a.getAttribute('href'),location.href), h=document.documentElement.scrollHeight-innerHeight, E=lpEls();
+  let k=-1,t=0,best=1e9;
+  E.forEach((x,i)=>{ const r=x.getBoundingClientRect(); if(!r.height) return; const d=Math.abs(r.top-innerHeight*.3); if(d<best){ best=d; k=i; t=r.top; } });
+  const acc=[...document.querySelectorAll('.acc-item')].map((x,i)=>x.classList.contains('open')?i:-1).filter(i=>i>=0);
+  try{ sessionStorage.setItem('langPos',JSON.stringify({to:to.pathname,y:h>0?scrollY/h:0,top:scrollY<8,k,t,n:E.length,acc,st:window.CAT_STATE?window.CAT_STATE():null})); }catch(_){}
+  // #sidro sekcije se ne prenosi (vratilo bi stranu na sekciju); #id otvorenog okvira da
+  location.href=to.pathname+location.search+(/^#[0-9a-f-]{36}$/i.test(location.hash)?location.hash:'');
 }));
 window.LANG_POS=(()=>{ let p=null; try{ p=JSON.parse(sessionStorage.getItem('langPos')); sessionStorage.removeItem('langPos'); }catch(_){} return p&&p.to===location.pathname?p:null; })();
-window.langScroll=()=>{ const p=window.LANG_POS; if(p) window.scrollTo({top:p.y*(document.documentElement.scrollHeight-innerHeight),behavior:'instant'}); };
-if(window.LANG_POS){ if('scrollRestoration' in history) history.scrollRestoration='manual'; if(!/okviri/.test(location.pathname)){ langScroll(); addEventListener('load',langScroll,{once:true}); } }
+window.langScroll=()=>{
+  const p=window.LANG_POS; if(!p||p.off) return;
+  if(p.top) return window.scrollTo({top:0,behavior:'instant'});
+  const E=lpEls(), x=E.length===p.n?E[p.k]:null;
+  if(!x) return window.scrollTo({top:p.y*(document.documentElement.scrollHeight-innerHeight),behavior:'instant'});
+  let i=0; (function fit(){ if(p.off) return; const d=x.getBoundingClientRect().top-p.t; if(Math.abs(d)>1) window.scrollBy({top:d,behavior:'instant'}); if(++i<6) requestAnimationFrame(fit); })();
+};
+if(window.LANG_POS){
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  const A=document.querySelectorAll('.acc-item');
+  (LANG_POS.acc||[]).forEach(i=>{ const x=A[i]; if(!x) return; x.classList.add('open'); x.querySelector('.acc-btn').setAttribute('aria-expanded','true'); x.querySelector('.acc-panel').style.maxHeight='none'; });
+  ['wheel','touchstart','keydown','mousedown'].forEach(n=>addEventListener(n,()=>{ LANG_POS.off=1; },{once:true,passive:true}));
+  // katalog (/okviri/) sam poziva langScroll posle učitavanja okvira
+  if(!window.CAT_CFG&&!/\/okviri\/$/.test(location.pathname)){ langScroll(); addEventListener('load',langScroll,{once:true}); }
+}
 const mb=document.getElementById('menuBtn');
 const setNav=o=>{ document.body.classList.toggle('nav-open',o); mb.setAttribute('aria-expanded',o); };
 mb.addEventListener('click',()=>setNav(!document.body.classList.contains('nav-open')));
