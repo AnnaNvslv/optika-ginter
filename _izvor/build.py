@@ -1076,7 +1076,11 @@ def rx_script(lang, root, page):
            "catalog": "../okviri/"}
     return ("<script>window.RX_CFG=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
             f'<script src="{root}assets/recept.js?v={ASSET_V}"></script>\n'
-            "<script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>")
+            "<script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>\n"
+            # osiguranje: ako pregledač prekine skrol do #recept / #cene, dovrši ga (osim ako je korisnik već skrolovao)
+            "<script>(function(){var e=/^#(recept|cene)$/.test(location.hash)&&!window.LANG_POS&&document.querySelector(location.hash),off=0;if(!e)return;"
+            "['wheel','touchstart','keydown','mousedown'].forEach(function(n){addEventListener(n,function(){off=1},{once:true,passive:true})});"
+            "addEventListener('load',function(){setTimeout(function(){if(!off&&scrollY<10)e.scrollIntoView({behavior:'instant'})},700)})})();</script>")
 
 def rx_page(lang, d, v, root):
     P = PROMO[lang]
