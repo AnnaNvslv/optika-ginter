@@ -43,6 +43,7 @@
 .lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
 .lp-r span{ color:var(--ink-soft); font-size:15.5px; }
 .lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
 .lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
 @media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
@@ -173,37 +174,6 @@
 .ks-soon .btn:hover{ color:var(--black); }
 </style>
 <style>
-.rx-params{ display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
-.ks-form input[type=text]{ width:100%; height:44px; border:1px solid var(--line); background:var(--white); border-radius:0; padding:0 12px; font-family:var(--sans); font-size:16px; color:var(--ink); }
-#rxForm:not(.rx-has-add) .rx-add, #rxForm:not(.rx-has-pr) .rx-pr{ display:none; }
-.rx-pron{ margin:4px 0 6px; }
-.rx-lab{ display:block; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
-.rx-radios{ display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
-.rx-radio{ cursor:pointer; position:relative; }
-.rx-radio input{ position:absolute; opacity:0; }
-.rx-radio span{ display:block; text-align:center; border:1px solid var(--line); background:var(--white); padding:11px 6px; font-size:14px; }
-.rx-radio input:checked + span{ border-color:var(--black); background:var(--black); color:var(--gold-light); }
-.rx-radio input:focus-visible + span{ outline:2px solid var(--gold); }
-#rxForm textarea::placeholder{ color:var(--ink-faint); }
-#rxForm [hidden]{ display:none !important; }
-#rxForm .rx-bad{ border-color:#B3261E !important; box-shadow:0 0 0 2px rgba(179,38,30,.18); }
-#rxForm .rconsent.rx-bad{ outline:2px solid #B3261E; outline-offset:4px; box-shadow:none; }
-#rxForm .rerr{ margin:-4px 0 12px; font-weight:600; }
-.rx-ok{ background:var(--bg); padding:32px 28px; border-top:2px solid var(--gold); }
-.rx-ok h3{ font-size:30px; }
-.rx-ok p{ margin-top:10px; color:var(--ink-soft); }
-.rx-ok .btn{ margin-top:22px; }
-.rx-help{ margin-top:24px; border-top:1px solid var(--gold); }
-.rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
-.rx-help-i h3{ font-size:21px; margin-bottom:4px; }
-.rx-help-i p{ color:var(--ink-soft); font-size:14.5px; }
-.link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
-.rx-sec{ padding:64px 0; }
-.rx-page .sub-top{ padding-bottom:24px; }
-.rx-page + .rx-sec, .rx-tight{ padding:56px 0; }
-@media(min-width:900px){ .rx-sec{ padding:80px 0; } }
-</style>
-<style>
 .hide-sm{ display:none; } @media(min-width:560px){ .hide-sm{ display:inline; } }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .main-nav a.active{ color:var(--gold-light); border-color:var(--gold-light); }
@@ -269,38 +239,11 @@
   <div class="cat-grid" style="margin-top:40px"><a class="fcard" href="../okviri/az-kids/9868g-f9c92e/"><span class="fcard-ph"><img src="/img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-480.webp" srcset="/img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-480.webp 480w, /img/k/f9c92e99-e38e-433f-adf0-3c8fca00290f/1796300421760-h4xzpo-960.webp 960w" sizes="(max-width: 760px) 94vw, 300px" alt="AZ Kids 9868G" loading="lazy" width="400" height="300"></span><span class="fcard-txt"><span class="flabel flabel-kids">Gyerek</span><span class="fcard-brand">AZ Kids</span> <span class="fcard-model">9868G</span><span class="price">3 900 RSD</span></span></a><a class="fcard" href="../okviri/calissa/ca-0004-9191-fec589/"><span class="fcard-ph"><img src="/img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-480.webp" srcset="/img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-480.webp 480w, /img/k/fec58959-9e70-402c-8ca6-51a3d79d9319/1798104013952-2uztzc-960.webp 960w" sizes="(max-width: 760px) 94vw, 300px" alt="Calissa CA 0004 9191" loading="lazy" width="400" height="300"></span><span class="fcard-txt"><span class="flabel flabel-kids">Gyerek</span><span class="fcard-brand">Calissa</span> <span class="fcard-model">CA 0004 9191</span><span class="price">4 500 RSD</span></span></a><a class="fcard" href="../okviri/einar/j6040c-d52f6d/"><span class="fcard-ph"><img src="/img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-480.webp" srcset="/img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-480.webp 480w, /img/k/d52f6d3e-8d01-43fb-9502-a0819df9ba6e/1796291390644-7ocy00-960.webp 960w" sizes="(max-width: 760px) 94vw, 300px" alt="Einar J6040C" loading="lazy" width="400" height="300"></span><span class="fcard-txt"><span class="flabel flabel-kids">Gyerek</span><span class="fcard-brand">Einar</span> <span class="fcard-model">J6040C</span><span class="price">3 900 RSD</span></span></a><a class="fcard" href="../okviri/guess/gu-50143-090-46eea3/"><span class="fcard-ph"><img src="/img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-480.webp" srcset="/img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-480.webp 480w, /img/k/46eea3e3-740f-4738-92f9-7630110c8135/1796388089647-qgjfmh-960.webp 960w" sizes="(max-width: 760px) 94vw, 300px" alt="Guess GU 50143 090" loading="lazy" width="400" height="300"></span><span class="fcard-txt"><span class="flabel flabel-kids">Gyerek</span><span class="fcard-brand">Guess</span> <span class="fcard-model">GU 50143 090</span><span class="price">8 400 RSD</span></span></a></div>
   <p class="fp-all"><a class="link-gold" href="../okviri/?pol=deciji">Összes gyerekkeret (32) →</a></p>
 </div></section>
-<section class="st-panel"><div class="wrap">
+<section class="st-panel" id="recept"><div class="wrap">
   <span class="kicker">Árak</span><h2 class="h-sec">Mennyibe kerül a <em>gyerekszemüveg</em></h2>
-  <div class="lp"><div class="lp-r"><span>Gyerekkeret</span><b>3 900 RSD-től</b></div><div class="lp-r"><span>Bevonat nélküli lencsék</span><b>2000 RSD/pártól</b></div><div class="lp-r"><span>Tükröződésmentes bevonattal</span><b>3200 RSD/pártól</b></div><div class="lp-r"><span>Cilinder 2,00 D felett</span><b>2400 RSD/lencsétől</b></div><div class="lp-r"><span>Essilor (Franciaország)</span><b>9200 RSD/pártól · 2 év garancia</b></div><div class="lp-r"><span>Határidő</span><b>raktárról 1 naptól · rendelésre 3–15 munkanap</b></div></div><p class="lp-note">A 2,00 D-ig terjedő cilinderes lencsék ugyanannyiba kerülnek, mint a hagyományosak.</p>
+  <div class="lp"><div class="lp-r"><span>Gyerekkeret</span><b>3 900 RSD-től</b></div><div class="lp-r"><span>Bevonat nélküli lencsék</span><b>2000 RSD/pártól</b></div></div><div class="st-btns"><a href="../cena-stakala/?za=dete#recept" class="btn dark"><span>Ár az Ön receptjére</span></a><a href="../cena-stakala/#cene" class="btn"><span>Összes lencseár</span></a></div>
   
   <p style="margin-top:20px"><a class="link-gold" href="../stellest/">Bővebben a Stellest lencsékről →</a></p>
-</div></section>
-<section class="st-panel rx-sec" id="recept"><div class="wrap ks-order">
-  <div>
-    <span class="kicker">Recept</span><h2 class="h-sec">Adatok <em>a receptből</em></h2>
-    <div id="rxBox" style="margin-top:28px"><form id="rxForm" class="rform ks-form" novalidate>
-      <div class="rrow">
-        <div class="rfield"><label class="f" for="rxWho">Kinek készül a szemüveg</label><select id="rxWho" name="who"><option value="dete" selected>Gyereknek</option><option value="odrasli">Felnőttnek</option></select></div>
-        <div class="rfield"><label class="f" for="rxType">Szemüveg típusa</label><select id="rxType" name="glasses"><option value="daljina">Távolra</option><option value="blizina">Közelre / olvasáshoz</option><option value="progresivne">Progresszív</option><option value="ne_znam" selected>Nem tudom</option></select></div>
-      </div>
-      <fieldset class="ks-eye"><legend>Jobb szem · OD</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_od_sph">SPH</label><select id="rx_od_sph" name="od_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_od_cyl">CYL</label><select id="rx_od_cyl" name="od_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_od_ax">AX</label><input type="text" id="rx_od_ax" name="od_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_od_add">ADD</label><select id="rx_od_add" name="od_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_pr">Prizma</label><select id="rx_od_pr" name="od_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_od_base">Bázis</label><select id="rx_od_base" name="od_base"><option value="" selected>—</option><option value="gore">fel</option><option value="dole">le</option><option value="unutra">be</option><option value="spolja">ki</option></select></div></div></fieldset><fieldset class="ks-eye"><legend>Bal szem · OS</legend><div class="rx-params"><div class="rfield"><label class="f" for="rx_os_sph">SPH</label><select id="rx_os_sph" name="os_sph" data-rx="sph"></select></div><div class="rfield"><label class="f" for="rx_os_cyl">CYL</label><select id="rx_os_cyl" name="os_cyl" data-rx="cyl"></select></div><div class="rfield"><label class="f" for="rx_os_ax">AX</label><input type="text" id="rx_os_ax" name="os_ax" inputmode="numeric" maxlength="3" placeholder="0–180"></div><div class="rfield rx-add"><label class="f" for="rx_os_add">ADD</label><select id="rx_os_add" name="os_add" data-rx="add"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_pr">Prizma</label><select id="rx_os_pr" name="os_pr" data-rx="pr"></select></div><div class="rfield rx-pr"><label class="f" for="rx_os_base">Bázis</label><select id="rx_os_base" name="os_base"><option value="" selected>—</option><option value="gore">fel</option><option value="dole">le</option><option value="unutra">be</option><option value="spolja">ki</option></select></div></div></fieldset>
-      <label class="rconsent rx-pron"><input type="checkbox" id="rxPrOn"><span>A receptben prizma is szerepel</span></label>
-      <div class="rfield" style="margin-top:14px"><label class="f" for="rxName">Név</label><input type="text" id="rxName" name="name" autocomplete="name" maxlength="80" required></div>
-      <div class="rfield"><span class="f rx-lab">Hogyan válaszoljunk</span><div class="rx-radios"><label class="rx-radio"><input type="radio" name="reply" value="email" checked><span>E-mail</span></label><label class="rx-radio"><input type="radio" name="reply" value="viber"><span>Viber</span></label><label class="rx-radio"><input type="radio" name="reply" value="telegram"><span>Telegram</span></label><label class="rx-radio"><input type="radio" name="reply" value="whatsapp"><span>WhatsApp</span></label><label class="rx-radio"><input type="radio" name="reply" value="poziv"><span>Hívás</span></label></div></div>
-      <div class="rfield"><label class="f" for="rxContact" id="rxContactL">E-mail</label><input type="text" id="rxContact" name="contact" maxlength="120"></div>
-      <label class="rconsent" id="rxNoCallL"><input type="checkbox" id="rxNoCall"><span>Ne hívjanak — csak üzenet</span></label>
-      <div class="rfield"><label class="f" for="rxComment">Megjegyzés (nem kötelező)</label><textarea id="rxComment" name="comment" maxlength="1000" placeholder="pl. «van keretem», «számítógéphez is kell»"></textarea></div>
-      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label class="rconsent"><input type="checkbox" id="rxConsent"><span>Kifejezetten hozzájárulok, hogy az Optika Ginter kezelje a kérésben megadott adataimat, beleértve a recept adatait (egészségügyi adatok), hogy elküldje az árat és a határidőt. Ha gyermek részére küldöm, megerősítem, hogy a szülője vagy gyámja vagyok. <a href="../privatnost/" target="_blank">Adatvédelmi szabályzat</a>.</span></label>
-      <button type="submit" class="btn-dark" id="rxBtn">Küldés — árat üzenetben</button>
-      <p class="rerr" id="rxErr" role="alert" hidden></p>
-      <p class="rnote">Munkaidőben válaszolunk, általában még aznap. Az ár tájékoztató jellegű; a pontosat a recept megtekintése után az üzletben erősítjük meg.</p>
-    </form></div>
-  </div>
-  <div>
-    <span class="kicker">A recept olvasása</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,44px)">Mit <em>hova írjon</em></h2>
-    <div class="rx-help"><div class="rx-help-i"><h3>OD és OS</h3><p>Az OD (D, R) a jobb szem, az OS (L) a bal szem. Ha OU szerepel — mindkét szemre ugyanaz.</p></div><div class="rx-help-i"><h3>SPH, sph — szféra</h3><p>A fő dioptria, mindig előjellel: mínusz myopiánál, plusz hypermetropiánál. Pl. −1,75. Nulla vagy „plano” — dioptria nélkül.</p></div><div class="rx-help-i"><h3>CYL, cyl — cilinder</h3><p>Asztigmia. Ha nincs a receptben, hagyja üresen. Az előjelet (+ vagy −) úgy írja, ahogy szerepel.</p></div><div class="rx-help-i"><h3>AX, ax — tengely</h3><p>0 és 180 közötti szám a cilinder mellett, néha ° jellel. Cilinder nélkül nincs tengely.</p></div><div class="rx-help-i"><h3>ADD — addíció</h3><p>Közeli többlet progresszív és olvasószemüveghez. Gyerekeknél általában nincs.</p></div><div class="rx-help-i"><h3>Prizma — Δ, pr</h3><p>Ritka. Csak akkor írja be, ha az orvos előírta, a bázissal együtt: fel, le, be vagy ki.</p></div><div class="rx-help-i"><h3>Valami nem világos?</h3><p>Írja be, amit tud, a többit a megjegyzésbe — vagy <a class="link-in" href="https://t.me/AnnaNvslv" target="_blank" rel="noopener">küldje el a recept fotóját Telegramon</a>.</p></div></div>
-  </div>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">Gyakori kérdések</span><h2 class="h-sec">Kérdések a <em>gyerekszemüvegről</em></h2>
@@ -389,9 +332,6 @@ mb.addEventListener('click',()=>setNav(!document.body.classList.contains('nav-op
 document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') setNav(false); });
 </script>
-<script>window.RX_CFG={"lang": "hu", "fn": "https://flxewreibnkyfoccfjtg.supabase.co/functions/v1/lens-inquiry", "phone": "021 383 2131", "phoneTel": "+381213832131", "t": {"ok_h": "Köszönjük, megkaptuk a receptjét", "ok": "Hamarosan jelentkezünk.", "e_sph": "Legalább egy szemhez adja meg a szférát.", "e_ax": "A tengely 0 és 180 közötti szám.", "e_name": "Adja meg a nevét.", "e_email": "Adjon meg érvényes e-mail-címet.", "e_phone": "Adjon meg érvényes telefonszámot.", "e_consent": "Erősítse meg a hozzájárulást az adatkezeléshez.", "e_rate": "Túl sok kérés rövid idő alatt. Próbálja később, vagy hívjon minket.", "e_server": "Hiba a küldéskor. Hívjon minket: ", "e_contact": "Adja meg az elérhetőséget a válaszhoz.", "ok_cat_p": "Addig is nézze meg az üzletünkben kapható kereteket.", "ok_cat": "Keretkatalógus", "plan": "0 (plano)", "c_lab": {"email": "E-mail", "viber": "Viber-szám", "telegram": "Telegram: @felhasználónév vagy szám", "whatsapp": "WhatsApp-szám", "poziv": "Telefonszám"}}, "page": "decije-naocare", "catalog": "../okviri/"};</script>
-<script src="../../assets/recept.js?v=47"></script>
-<script>(function(){var w=new URLSearchParams(location.search).get('za');var s=document.getElementById('rxWho');if(w&&s&&[].some.call(s.options,function(o){return o.value===w})){s.value=w;s.dispatchEvent(new Event('change'));}})();</script>
 <script>
 document.querySelectorAll('.accordion').forEach(acc=>{
   acc.querySelectorAll('.acc-item').forEach(item=>{
