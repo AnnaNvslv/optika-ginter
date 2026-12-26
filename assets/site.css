@@ -14,7 +14,7 @@
   --maxw:1320px;
   --ease:cubic-bezier(.22,.61,.36,1);
   --serif:'EB Garamond', Garamond, 'Times New Roman', serif;
-  --sans:'Cabin', system-ui, sans-serif;
+  --sans:'Cabin', 'Commissioner', system-ui, sans-serif; /* Commissioner: ćirilica (Cabin je nema) */
 }
 *{ box-sizing:border-box; margin:0; padding:0; }
 html{ scroll-behavior:smooth; }
