@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-26 (3) — bez ponavljanja: forma recepta, objašnjenje i tabela cena samo na /cena-stakala/ (Ana)
+- /decije-naocare/ i /izrada-naocara/: kratke cene (`price_short`) + dugmad na `cena-stakala/?za=dete|odrasli#recept` i `cena-stakala/#cene`; stari linkovi `#recept` na tim stranicama vode na cene sa dugmadima
+- FAQ «kako da saznam cenu» vodi na formu
+
 ## 2026-12-26 (2) — politika privatnosti i pristanak za recept (Ana odobrila)
 - Politika (4 jezika): dodat upit za cenu stakala, podaci o zdravlju i izričit pristanak (ZZPL čl. 17), deca do 15 godina, Telegram bez ličnih podataka, brisanje posle 12 meseci, sva prava i rok 30 dana, Google mapa/fontovi
 - Kvačica u formi recepta: izričit pristanak + roditelj/staratelj (`consent` u promo_content.py)

@@ -16,6 +16,9 @@ LENS_NOTE = {"sr": "Stakla sa cilindrom do 2,00 D koštaju isto kao obična.", "
 FRAME_KIDS = {"sr": "Dečiji okvir", "hu": "Gyerekkeret", "en": "Kids' frame", "ru": "Детская оправа"}
 MAKE_ROW = {"sr": ("Izrada", "besplatna uz okvir iz našeg salona"), "hu": ("Elkészítés", "ingyenes az üzletünkben vásárolt kerettel"),
             "en": ("Making the glasses", "free with a frame from our shop"), "ru": ("Изготовление", "бесплатно с оправой из нашего салона")}
+# Dugmad ispod kratkih cena (dečije, izrada): forma na /cena-stakala/#recept, tabela na /cena-stakala/#cene
+PRICE_BTNS = {"sr": ("Cena po vašem receptu", "Sve cene stakala"), "hu": ("Ár az Ön receptjére", "Összes lencseár"),
+              "en": ("Price by prescription", "All lens prices"), "ru": ("Цена по вашему рецепту", "Все цены на линзы")}
 RX_LINK = {"sr": "Cena za vaš recept — porukom →", "hu": "Ár az Ön receptjére — üzenetben →", "en": "Price for your prescription — by message →", "ru": "Цена по вашему рецепту — сообщением →"}
 
 # Kartice usluga na početnoj: (ključ URL-a, cena/kratko)

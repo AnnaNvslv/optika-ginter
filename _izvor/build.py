@@ -281,6 +281,7 @@ ST_CSS = """<style>
 .lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
 .lp-r span{ color:var(--ink-soft); font-size:15.5px; }
 .lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
+.link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
 .lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
 @media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
 .st-top{ padding-bottom:72px; }
@@ -823,6 +824,17 @@ def kids_frames_section(lang):
   <p class="fp-all"><a class="link-gold" href="../okviri/?pol=deciji">{more.format(n=len(kids))}</a></p>
 </div></section>"""
 
+def price_short(lang, slug):
+    """Dečije / izrada: samo svoji redovi + dugmad. Cela tabela, forma i objašnjenje recepta su SAMO na /cena-stakala/ (Ana, 26.12.2026)."""
+    km = info_vals(lang)["kids_min"]
+    frame = (FRAME_KIDS[lang], {"sr": f"od {km} RSD", "hu": f"{km} RSD-től", "en": f"from {km} RSD", "ru": f"от {km} RSD"}[lang])
+    rows = [frame, LENS_ROWS[lang][0]] if slug == "decije-naocare" else [LENS_ROWS[lang][0], MAKE_ROW[lang]]
+    r = "".join(f'<div class="lp-r"><span>{a}</span><b>{b}</b></div>' for a, b in rows)
+    who = "dete" if slug == "decije-naocare" else "odrasli"
+    form, allp = PRICE_BTNS[lang]
+    return (f'<div class="lp">{r}</div><div class="st-btns"><a href="../{RX_SLUG}/?za={who}#recept" class="btn dark"><span>{form}</span></a>'
+            f'<a href="../{RX_SLUG}/#cene" class="btn"><span>{allp}</span></a></div>')
+
 def info_page(lang, slug, d, v, root):
     t = {k: (x.format(**info_vals(lang)) if isinstance(x, str) else x) for k, x in INFO[slug][lang].items()}
     F = lambda x: x.format(**info_vals(lang))
@@ -842,7 +854,7 @@ def info_page(lang, slug, d, v, root):
            "provider": {"@type": "Optician", "name": "Optika Ginter", "url": DOMAIN + "/", "telephone": PHONE_TEL,
                         "address": {"@type": "PostalAddress", "streetAddress": ADDRESS, "addressLocality": "Novi Sad", "postalCode": "21000", "addressCountry": "RS"}}}
     fq = {"@context": "https://schema.org", "@type": "FAQPage",
-          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_l]}
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in faq_l]}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": DOMAIN + PATH[lang]},
         {"@type": "ListItem", "position": 2, "name": t["nav"], "item": url}]}
@@ -860,22 +872,20 @@ def info_page(lang, slug, d, v, root):
   <div class="st-tips">{pts}</div>
 </div></section>
 {kids_frames_section(lang) if slug == "decije-naocare" else ""}
-<section class="st-panel"><div class="wrap">
+<section class="st-panel" id="recept"><div class="wrap">
   <span class="kicker">{t['price_kicker']}</span><h2 class="h-sec">{t['price_h']}</h2>
-  {lens_table(lang, [(FRAME_KIDS[lang], "od " + info_vals(lang)["kids_min"] + " RSD" if lang == "sr" else (info_vals(lang)["kids_min"] + " RSD-től" if lang == "hu" else ("from " + info_vals(lang)["kids_min"] + " RSD" if lang == "en" else "от " + info_vals(lang)["kids_min"] + " RSD")))]) if slug == "decije-naocare" else (lens_table(lang, last=[MAKE_ROW[lang]]) if slug == "izrada-naocara" else f'<div class="why-grid" style="margin-top:48px">{prices}</div>')}
+  {price_short(lang, slug) if slug in ("decije-naocare", "izrada-naocara") else f'<div class="why-grid" style="margin-top:48px">{prices}</div>'}
   {f'<p class="ks-pay-note">{t["price_note"]}</p>' if t['price_note'] else ''}
   <p style="margin-top:20px"><a class="link-gold" href="{link}">{t['link_txt']}</a></p>
 </div></section>
-{(rx_form(lang, "dete").replace("{{PRIV}}", "../privatnost/")) if slug == "decije-naocare" else (rx_form(lang, "odrasli").replace("{{PRIV}}", "../privatnost/") if slug == "izrada-naocara" else "")}
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
   <div class="accordion">{faq}</div>
 </div></section>
 {schema_js}"""
-    kids = slug in ("decije-naocare", "izrada-naocara")
     v.update({"SUB_TITLE": t["title"], "SUB_DESC": t["desc"], "BODY": body,
-              "SUB_SCRIPT": (rx_script(lang, root, slug) + "\n" if kids else "") + ST_JS,
-              "SUB_CSS_LINK": v["SUB_CSS_LINK"] + "\n" + ST_CSS + "\n" + KS_CSS + ("\n" + RX_CSS if kids else "")})
+              "SUB_SCRIPT": ST_JS,
+              "SUB_CSS_LINK": v["SUB_CSS_LINK"] + "\n" + ST_CSS + "\n" + KS_CSS})
 
 
 # ── Akcije na početnoj, Telegram, astigmatizam, forma recepta (Ana, 18.12.2026) ─────────
@@ -1051,8 +1061,8 @@ RX_CSS = """<style>
 .rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
 .rx-help-i h3{ font-size:21px; margin-bottom:4px; }
 .rx-help-i p{ color:var(--ink-soft); font-size:14.5px; }
-.link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
 .rx-sec{ padding:64px 0; }
+#recept, #cene{ scroll-margin-top:76px; }
 .rx-page .sub-top{ padding-bottom:24px; }
 .rx-page + .rx-sec, .rx-tight{ padding:56px 0; }
 @media(min-width:900px){ .rx-sec{ padding:80px 0; } }
@@ -1082,7 +1092,7 @@ def rx_page(lang, d, v, root):
 """
     body = f"""{hero_wrap(hero, RX_SLUG, root, re.sub(r"<[^>]+>", "", P["rx_h1"]))}
 {rx_form(lang).replace("{{PRIV}}", "../privatnost/")}
-<section class="rx-tight"><div class="wrap">
+<section class="rx-tight" id="cene"><div class="wrap">
   <h2 class="h-sec">{LENS_H[lang]}</h2>
   {lens_table(lang)}
 </div></section>

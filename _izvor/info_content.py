@@ -303,7 +303,7 @@ INFO["izrada-naocara"]["sr"] = dict(
     faq_kicker="Česta pitanja", faq_h="Pitanja o <em>izradi</em> naočara",
     faq=[
         ("Koliko traje izrada naočara?", "Sa staklima sa stanja naočare su gotove od 1 dana. Stakla po porudžbini stižu od dobavljača za 3 do 15 radnih dana. Sama izrada u našoj radionici traje oko 30 minuta."),
-        ("Kako da saznam cenu stakala za moj recept?", "Upišite podatke iz recepta u formu na ovoj stranici — poslaćemo vam cene stakala i rok izrade na način koji vam odgovara."),
+        ("Kako da saznam cenu stakala za moj recept?", "Upišite podatke iz recepta na stranici <a class=\"link-in\" href=\"../cena-stakala/?za=odrasli#recept\">Cena stakala</a> — poslaćemo vam cene stakala i rok izrade na način koji vam odgovara."),
         ("Koja stakla koristite?", "Radimo sa staklima Essilor (uključujući Varilux i Stellest) i Pol Optic."),
         ("Šta pokriva garancija?", "30 dana garancije na ugradnju stakala u okvir. Podešavanje i sitne popravke naočara kupljenih kod nas su besplatni."),
         ("Kako se plaća?", "Gotovinom, karticom, čekovima ili na rate."),
@@ -335,7 +335,7 @@ INFO["izrada-naocara"]["hu"] = dict(
     faq_kicker="Gyakori kérdések", faq_h="Kérdések a <em>szemüveg elkészítéséről</em>",
     faq=[
         ("Mennyi ideig tart a szemüveg elkészítése?", "Raktári lencsékkel a szemüveg 1 naptól elkészül. A rendelésre gyártott lencsék 3–15 munkanap alatt érkeznek. Maga az elkészítés a műhelyünkben kb. 30 perc."),
-        ("Hogyan tudom meg a lencsék árát a receptemre?", "Írja be a recept adatait az oldalon lévő űrlapba — a lencsék árát és az elkészítés idejét az Önnek kényelmes módon küldjük el."),
+        ("Hogyan tudom meg a lencsék árát a receptemre?", "Írja be a recept adatait a <a class=\"link-in\" href=\"../cena-stakala/?za=odrasli#recept\">Lencseár</a> oldalon — a lencsék árát és az elkészítés idejét az Önnek kényelmes módon küldjük el."),
         ("Milyen lencsékkel dolgoznak?", "Essilor (köztük Varilux és Stellest) és Pol Optic lencsékkel."),
         ("Mire vonatkozik a garancia?", "30 nap garancia a lencsék keretbe szerelésére. A nálunk vásárolt szemüvegek beállítása és apró javítása ingyenes."),
         ("Hogyan lehet fizetni?", "Készpénzzel, kártyával, csekkel vagy részletre."),
@@ -367,7 +367,7 @@ INFO["izrada-naocara"]["en"] = dict(
     faq_kicker="FAQ", faq_h="Questions about <em>making</em> glasses",
     faq=[
         ("How long does it take to make glasses?", "With stock lenses, glasses are ready from 1 day. Lenses made to order arrive from the supplier in 3 to 15 working days. Making the glasses in our workshop takes about 30 minutes."),
-        ("How can I find out the lens price for my prescription?", "Enter your prescription in the form on this page — we'll send lens prices and the lead time whichever way suits you."),
+        ("How can I find out the lens price for my prescription?", "Enter your prescription on the <a class=\"link-in\" href=\"../cena-stakala/?za=odrasli#recept\">Lens prices</a> page — we'll send lens prices and the lead time whichever way suits you."),
         ("Which lenses do you use?", "We work with Essilor lenses (including Varilux and Stellest) and Pol Optic."),
         ("What does the warranty cover?", "A 30-day warranty on fitting the lenses into the frame. Adjustments and small repairs of glasses bought from us are free."),
         ("How can I pay?", "Cash, card, cheques or in instalments."),
@@ -399,7 +399,7 @@ INFO["izrada-naocara"]["ru"] = dict(
     faq_kicker="Частые вопросы", faq_h="Вопросы об <em>изготовлении</em> очков",
     faq=[
         ("Сколько времени изготавливаются очки?", "С линзами со склада очки готовы от 1 дня. Линзы под заказ приходят от поставщика за 3–15 рабочих дней. Само изготовление в нашей мастерской — около 30 минут."),
-        ("Как узнать цену линз по моему рецепту?", "Впишите данные рецепта в форму на этой странице — пришлём цены линз и срок изготовления удобным вам способом."),
+        ("Как узнать цену линз по моему рецепту?", "Впишите данные рецепта на странице <a class=\"link-in\" href=\"../cena-stakala/?za=odrasli#recept\">«Цена линз»</a> — пришлём цены линз и срок изготовления удобным вам способом."),
         ("С какими линзами вы работаете?", "С линзами Essilor (в том числе Varilux и Stellest) и Pol Optic."),
         ("Что покрывает гарантия?", "30 дней гарантии на установку линз в оправу. Подгонка и мелкий ремонт очков, купленных у нас, бесплатны."),
         ("Как можно оплатить?", "Наличными, картой, чеками или в рассрочку."),
