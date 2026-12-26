@@ -1,5 +1,10 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-26 (2) — politika privatnosti i pristanak za recept (Ana odobrila)
+- Politika (4 jezika): dodat upit za cenu stakala, podaci o zdravlju i izričit pristanak (ZZPL čl. 17), deca do 15 godina, Telegram bez ličnih podataka, brisanje posle 12 meseci, sva prava i rok 30 dana, Google mapa/fontovi
+- Kvačica u formi recepta: izričit pristanak + roditelj/staratelj (`consent` u promo_content.py)
+- Edge `lens-inquiry` v5 i `reserve-frame` v4: u Telegram samo obaveštenje i link na CRM. NE vraćati ime, kontakt i recept u poruku. Brisanje: pg_cron «privacy-cleanup»
+
 ## 2026-12-26 — provera celog sajta: ispravke (Ana)
 - Promena jezika: strana ostaje na elementu koji korisnik gleda (ranije procenat visine; na stranicama brendova i modela skakala je na vrh). Pamti i otvoreno pitanje. `lpEls`/`langScroll` u page.html i sub.html — držati isti kod u oba fajla
 - Katalog: cena u zapisu jezika stranice (en 3,900; hu/ru 3 900), ranije svuda 3.900 — `money` u catalog.js. Telefon 360 px: katalog više ne izlazi iz ekrana
