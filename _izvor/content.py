@@ -31,7 +31,7 @@ C["sr"] = dict(
     svc_lead="Cene su orijentacione. Tačnu cenu za vaše naočare dobićete u optici, posle određivanja dioptrije.",
     services=[
         ("Određivanje dioptrije", "besplatno", "Određivanje dioptrije je besplatno. Dioptriju određujemo na licu mesta, recept lekara nije potreban. Preporučujemo da zakažete termin, kako bi optometrista bio slobodan i posvetio vam se u potpunosti."),
-        ("Izrada naočara sa dioptrijom", "od 1 dana", "Stakla obično stižu za 1 do 5 dana, a naočare su najčešće gotove već sledećeg dana. Izrada u našem okviru je besplatna. Ugradnja stakala u vaš okvir: 500 RSD (okvir klijenta preuzimamo bez garancije)."),
+        ("Izrada naočara sa dioptrijom", "od 1 dana", "Sa staklima sa stanja naočare su gotove od 1 dana. Stakla po porudžbini stižu za 3 do 15 radnih dana. Izrada u našem okviru je besplatna. Ugradnja stakala u vaš okvir: 500 RSD (okvir klijenta preuzimamo bez garancije)."),
         ("Složena korekcija", "", "Astigmatizam, prizmatska korekcija, progresivna stakla — biramo i izrađujemo naočare bilo koje složenosti. Rok isporuke složenih stakala može biti nešto duži."),
         ("Kontaktna sočiva", "od 3.000 RSD", "Air Optix imamo na stanju, a poručujemo sva sočiva dostupna u Srbiji."),
         ("Dečije naočare", "okviri od 3.900 RSD", "Dečije naočare sa dioptrijom i dečije sunčane naočare. Prve dečije naočare izrađujemo po receptu dečijeg oftalmologa. Stakla od 2.000 RSD po paru."),
@@ -60,7 +60,7 @@ C["sr"] = dict(
     faq=[
         ("Da li možete da mi odredite dioptriju ili mi treba recept lekara?", "Dioptriju uvek možemo da odredimo kod nas, recept lekara nije obavezan. Preporučujemo da zakažete termin, kako bi optometrista bio slobodan i posvetio vam se u potpunosti."),
         ("Šta ako imam složenu dioptriju?", "Nije problem — biramo i izrađujemo naočare bilo koje složenosti."),
-        ("Za koliko dana su naočare gotove?", "Stakla obično stižu za 1 do 5 dana. Najčešće su naočare gotove već sledećeg dana. Rok isporuke složenih stakala može biti nešto duži."),
+        ("Za koliko dana su naočare gotove?", "Sa staklima sa stanja naočare su gotove od 1 dana. Stakla po porudžbini stižu za 3 do 15 radnih dana."),
         ("Koliko košta izrada?", "Izrada u našem okviru je besplatna."),
         ("Možete li ugraditi stakla u moj okvir?", "Da, ugradnja stakala u vaš okvir košta 500 RSD. Okvir klijenta preuzimamo bez garancije."),
         ("Da li proveravate vid deci?", "Prve dečije naočare izrađujemo po receptu dečijeg oftalmologa."),
@@ -91,7 +91,7 @@ C["hu"] = dict(
     svc_lead="Az árak tájékoztató jellegűek. Szemüvege pontos árát a dioptria ellenőrzése után, az üzletben kapja meg.",
     services=[
         ("Dioptria ellenőrzése", "ingyenes", "A dioptriát helyben ellenőrizzük, orvosi recept nem szükséges. Javasoljuk az időpontfoglalást, hogy az optometrista teljes figyelmét Önnek szentelhesse."),
-        ("Szemüvegkészítés", "akár 1 nap", "A lencsék általában 1–5 nap alatt érkeznek, a szemüveg legtöbbször már másnapra elkészül. A mi keretünkbe ingyen készítjük. Lencsebeillesztés az Ön keretébe: 500 RSD (az ügyfél keretét garancia nélkül vállaljuk)."),
+        ("Szemüvegkészítés", "akár 1 nap", "Raktári lencsékkel a szemüveg 1 naptól elkészül. A rendelésre gyártott lencsék 3–15 munkanap alatt érkeznek. A mi keretünkbe ingyen készítjük. Lencsebeillesztés az Ön keretébe: 500 RSD (az ügyfél keretét garancia nélkül vállaljuk)."),
         ("Összetett korrekció", "", "Asztigmia, prizmás korrekció, progresszív lencsék — bármilyen összetettségű szemüveget kiválasztunk és elkészítünk. Az összetett lencsék szállítási ideje kicsit hosszabb lehet."),
         ("Kontaktlencse", "3.000 RSD-tól", "Air Optix raktáron, és minden Szerbiában elérhető lencsét megrendelünk."),
         ("Gyermekszemüveg", "keretek 3.900 RSD-tól", "Az első gyermekszemüveget gyermekszemész receptje alapján készítjük. Lencsék 2.000 RSD-tól páronként."),
@@ -120,7 +120,7 @@ C["hu"] = dict(
     faq=[
         ("Ellenőrizhetem Önöknél a dioptriát, vagy orvosi recept kell?", "A dioptriát nálunk bármikor ellenőrizheti, orvosi recept nem kötelező. Javasoljuk az időpontfoglalást, hogy az optometrista teljes figyelmét Önnek szentelhesse."),
         ("Mi van, ha összetett a dioptriám?", "Nem probléma — bármilyen összetettségű szemüveget kiválasztunk és elkészítünk."),
-        ("Hány nap alatt készül el a szemüveg?", "A lencsék általában 1–5 nap alatt érkeznek. A szemüveg legtöbbször már másnapra kész. Az összetett lencsék szállítása kicsit tovább tarthat."),
+        ("Hány nap alatt készül el a szemüveg?", "Raktári lencsékkel a szemüveg 1 naptól elkészül. A rendelésre gyártott lencsék 3–15 munkanap alatt érkeznek."),
         ("Mennyibe kerül az elkészítés?", "A mi keretünkbe ingyen készítjük el a szemüveget."),
         ("Be tudják tenni a lencsét az én keretembe?", "Igen, a lencsebeillesztés az Ön keretébe 500 RSD. Az ügyfél keretét garancia nélkül vállaljuk."),
         ("Ellenőrzik a gyerekek látását?", "Az első gyermekszemüveget gyermekszemész receptje alapján készítjük."),
@@ -151,7 +151,7 @@ C["en"] = dict(
     svc_lead="Prices are a guide. You get the exact price for your glasses in store, after your prescription check.",
     services=[
         ("Prescription check", "free", "We check your prescription on the spot — no doctor's prescription needed. We recommend booking ahead so the optometrist can give you their full attention."),
-        ("Glasses made to order", "from 1 day", "Lenses usually arrive within 1–5 days, and glasses are most often ready the next day. Fitting into one of our frames is free. Fitting lenses into your own frame: 500 RSD (client frames are accepted without warranty)."),
+        ("Glasses made to order", "from 1 day", "With stock lenses, glasses are ready from 1 day. Lenses made to order arrive in 3 to 15 working days. Fitting into one of our frames is free. Fitting lenses into your own frame: 500 RSD (client frames are accepted without warranty)."),
         ("Complex prescriptions", "", "Astigmatism, prismatic correction, progressive lenses — we select and make glasses of any complexity. Delivery of complex lenses can take a little longer."),
         ("Contact lenses", "from 3,000 RSD", "Air Optix in stock, and we order any lens available in Serbia."),
         ("Children's glasses", "frames from 3,900 RSD", "We make a child's first glasses from a paediatric ophthalmologist's prescription. Lenses from 2,000 RSD per pair."),
@@ -180,7 +180,7 @@ C["en"] = dict(
     faq=[
         ("Can I have my prescription checked with you, or do I need a doctor's prescription?", "You can always have your prescription checked with us — a doctor's prescription isn't required. We recommend booking ahead so the optometrist can give you their full attention."),
         ("What if my prescription is complex?", "No problem — we select and make glasses of any complexity."),
-        ("How long does it take to make glasses?", "Lenses usually arrive within 1–5 days. Most often your glasses are ready the next day. Complex lenses can take a little longer."),
+        ("How long does it take to make glasses?", "With stock lenses, glasses are ready from 1 day. Lenses made to order arrive in 3 to 15 working days."),
         ("How much does fitting cost?", "Fitting lenses into one of our frames is free."),
         ("Can you put lenses into my own frame?", "Yes, fitting lenses into your frame costs 500 RSD. Client frames are accepted without warranty."),
         ("Do you check children's eyes?", "We make a child's first glasses from a paediatric ophthalmologist's prescription."),
@@ -211,7 +211,7 @@ C["ru"] = dict(
     svc_lead="Цены ориентировочные. Точную стоимость очков назовём в оптике, после уточнения диоптрий.",
     services=[
         ("Уточнение диоптрий", "бесплатно", "Уточняем диоптрии на месте, рецепт врача не нужен. Советуем записаться заранее, чтобы оптометрист был свободен и полностью уделил вам время."),
-        ("Изготовление очков", "от 1 дня", "Линзы обычно приходят за 1–5 дней, чаще всего очки готовы уже на следующий день. Изготовление в нашу оправу — бесплатно. Вставка линз в вашу оправу — 500 RSD (оправу клиента берём в работу без гарантии)."),
+        ("Изготовление очков", "от 1 дня", "С линзами со склада очки готовы от 1 дня. Линзы под заказ приходят за 3–15 рабочих дней. Изготовление в нашу оправу — бесплатно. Вставка линз в вашу оправу — 500 RSD (оправу клиента берём в работу без гарантии)."),
         ("Сложная коррекция", "", "Астигматизм, призматическая коррекция, прогрессивные линзы — подбираем и изготавливаем очки любой сложности. Сложные линзы могут ехать немного дольше."),
         ("Контактные линзы", "от 3 000 RSD", "Air Optix в наличии, закажем любые линзы, которые есть в Сербии."),
         ("Детские очки", "оправы от 3 900 RSD", "Первые детские очки делаем по рецепту детского офтальмолога. Линзы от 2 000 RSD за пару."),
@@ -240,7 +240,7 @@ C["ru"] = dict(
     faq=[
         ("Можно уточнить диоптрии у вас или нужен рецепт врача?", "Уточнить диоптрии у нас можно всегда, рецепт врача не обязателен. Советуем записаться заранее, чтобы оптометрист был свободен и полностью уделил вам время."),
         ("А если у меня сложное зрение?", "Не проблема — подбираем и изготавливаем очки любой сложности."),
-        ("Сколько делаются очки?", "Линзы обычно приходят за 1–5 дней. Чаще всего очки готовы уже на следующий день. Сложные линзы могут ехать немного дольше."),
+        ("Сколько времени делаются очки?", "С линзами со склада очки готовы от 1 дня. Линзы под заказ приходят за 3–15 рабочих дней."),
         ("Сколько стоит работа?", "Изготовление в нашу оправу — бесплатно."),
         ("Можно вставить линзы в мою оправу?", "Да, вставка линз в вашу оправу — 500 RSD. Оправу клиента берём в работу без гарантии."),
         ("Проверяете зрение детям?", "Первые детские очки делаем по рецепту детского офтальмолога."),

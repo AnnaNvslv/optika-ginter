@@ -314,7 +314,7 @@ INFO["izrada-naocara"]["hu"] = dict(
     title="Dioptriás szemüveg készítése, Újvidék — árak | Optika Ginter",
     desc="Szemüveg recept alapján: nagy keretválaszték, Essilor és Pol Optic lencsék 2000 RSD/pártól, saját műhely. Elkészítés 1 naptól. Trg Republike 25, Újvidék.",
     kicker="Szolgáltatás", h1="Dioptriás <em>szemüveg készítése</em>",
-    lead="Válasszon keretet, megbeszéljük a lencséket — a szemüveget az üzlet saját műhelyében készítjük. Hozza el a receptet, vagy jöjjön dioptriameghatározásra.",
+    lead="Válasszon keretet, megbeszéljük a lencséket — a szemüveget az üzlet saját műhelyében készítjük. Hozza el a receptet, vagy jöjjön dioptria-meghatározásra.",
     btn_call="Hívjon minket", btn_more="Keretkatalógus",
     pts_kicker="Hogyan dolgozunk", pts_h="A kerettől a kész szemüvegig — <em>egy helyen</em>",
     pts=[
@@ -398,7 +398,7 @@ INFO["izrada-naocara"]["ru"] = dict(
     link_txt="Прогрессивные очки Varilux →",
     faq_kicker="Частые вопросы", faq_h="Вопросы об <em>изготовлении</em> очков",
     faq=[
-        ("Сколько изготавливаются очки?", "С линзами со склада очки готовы от 1 дня. Линзы под заказ приходят от поставщика за 3–15 рабочих дней. Само изготовление в нашей мастерской — около 30 минут."),
+        ("Сколько времени изготавливаются очки?", "С линзами со склада очки готовы от 1 дня. Линзы под заказ приходят от поставщика за 3–15 рабочих дней. Само изготовление в нашей мастерской — около 30 минут."),
         ("Как узнать цену линз по моему рецепту?", "Впишите данные рецепта в форму на этой странице — пришлём цены линз и срок изготовления удобным вам способом."),
         ("С какими линзами вы работаете?", "С линзами Essilor (в том числе Varilux и Stellest) и Pol Optic."),
         ("Что покрывает гарантия?", "30 дней гарантии на установку линз в оправу. Подгонка и мелкий ремонт очков, купленных у нас, бесплатны."),

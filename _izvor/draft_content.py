@@ -29,5 +29,5 @@ SVC_CARDS = {
  "ru": [("MAKE_URL", "от 1 дня"), ("RX_URL", "ответ сообщением"), ("VX_URL", "от 12 500 RSD за линзу"), ("KIDS_URL", "оправы от 3 900 RSD"),
         ("STELLEST_URL", "всегда −10%"), ("SUN_URL", ""), ("KS_URL", "от 3 000 RSD"), ("#contacts", "бесплатно")],
 }
-EYE_TEST = {"sr": "Određivanje dioptrije", "hu": "Dioptria-meghatározás", "en": "Eye test", "ru": "Определение диоптрий"}
+EYE_TEST = {"sr": "Određivanje dioptrije", "hu": "Dioptria-meghatározás", "en": "Eye refraction", "ru": "Определение диоптрий"}
 BRANDS_LBL = {"sr": "Originalni brendovi", "hu": "Eredeti márkák", "en": "Genuine brands", "ru": "Оригинальные бренды"}

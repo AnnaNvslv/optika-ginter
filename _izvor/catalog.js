@@ -5,7 +5,9 @@ const grid = $('#catGrid'), countEl = $('#catCount'), fm = $('#fm'), fmBody = $(
 const state = { cat:'opticki', gender:'', sale:false, brand:'', price:'', sort:'', frames:[] };
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = n => Math.round(Number(n)||0).toLocaleString('sr-RS') + ' RSD';
+// isti zapis cene kao na ostalim stranicama: sr 3.900 · en 3,900 · hu/ru 3 900
+const SEP = { sr: '.', en: ',', hu: '\u00a0', ru: '\u00a0' }[L] || '.';
+const money = n => String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+$)/g, SEP) + ' RSD';
 // Vrednosti iz CRM-a su na srpskom; za druge jezike prevodimo poznate reči.
 const tv = v => {
   if (!v) return '';

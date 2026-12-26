@@ -1,5 +1,14 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-26 — provera celog sajta: ispravke (Ana)
+- Promena jezika: strana ostaje na elementu koji korisnik gleda (ranije procenat visine; na stranicama brendova i modela skakala je na vrh). Pamti i otvoreno pitanje. `lpEls`/`langScroll` u page.html i sub.html — držati isti kod u oba fajla
+- Katalog: cena u zapisu jezika stranice (en 3,900; hu/ru 3 900), ranije svuda 3.900 — `money` u catalog.js. Telefon 360 px: katalog više ne izlazi iz ekrana
+- Dugme menija na telefonu: zona dodira 50×45 px (bilo 26×9)
+- Rok svuda «od 1 dana / po porudžbini 3–15 radnih dana» (odluka 16.12): FAQ na početnoj, stranice brendova i modela, 4 jezika
+- Kontaktna sočiva: uklonjeno «pošaljite porudžbinu na sajtu» dok online porudžbina ne radi
+- Varilux: fotografija bez isečenog logotipa Essilor (`p-vx2-*`), ispravljen alt; «kvalitet»; Stellest: oznaka fusnote ²; EN «Eye refraction», decimalna tačka; sitne jezičke ispravke HU/RU
+- CRM: ćirilična slova u nazivima/opisima (0011, 0150, 0483, 1159), opis 0963; stare adrese preusmerene (`OLD_URLS`). ASSET_V → 47
+
 ## 2026-12-25 (9) — katalog: listanje uvećanih fotografija (Ana)
 - Fotografija preko celog ekrana lista se prstom, strelicama i tastaturom; dole broj «2 / 3». Dok je fotografija uvećana, prst je pomera, ne lista. Kartica ispod ostaje na istoj fotografiji (`lbGo` u catalog.js). ASSET_V → 46
 

@@ -21,7 +21,7 @@ VX["sr"] = dict(
     lead="Jedne naočare za daljinu, računar i čitanje — bez stalnog skidanja i menjanja naočara. Radimo sa Varilux staklima, brendom progresivnih stakala broj 1 koji preporučuju stručnjaci za vid u svetu.",
     badge="Garancija prilagođavanja 60 dana",
     btn_call="Zakažite termin", btn_frames="Izaberite okvir",
-    img_alt="Muškarac sa Varilux progresivnim naočarama i sunčanim naočarama",
+    img_alt="Žena sa naočarama gleda u telefon, pored nje je laptop",
     img2_alt="Muškarac sa Varilux naočarama čita dokument za laptopom",
     what_h="Kada su potrebna <em>progresivna</em> stakla",
     what_p=[
@@ -40,7 +40,7 @@ VX["sr"] = dict(
     lines=[
         ("comfort", "Varilux Comfort Max", "Naša preporuka", "Udoban vid tokom celog dana. Trenutno oštar vid i brzo, lako prilagođavanje, široka zona za čitanje, prilagođeno držanju tela. Za aktivne ljude koji žele potpunu udobnost u svakodnevnim aktivnostima."),
         ("physio", "Varilux Physio extensee", "Naša preporuka", "Vid bez napora i u najzahtevnijim situacijama. Oštriji vid i bolji kontrast pri svakom osvetljenju, jasna sitna slova na blizinu, kvalitetan binokularni vid. Za one kojima je važna maksimalna oštrina."),
-        ("liberty", "Varilux Liberty 3.0", "Ekonomična opcija", "Proverena Varilux kvaliteta po pristupačnoj ceni. Dobar izbor za prve progresivne naočare kada je budžet presudan."),
+        ("liberty", "Varilux Liberty 3.0", "Ekonomična opcija", "Proveren Varilux kvalitet po pristupačnoj ceni. Dobar izbor za prve progresivne naočare kada je budžet presudan."),
         ("xr", "Varilux XR series", "Premium", "Najnaprednija Varilux linija (XR design, XR track, XR pro), prilagođena individualnom načinu gledanja korisnika."),
     ],
     price_from="od", price_per="po staklu", price_pair="par stakala od",
@@ -97,7 +97,7 @@ VX["hu"] = dict(
     lead="Egy szemüveg távolra, számítógéphez és olvasáshoz — nem kell folyton levenni és cserélgetni. Varilux lencsékkel dolgozunk, a szemészeti szakemberek által világszerte leginkább ajánlott progresszív lencsemárkával.",
     badge="60 napos megszokási garancia",
     btn_call="Időpontfoglalás", btn_frames="Keretválasztás",
-    img_alt="Férfi Varilux progresszív szemüvegben és napszemüvegben",
+    img_alt="Szemüveges nő a telefonját nézi, mellette laptop",
     img2_alt="Férfi Varilux szemüvegben dokumentumot olvas laptop mellett",
     what_h="Mikor van szükség <em>progresszív</em> lencsére",
     what_p=[
@@ -173,7 +173,7 @@ VX["en"] = dict(
     lead="One pair of glasses for distance, computer and reading — no more taking them off and switching. We work with Varilux, the #1 progressive lens brand recommended by eye care professionals worldwide.",
     badge="60-day adaptation guarantee",
     btn_call="Book an appointment", btn_frames="Choose a frame",
-    img_alt="Man wearing Varilux progressive glasses and sunglasses",
+    img_alt="Woman in glasses looking at her phone next to a laptop",
     img2_alt="Man in Varilux glasses reading a document at a laptop",
     what_h="When you need <em>progressive</em> lenses",
     what_p=[
@@ -249,7 +249,7 @@ VX["ru"] = dict(
     lead="Одни очки для дали, компьютера и чтения — больше не нужно постоянно снимать и менять очки. Мы работаем с Varilux — брендом прогрессивных линз №1, который рекомендуют специалисты по зрению во всём мире.",
     badge="Гарантия адаптации 60 дней",
     btn_call="Записаться", btn_frames="Выбрать оправу",
-    img_alt="Мужчина в прогрессивных очках Varilux и солнцезащитных очках",
+    img_alt="Женщина в очках смотрит в телефон, рядом ноутбук",
     img2_alt="Мужчина в очках Varilux читает документ за ноутбуком",
     what_h="Когда нужны <em>прогрессивные</em> линзы",
     what_p=[

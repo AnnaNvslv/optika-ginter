@@ -45,7 +45,7 @@ ST["sr"] = dict(
         ("Signal za oko", "Mikrosočiva stvaraju „volumen signala” ispred mrežnjače koji usporava izduživanje oka — a time i rast kratkovidosti."),
         ("Brzo privikavanje", "Nema posebnih ograničenja. Sva deca se priviknu na Stellest stakla u okviru jedne nedelje.²"),
     ],
-    stat_b="67%", stat="u proseku sporiji napredak miopije u poređenju sa običnim staklima, kada se nose 12 sati dnevno, tokom 2 godine.¹",
+    stat_b="67%", stat="u proseku sporiji napredak miopije u poređenju sa običnim staklima, kada se nose 12 sati dnevno, tokom 2 godine.¹ ²",
     for_kicker="Kome je namenjeno", for_h="Za svako <em>kratkovido</em> dete",
     for_list=[
         "Deci kojoj je kratkovidost tek otkrivena i deci kod koje već napreduje.",
@@ -117,7 +117,7 @@ ST["hu"] = dict(
     why_h="Miért fontos <em>lassítani</em> a myopiát",
     why_p=[
         "Egyre több gyerek lesz rövidlátó, és egyre fiatalabb korban — több időt töltenek bent, közelre nézve: telefonra, tabletre, könyvbe. Minél korábban jelenik meg a rövidlátás, annál gyorsabban romlik.",
-        "A 7 évesen megjelenő −1,00 D-s rövidlátás 16 éves korra valószínűleg kb. −6,00 D-re nő. A magas rövidlátás később nagyobb kockázatot jelent súlyos szembetegségekre. Ezért ma nem csak az a cél, hogy a gyermek jól lásson, hanem az is, hogy a dioptria minél lassabban nőjön.",
+        "A 7 évesen megjelenő −1,00 D-s rövidlátás 16 éves korra valószínűleg kb. −6,00 D-re nő. A magas rövidlátás később nagyobb kockázatot jelent súlyos szembetegségekre. Ezért ma nemcsak az a cél, hogy a gyermek jól lásson, hanem az is, hogy a dioptria minél lassabban nőjön.",
     ],
     how_kicker="Hogyan működik", how_h="Két zóna <em>egy lencsében</em>",
     how=[
@@ -126,7 +126,7 @@ ST["hu"] = dict(
         ("Jel a szemnek", "A mikrolencsék a retina előtt „jelteret” hoznak létre, amely lassítja a szemgolyó megnyúlását — és így a rövidlátás romlását."),
         ("Gyors megszokás", "Nincsenek különleges korlátozások. Minden gyerek egy héten belül megszokja a Stellest lencséket.²"),
     ],
-    stat_b="67%", stat="átlagosan lassabb myopia-progresszió a hagyományos lencsékhez képest, napi 12 óra viselés mellett, 2 év alatt.¹",
+    stat_b="67%", stat="átlagosan lassabb myopia-progresszió a hagyományos lencsékhez képest, napi 12 óra viselés mellett, 2 év alatt.¹ ²",
     for_kicker="Kinek ajánlott", for_h="Minden <em>rövidlátó</em> gyereknek",
     for_list=[
         "Frissen felfedezett és már romló rövidlátás esetén is.",
@@ -207,7 +207,7 @@ ST["en"] = dict(
         ("A signal for the eye", "The lenslets create a “volume of signal” in front of the retina that slows down eye elongation — and with it, myopia progression."),
         ("Quick adaptation", "No special restrictions. All children adapt to Stellest lenses within one week.²"),
     ],
-    stat_b="67%", stat="slower myopia progression on average compared with single-vision lenses, when worn 12 hours a day, over 2 years.¹",
+    stat_b="67%", stat="slower myopia progression on average compared with single-vision lenses, when worn 12 hours a day, over 2 years.¹ ²",
     for_kicker="Who it's for", for_h="For every <em>myopic</em> child",
     for_list=[
         "Children with newly diagnosed myopia and children whose myopia is already progressing.",
@@ -288,7 +288,7 @@ ST["ru"] = dict(
         ("Сигнал для глаза", "Микролинзы создают «объём сигнала» перед сетчаткой, который замедляет удлинение глаза — а значит, и прогрессирование миопии."),
         ("Быстрая адаптация", "Особых ограничений нет. Все дети привыкают к линзам Stellest в течение недели.²"),
     ],
-    stat_b="67%", stat="в среднем медленнее прогрессирует миопия по сравнению с однофокальными линзами при ношении 12 часов в день, за 2 года.¹",
+    stat_b="67%", stat="в среднем медленнее прогрессирует миопия по сравнению с однофокальными линзами при ношении 12 часов в день, за 2 года.¹ ²",
     for_kicker="Кому подходит", for_h="Каждому ребёнку <em>с миопией</em>",
     for_list=[
         "Детям с впервые выявленной миопией и детям, у которых она уже прогрессирует.",

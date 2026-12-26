@@ -14,7 +14,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "46"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "47"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -478,7 +478,7 @@ def vx_page(lang, d, v, root):
     <span class="st-badge">{t['badge']}</span>
     {btns}
   </div>
-  <div class="st-frame"><img src="{img}p-vx-1200.webp" srcset="{img}p-vx-800.webp 800w, {img}p-vx-1200.webp 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="900" alt="{t['img_alt']}"></div>
+  <div class="st-frame"><img src="{img}p-vx2-1020.webp" srcset="{img}p-vx2-800.webp 800w, {img}p-vx2-1020.webp 1020w" sizes="(min-width:960px) 50vw, 100vw" width="1020" height="765" alt="{t['img_alt']}"></div>
 </div></section>
 <section class="st-panel"><div class="wrap st-stat">
   <div class="st-text">
@@ -951,7 +951,8 @@ def hero_slides(lang, root, lp=""):
                    f'<a class="hs-cta" href="{lp}okviri/?pol=deciji">{P["sl_kids_cta"]}{arrow}</a>'
                    f'<a class="hs-cta hs-cta-2" href="{lp}{RX_SLUG}/?za=dete">{P["sl_kids_more"]}{arrow}</a>'))
     rows = "".join(f'<div class="hs-rx-r"><span>{a}</span><b>{b}</b></div>' for a, b in P["sl_rx_rows"])
-    rxcard = (f'<div class="hs-rx"><div class="hs-rx-top"><span>OD</span><i>SPH −1,75</i><i>CYL −0,50</i><i>AX 180</i></div>'
+    dc = "." if lang == "en" else ","
+    rxcard = (f'<div class="hs-rx"><div class="hs-rx-top"><span>OD</span><i>SPH −1{dc}75</i><i>CYL −0{dc}50</i><i>AX 180</i></div>'
               f'{rows}</div>')
     slides.append(("rx", "wall", P["sl_rx_k"], P["sl_rx_h"], P["sl_rx_p"], rxcard,
                    f'<a class="hs-cta" href="{lp}{RX_SLUG}/">{P["sl_rx_cta"]}{arrow}</a>'))
@@ -1514,6 +1515,10 @@ OLD_URLS = {
     "az/": "az-kids/",
     "az/9926b-60ab6d/": "az-kids/9926b-60ab6d/",
     "ray-ban/rb7199-5204-75bf39/": "ray-ban/rb-7199-5204-e745b6/",
+    # 26.12.2026: u nazivu modela bila ćirilična slova (С, М)
+    "natuwe-co/022-07-ca1cc6/": "natuwe-co/022-c07-ca1cc6/",
+    "natuwe-co/8009-5-4d57b0/": "natuwe-co/8009-c5-4d57b0/",
+    "pavli/8202-5-0dd1be/": "pavli/m-8202-c5-0dd1be/",
 }
 
 def write_redirects():

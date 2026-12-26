@@ -265,22 +265,22 @@ KS["en"].update(
 )
 KS["ru"].update(
     title="Контактные линзы Нови-Сад — заказ | Optika Ginter",
-    desc="Контактные линзы в Нови-Саде: однодневные, двухнедельные, ежемесячные и торические линзы Alcon, Johnson & Johnson, CooperVision, Bausch + Lomb. Заказ в Optika Ginter, Trg Republike 25 — оплата при получении.",
+    desc="Контактные линзы в Нови-Саде: однодневные, двухнедельные, месячные и торические линзы Alcon, Johnson & Johnson, CooperVision, Bausch + Lomb. Заказ в Optika Ginter, Trg Republike 25 — оплата при получении.",
     nav="Контактные линзы", svc_more="Заказать линзы",
     p_h1="Контактные линзы в <em>Нови-Саде</em>",
-    p_lead="Заказываем любые контактные линзы, доступные в Сербии: однодневные, двухнедельные, ежемесячные и торические при астигматизме. Проверим наличие у поставщика, сообщим срок, а забрать и оплатить линзы можно в салоне на площади Республики.",
+    p_lead="Заказываем любые контактные линзы, доступные в Сербии: однодневные, двухнедельные, месячные и торические при астигматизме. Проверим наличие у поставщика, сообщим срок, а забрать и оплатить линзы можно в салоне на площади Республики.",
     soon_kicker="Скоро", soon_h="Онлайн-заказ <em>в разработке</em>",
     soon_p="Мы делаем всё, чтобы вы могли заказать линзы прямо на сайте как можно скорее. А пока позвоните нам или зайдите в салон — заказ примем сразу.",
     btn_call="Позвонить", btn_map="Как добраться",
     about_kicker="Ассортимент", about_h="Линзы для любого <em>режима ношения</em>",
     about=[
         ("Однодневные", "Каждый день новая пара — самый гигиеничный вариант, без растворов и ухода."),
-        ("Двухнедельные и ежемесячные", "Экономичный выбор для ежедневного ношения. Air Optix обычно есть в наличии."),
+        ("Двухнедельные и месячные", "Экономичный выбор для ежедневного ношения. Air Optix обычно есть в наличии."),
         ("Торические", "Линзы при астигматизме. Срок поставки — до 8 недель."),
     ],
     faq_kicker="Вопросы", faq_h="Частые <em>вопросы</em>", crumb_home="Главная",
     faq=[
-        ("Какие контактные линзы вы заказываете?", "Любые линзы, доступные в Сербии: Alcon, Johnson & Johnson (Acuvue), CooperVision, Bausch + Lomb — однодневные, двухнедельные, ежемесячные и торические."),
+        ("Какие контактные линзы вы заказываете?", "Любые линзы, доступные в Сербии: Alcon, Johnson & Johnson (Acuvue), CooperVision, Bausch + Lomb — однодневные, двухнедельные, месячные и торические."),
         ("Сколько ждать линзы?", "Срок зависит от поставщика — сообщим, как только проверим наличие. Торические линзы (при астигматизме) могут идти до 8 недель."),
         ("Нужно ли платить заранее?", "Нет. Заказ бесплатный, оплата при получении в салоне — наличными или картой."),
         ("Отправляете ли линзы почтой?", "Нет, линзы забираете сами в Optika Ginter, Trg Republike 25, Нови-Сад."),
@@ -361,7 +361,7 @@ for _l, _x in _PAY.items():
 # ── «Kako funkcioniše» kao koraci (bez brojeva — brendbuk) + plaćanje u dve kartice ──
 _STEPS = {
     "sr": dict(steps=[
-        ("Porudžbina", "Pošaljite porudžbinu na sajtu, pozovite nas ili svratite u salon."),
+        ("Porudžbina", "Pozovite nas ili svratite u salon."),
         ("Potvrda", "Pozivamo vas da potvrdimo porudžbinu. Kod dobavljača poručujemo tek nakon vaše potvrde."),
         ("Isporuka", "Proveravamo dostupnost i javljamo rok. Torična sočiva stižu za najviše 8 nedelja."),
         ("Preuzimanje", "Javljamo vam kad sočiva stignu — preuzimate ih u salonu na Trgu Republike 25."),
@@ -370,7 +370,7 @@ _STEPS = {
         ("Torična i posebna sočiva", "Poručujemo ih posebno za vas, uz uplatu unapred u salonu. Ako ste već poručivali sočiva kod nas — avans nije potreban."),
     ], pay_note="Hvala na razumevanju — tako garantujemo pouzdanu uslugu i korektnu saradnju sa dobavljačima. Sočiva ne šaljemo poštom."),
     "hu": dict(steps=[
-        ("Rendelés", "Küldje el a rendelést a weboldalon, hívjon minket, vagy térjen be az üzletbe."),
+        ("Rendelés", "Hívjon minket, vagy térjen be az üzletbe."),
         ("Megerősítés", "Felhívjuk, hogy megerősítsük a rendelést. A beszállítótól csak az Ön megerősítése után rendelünk."),
         ("Szállítás", "Ellenőrizzük az elérhetőséget és jelezzük a határidőt. A tórikus lencsék legfeljebb 8 hét alatt érkeznek."),
         ("Átvétel", "Szólunk, amikor megérkezett — az üzletben veheti át, Trg Republike 25."),
@@ -379,7 +379,7 @@ _STEPS = {
         ("Tórikus és egyedi lencsék", "Kifejezetten Önnek rendeljük, előre fizetéssel az üzletben. Ha már rendelt nálunk lencsét, előleg nem szükséges."),
     ], pay_note="Köszönjük megértését — így tudunk megbízható szolgáltatást és korrekt beszállítói együttműködést biztosítani. Postán nem küldünk."),
     "en": dict(steps=[
-        ("Order", "Send your order on the website, call us or drop by the shop."),
+        ("Order", "Call us or drop by the shop."),
         ("Confirmation", "We call you to confirm the order. We order from the supplier only after you confirm."),
         ("Delivery", "We check availability and tell you the lead time. Toric lenses arrive within 8 weeks at most."),
         ("Collection", "We let you know when the lenses arrive — collect them in our shop at Trg Republike 25."),
@@ -388,7 +388,7 @@ _STEPS = {
         ("Toric and special lenses", "Ordered specially for you, with payment in advance in our shop. If you have ordered lenses from us before, no prepayment is needed."),
     ], pay_note="Thank you for understanding — this lets us guarantee reliable service and fair cooperation with our suppliers. We do not ship."),
     "ru": dict(steps=[
-        ("Заказ", "Отправьте заказ на сайте, позвоните нам или зайдите в салон."),
+        ("Заказ", "Позвоните нам или зайдите в салон."),
         ("Подтверждение", "Мы звоним, чтобы подтвердить заказ. У поставщика заказываем только после вашего подтверждения."),
         ("Поставка", "Проверяем наличие и сообщаем срок. Торические линзы приходят максимум за 8 недель."),
         ("Получение", "Сообщим, когда линзы придут, — забираете их в салоне на Trg Republike 25."),
