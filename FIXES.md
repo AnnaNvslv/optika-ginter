@@ -1,5 +1,8 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-26 (4) — dugme «Pozovite» na telefonu na svim stranicama (Ana)
+- `.callbar` prebačen u base.css i sub.html; pojavljuje se posle prvog skrola, sklanja se dok se kuca u formu; na stranicama modela ostaje njihova traka (`.fp-bar`). ASSET_V → 48
+
 ## 2026-12-26 (3) — bez ponavljanja: forma recepta, objašnjenje i tabela cena samo na /cena-stakala/ (Ana)
 - /decije-naocare/ i /izrada-naocara/: kratke cene (`price_short`) + dugmad na `cena-stakala/?za=dete|odrasli#recept` i `cena-stakala/#cene`; stari linkovi `#recept` na tim stranicama vode na cene sa dugmadima
 - FAQ «kako da saznam cenu» vodi na formu
