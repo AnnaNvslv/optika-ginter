@@ -490,7 +490,7 @@ def vx_page(lang, d, v, root):
   </div>
   <div class="lz" aria-hidden="true"><div class="lz-lens">{''.join(f'<div class="lz-z lz-{i}"><b>{a}</b><span>{b.split(":")[-1].strip()}</span></div>' for i, (a, b) in enumerate(t["zones"][:3]))}</div></div>
 </div><div class="wrap vx-vid">
-  <div class="st-frame"><video controls preload="none" playsinline poster="{img}varilux-poster-2.webp" width="1280" height="720" title="{t['video_title']}"><source src="{img}varilux-video-2.mp4" type="video/mp4"></video></div>
+  <div class="st-frame"><video controls preload="none" playsinline poster="{img}varilux-poster-3.webp" width="1280" height="720" title="{t['video_title']}"><source src="{img}varilux-video-2.mp4" type="video/mp4"></video></div>
   <div><h3>{t['video_h']}</h3><p>{t['video_p']}</p></div>
 </div></section>
 <section id="cena"><div class="wrap">
