@@ -67,6 +67,8 @@ VX["sr"] = dict(
         ("Stepenice polako", "Prvih dana na stepenicama blago spustite glavu i gledajte kroz gornji deo stakla."),
     ],
     video_title="Varilux — video",
+    video_h="Ispružate ruku da biste pročitali tekst?",
+    video_p="Ili uvećavate slova na ekranu? Možda je vreme za progresivne naočare: jedne za daljinu, računar i čitanje.",
     faq_kicker="Česta pitanja", faq_h="Pitanja o <em>progresivnim</em> naočarama",
     faq=[
         ("Šta su progresivne naočare?", "Progresivne (multifokalne) naočare imaju stakla sa tri zone: gornji deo za daljinu, srednji za računar i donji za čitanje. Prelaz je postepen i bez vidljive linije, pa jedne naočare zamenjuju naočare za daljinu i za čitanje."),
@@ -143,6 +145,8 @@ VX["hu"] = dict(
         ("Lépcsőn lassan", "Az első napokban lépcsőn kissé hajtsa le a fejét, és a lencse felső részén nézzen át."),
     ],
     video_title="Varilux — videó",
+    video_h="Kinyújtja a karját, hogy el tudja olvasni?",
+    video_p="Vagy felnagyítja a szöveget a képernyőn? Lehet, hogy ideje progresszív szemüveget választani: egy szemüveg távolra, számítógéphez és olvasáshoz.",
     faq_kicker="Gyakori kérdések", faq_h="Kérdések a <em>progresszív</em> szemüvegről",
     faq=[
         ("Mi az a progresszív szemüveg?", "A progresszív (multifokális) szemüveg lencséjének három zónája van: felül távolra, középen számítógéphez, alul olvasáshoz. Az átmenet fokozatos, látható vonal nélkül, így egy szemüveg helyettesíti a távoli és az olvasószemüveget."),
@@ -219,6 +223,8 @@ VX["en"] = dict(
         ("Take stairs slowly", "In the first days, tilt your head slightly on stairs and look through the top of the lens."),
     ],
     video_title="Varilux — video",
+    video_h="Stretching your arm to read?",
+    video_p="Or zooming in on the screen? It may be time for progressive glasses: one pair for distance, computer and reading.",
     faq_kicker="FAQ", faq_h="Questions about <em>progressive</em> glasses",
     faq=[
         ("What are progressive glasses?", "Progressive (multifocal) glasses have lenses with three zones: the top for distance, the middle for the computer and the bottom for reading. The transition is gradual with no visible line, so one pair replaces both distance and reading glasses."),
@@ -295,6 +301,8 @@ VX["ru"] = dict(
         ("Лестницы — не спеша", "Первые дни на лестнице слегка наклоняйте голову и смотрите через верхнюю часть линзы."),
     ],
     video_title="Varilux — видео",
+    video_h="Вытягиваете руку, чтобы прочитать?",
+    video_p="Или увеличиваете текст на экране? Возможно, пора подобрать прогрессивные очки: одни для дали, компьютера и чтения.",
     faq_kicker="Частые вопросы", faq_h="Вопросы о <em>прогрессивных</em> очках",
     faq=[
         ("Что такое прогрессивные очки?", "Прогрессивные (мультифокальные) очки — это линзы с тремя зонами: верх для дали, середина для компьютера, низ для чтения. Переход плавный и без видимой линии, поэтому одни очки заменяют и очки для дали, и очки для чтения."),

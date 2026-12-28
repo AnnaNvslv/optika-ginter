@@ -489,6 +489,9 @@ def vx_page(lang, d, v, root):
     {''.join(f'<p>{p}</p>' for p in t['what_p'])}
   </div>
   <div class="lz" aria-hidden="true"><div class="lz-lens">{''.join(f'<div class="lz-z lz-{i}"><b>{a}</b><span>{b.split(":")[-1].strip()}</span></div>' for i, (a, b) in enumerate(t["zones"][:3]))}</div></div>
+</div><div class="wrap vx-vid">
+  <div class="st-frame"><video controls preload="none" playsinline poster="{img}varilux-poster-2.webp" width="1280" height="720" title="{t['video_title']}"><source src="{img}varilux-video-2.mp4" type="video/mp4"></video></div>
+  <div><h3>{t['video_h']}</h3><p>{t['video_p']}</p></div>
 </div></section>
 <section id="cena"><div class="wrap">
   <span class="kicker">{t['lines_kicker']}</span><h2 class="h-sec">{t['lines_h']}</h2>
@@ -499,7 +502,6 @@ def vx_page(lang, d, v, root):
 <section class="st-panel"><div class="wrap">
   <span class="kicker">{t['steps_kicker']}</span><h2 class="h-sec">{t['steps_h']}</h2>
   <ul class="st-list" style="max-width:900px">{li(t['steps'])}</ul>
-  <div class="st-video st-frame"><video controls preload="none" playsinline poster="{img}varilux-poster.webp" width="1280" height="720" title="{t['video_title']}"><source src="{img}varilux-video.mp4" type="video/mp4"></video></div>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
@@ -512,6 +514,10 @@ def vx_page(lang, d, v, root):
 <div class="st-notes"><div class="wrap"><span class="kicker">{t['notes_h']}</span>{''.join(f'<p>{n}</p>' for n in t['notes'])}</div></div>
 {vx_schema(lang, t, pr)}"""
     css = ST_CSS.replace("</style>", """.vx-tag{ color:var(--gold-deep); }
+.vx-vid{ margin-top:clamp(40px,6vw,72px); display:grid; gap:34px; align-items:center; }
+.vx-vid h3{ font-size:clamp(26px,2.6vw,38px); line-height:1.15; }
+.vx-vid p{ margin-top:16px; color:var(--ink-soft); font-size:17px; }
+@media(min-width:960px){ .vx-vid{ grid-template-columns:1.5fr 1fr; gap:72px; } }
 .vx-txt{ color:var(--ink-soft) !important; font-size:15px !important; margin-top:0 !important; }
 .vx-rec h3{ color:var(--ink); }
 .vx-rec{ border-left:2px solid var(--gold); padding-left:20px; }

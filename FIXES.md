@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-28 (2) — utisci niže na početnoj, novi video na strani progresivnih (Ana odobrila)
+- Početna: blok sa Google utiscima je posle tima, pre pitanja
+- /progresivne-naocare/: novi Varilux video (`varilux-video-2.mp4`, bez zvuka, natpisi na engleskom) umesto starog, premešten iz koraka gore, u blok «kada su potrebne progresivne»; tekst pored: `video_h`/`video_p` u varilux_content.py
+
 ## 2026-12-28 — baner Vogue sa fotografijom na modelu (Ana odobrila; dobavljač dozvolio fotografije)
 - Početna, slajd Vogue: foto Luxottica VO 5728U + isečen okvir 1171 umesto četiri okvira; naslov sa cenom «od …» (najniža cena novih Vogue okvira, računa se iz CRM-a). Polja `photo`/`photo_frame` u `BRAND_BANNERS`, `_photo_slide()` u build.py, `.hs-s-ft` u page.html
 - Dozvola za fotografiju važi do 02.08.2027; slajd nestaje 24.01.2027 (`until`). Fotografije NE stavljati iznad kataloga (Ana)
