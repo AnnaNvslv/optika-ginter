@@ -256,7 +256,9 @@ BRAND_BANNERS = [
         hu=("világosbarna ovális keret", "fémkeret zöld szárakkal", "havanna színű keret"),
         en=("light brown oval frame", "metal frame with green temples", "havana frame"),
         ru=("светло-коричневая овальная оправа", "металлическая оправа с зелёными заушниками", "оправа цвета гавана"))),
-    dict(key="vogue", brand="Vogue", slug="vogue", until="2027-01-24", imgs=[("1150", "d", 0), ("1166", "e", 0), ("1171", "f", 1), ("1167", "g", 0)], alt=dict(
+    dict(key="vogue", brand="Vogue", slug="vogue", until="2027-01-24",
+         # foto Luxottica (FW26): dozvola do 02.08.2027 — until nikad posle tog datuma; model na slici VO 5728U
+         photo="vogue-foto", photo_frame="1171", imgs=[("1150", "d", 0), ("1166", "e", 0), ("1171", "f", 1), ("1167", "g", 0)], alt=dict(
         sr=("okvir bez rama sa zlatnim karikama", "metalni okvir cat-eye oblika", "crni ovalni okvir", "okrugli metalni okvir"),
         hu=("keret nélküli szemüveg arany láncszemekkel", "cat-eye fémkeret", "fekete ovális keret", "kerek fémkeret"),
         en=("rimless frame with gold links", "metal cat-eye frame", "black oval frame", "round metal frame"),
@@ -269,6 +271,15 @@ _BB = {  # naslov: reč pre brenda, reč posle brenda, drugi red; {b} = brend
     "ru": dict(bb_h=("Новые оправы", "", "уже в салоне!"), bb_cta="Смотреть {b}", bb_addr="Trg Republike 25, Нови-Сад"),
 }
 for _l, _d in _BB.items(): PROMO[_l].update(_d)
+
+# ── Baner brenda sa fotografijom na modelu (Ana, 28.12.2026): polje photo u BRAND_BANNERS; {p} = najniža cena novih okvira iz CRM-a ──
+_BF = {
+    "sr": dict(bf_h=("Novi", "okviri", "od {p}"), bf_p="Probajte ih u centru Novog Sada. Određivanje dioptrije je besplatno.", bf_alt="Devojka u naočarima {b}", bf_fr="{b} VO 5728U, crni ovalni okvir"),
+    "hu": dict(bf_h=("Új", "keretek", "{p}-tól"), bf_p="Próbálja fel őket Újvidék központjában. A dioptria meghatározása ingyenes.", bf_alt="Nő {b} szemüvegben", bf_fr="{b} VO 5728U, fekete ovális keret"),
+    "en": dict(bf_h=("New", "frames", "from {p}"), bf_p="Try them on in the centre of Novi Sad. Determining your prescription is free.", bf_alt="Woman wearing {b} glasses", bf_fr="{b} VO 5728U, black oval frame"),
+    "ru": dict(bf_h=("Новые оправы", "", "от {p}"), bf_p="Примерьте в центре Нови-Сада. Определим диоптрии бесплатно.", bf_alt="Девушка в очках {b}", bf_fr="{b} VO 5728U, чёрная овальная оправа"),
+}
+for _l, _d in _BF.items(): PROMO[_l].update(_d)
 
 # ── Baner Stellest (Ana, 25.12.2026) — posle baner brendova; cena iz stellest_content.ST_PRICE, uvek −10% ──
 _STB = {

@@ -924,6 +924,20 @@ def _brand_slide(B, lang, P, root, lp):
             f'<div class="hs-in rb-in"><h2 class="hs-h">{head}</h2><div class="rb-stage"><div class="rb-art rb-n{len(B["imgs"])}"><span class="rb-plate" aria-hidden="true"></span>{imgs}</div></div>'
             f'<div class="hs-ctas"><a class="hs-cta" href="{lp}okviri/{B["slug"]}/">{cta} <span aria-hidden="true">→</span></a><span class="rb-addr">{P["bb_addr"]}</span></div></div>')
 
+def _photo_slide(B, lang, P, root, lp):
+    """Baner brenda sa fotografijom na modelu: foto, naslov sa cenom, isečen okvir istog modela."""
+    n = B["brand"]; a, b, l2 = P["bf_h"]; ph = f'{root}img/baner/{B["photo"]}'; fr = f'{root}img/baner/{B["photo_frame"]}'
+    fs = [f for f in _fr_all() if f["bslug"] == B["slug"]]
+    fs = [f for f in fs if f.get("new_until") and str(f["new_until"]) >= TODAY_D] or fs
+    if not fs: return None
+    l2 = l2.format(p=money(min(f["final"] for f in fs), lang).replace(" ", "\u00a0"))
+    tail = " " + b if b else ""
+    return (f'{a} {n}{tail} {l2}',
+            f'<div class="ft-ph"><img src="{ph}-850.webp" srcset="{ph}-600.webp 600w, {ph}-850.webp 850w" sizes="(min-width:900px) 34vw, 100vw" alt="{P["bf_alt"].format(b=n)}"></div>'
+            f'<div class="ft-tx"><h2 class="hs-h">{a} <span class="rb-n">{n}</span>{tail}<br><span class="rb-l">{l2}</span></h2><p class="ft-p">{P["bf_p"]}</p>'
+            f'<div class="hs-ctas"><a class="hs-cta" href="{lp}okviri/{B["slug"]}/">{P["bb_cta"].format(b=n)} <span aria-hidden="true">→</span></a><span class="rb-addr">{P["bb_addr"]}</span></div>'
+            f'<div class="ft-fr"><img src="{fr}-1180.webp" srcset="{fr}-480.webp 480w, {fr}-1180.webp 1180w" sizes="28vw" alt="{P["bf_fr"].format(b=n)}" loading="lazy"></div></div>')
+
 def _stellest_slide(lang, P, root, lp):
     """Baner Stellest: fotografija Essilor, žuta pločica sa cenom jednog stakla (−10%)."""
     a, b, l2 = P["stb_h"]; full = ST_PRICE["clear"]; nb = lambda x: money(x, lang).replace(" ", "\u00a0")
@@ -941,7 +955,7 @@ def hero_slides(lang, root, lp=""):
     arrow = ' <span aria-hidden="true">→</span>'
     for B in BRAND_BANNERS:
         if today <= B["until"]:
-            bt, bb = _brand_slide(B, lang, P, root, lp)
+            bt, bb = (B.get("photo") and _photo_slide(B, lang, P, root, lp)) or _brand_slide(B, lang, P, root, lp)
             slides.append((B["key"], "", "", bt, "", bb, ""))
     bt, bb = _stellest_slide(lang, P, root, lp)
     slides.append(("st", "", "", bt, "", bb, ""))
@@ -970,7 +984,7 @@ def hero_slides(lang, root, lp=""):
         h, lead = nb(h), nb(lead)
         hid = "" if not i else ' aria-hidden="true"'
         if k == "st" or not bg:
-            k = "st" if k == "st" else "rb"
+            k = "st" if k == "st" else "ft" if 'class="ft-ph"' in body else "rb"
             out.append(f'<div class="hs-slide hs-lt hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>{body}</div>')
             continue
         out.append(f'<div class="hs-slide hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>'
