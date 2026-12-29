@@ -15,7 +15,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "50"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "51"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -959,14 +959,15 @@ def _sale_slide(B, lang, P, root, lp):
     fs = [f for f in _fr_all() if f["bslug"] == B["slug"] and f["is_sale"]]
     if len(fs) < B["min"]: return None
     n = B["brand"]; ph = f'{root}img/baner/{B["photo"]}'; fr = f'{root}img/baner/{B["frame"]}'
+    f3 = "".join(f'<img src="{root}img/baner/{c}-ar-880.webp" srcset="{root}img/baner/{c}-ar-480.webp 480w, {root}img/baner/{c}-ar-880.webp 880w" sizes="(min-width:900px) 20vw, 44vw" alt="">' for c in B["frames"])
     d = min(round((1 - f["sale_price"] / f["price"]) * 100) for f in fs)
     p = money(min(f["final"] for f in fs), lang).replace(" ", "\u00a0")
     l1, l2 = (x.format(b=n, d=d) for x in P["bs_h"])
     return (f"{l1} {l2}",
-            f'<div class="ft-ph ft-sale"><img src="{ph}-850.webp" srcset="{ph}-600.webp 600w, {ph}-850.webp 850w" sizes="(min-width:900px) 34vw, 100vw" alt="{P["bs_alt"].format(b=n)}"><span class="ft-pct" aria-hidden="true">−{d}%</span></div>'
+            f'<div class="ft-ph ft-sale"><img src="{ph}-850.webp" srcset="{ph}-600.webp 600w, {ph}-850.webp 850w" sizes="(min-width:900px) 34vw, 100vw" alt="{P["bs_alt"].format(b=n)}"><span class="ft-pct" aria-hidden="true">−{d}%</span><div class="ft-m3" aria-hidden="true">{f3}</div></div>'
             f'<div class="ft-tx"><h2 class="hs-h">{l1.replace(n, f'<span class="rb-n">{n}</span>')}<br><span class="rb-l">{l2}</span></h2><p class="ft-p"><b>{P["bs_from"].format(p=p)}</b> {P["bs_p"]}</p>'
             f'<div class="hs-ctas"><a class="hs-cta" href="{lp}okviri/{B["slug"]}/">{P["bb_cta"].format(b=n)} <span aria-hidden="true">→</span></a><span class="rb-addr">{P["bb_addr"]}</span></div>'
-            f'<div class="ft-fr"><img src="{fr}-1180.webp" srcset="{fr}-480.webp 480w, {fr}-1180.webp {B.get("frame_w", 1180)}w" sizes="28vw" alt="{P["bs_fr"].format(b=n)}" loading="lazy"></div></div>')
+            f'<div class="ft-fr ft-fr3">{f3}</div></div>')
 
 def _stellest_slide(lang, P, root, lp):
     """Baner Stellest: fotografija Essilor, žuta pločica sa cenom jednog stakla (−10%)."""

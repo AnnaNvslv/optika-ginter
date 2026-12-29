@@ -285,7 +285,7 @@ for _l, _d in _BF.items(): PROMO[_l].update(_d)
 # Slajd se pojavljuje sam kad je u katalogu bar `min` neprodatih okvira brenda sa akcijskom cenom, i nestaje kad se popust skine.
 # foto: kadar iz Arnette videa (Luxottica FW26), dozvola do 31.03.2027 — until nikad posle tog datuma
 # Materijal: na drškama piše «including bio-nylon» (bio-najlon ≠ reciklirana plastika), deo modela je «recycled» — zato oba; ne pisati da su SVI okviri od reciklirane plastike
-SALE_BANNERS = [dict(key="arnette", brand="Arnette", slug="arnette", until="2027-03-30", photo="arnette-foto", frame="0729", frame_w=889, min=5)]
+SALE_BANNERS = [dict(key="arnette", brand="Arnette", slug="arnette", until="2027-03-30", photo="arnette-foto", frame="0729", frames=("0722", "0729", "0727"), min=5)]
 _BS = {
     "sr": dict(bs_h=("{b} okviri", "uz {d}% popusta"), bs_from="Od {p}.", bs_p="Okviri sa bio-najlonom i recikliranom plastikom. Određivanje dioptrije je besplatno.", bs_alt="Mladić u naočarima {b}", bs_fr="{b} 7237U, okvir od plastike"),
     "hu": dict(bs_h=("{b} keretek", "{d}% kedvezménnyel"), bs_from="Már {p}-tól.", bs_p="Bio-nejlon és újrahasznosított műanyag felhasználásával. A dioptria meghatározása ingyenes.", bs_alt="Fiatal férfi {b} szemüvegben", bs_fr="{b} 7237U, műanyag keret"),

@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-29 (4) — baner Arnette: tri okvira, crni krug sa popustom (Ana odobrila)
+- Tri isečena okvira (0722, 0729, 0727): računar ispod teksta (`.ft-fr3`), telefon levo od lica (`.ft-m3`). Spisak: `frames` u `SALE_BANNERS`, slike `img/baner/<šifra>-ar-480/-880.webp`
+- Krug sa procentom: crn sa zlatnim ciframa, bez nagiba, u gornjem levom uglu fotografije (ne uz lice). Isto i krug −10% na baneru Stellest. Koralnu #C9431F na banerima više ne koristiti. ASSET_V → 51
+
 ## 2026-12-29 (3) — baner Arnette na akciji −20% (Ana odobrila)
 - Početna, drugi slajd: `SALE_BANNERS` u promo_content.py, `_sale_slide()` u build.py, `.ft-sale`/`.ft-pct` u page.html. Procenat i cena «od …» iz CRM-a
 - Pojavljuje se sam kad je u katalogu bar 5 Arnette okvira sa akcijskom cenom; nestaje kad se popust skine. Fotografija je kadar iz Arnette videa, dozvola do 31.03.2027 (`until`)
