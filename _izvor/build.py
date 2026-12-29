@@ -15,7 +15,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "53"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "54"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -1202,7 +1202,8 @@ def build_sub(lang, slug):
                "pages": {f["id"][:6]: f"{bs}/{f['slug'][:-7]}" for bs, fr in FR_BRANDS.items() for f in fr if f["slug"].endswith("-" + f["id"][:6])}}
         script = ("<script>window.CAT_CFG=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
                   f'<script src="{root}assets/zoom.js?v={ASSET_V}"></script>\n'
-                  f'<script src="{root}assets/catalog.js?v={ASSET_V}"></script>')
+                  f'<script src="{root}assets/catalog.js?v={ASSET_V}"></script>\n'
+                  f'<script src="{root}assets/lista.js?v={ASSET_V}"></script>')
         v.update({"SUB_TITLE": d["cat_title"], "SUB_DESC": d["cat_desc"], "BODY": body, "SUB_SCRIPT": script})
     elif slug == "stellest":
         stellest_page(lang, d, v, root)
@@ -1535,7 +1536,7 @@ def build_brand(lang, bslug, fr):
 {ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, url)]),
     {"@context": "https://schema.org", "@type": "ItemList", "name": re.sub(r"<[^>]+>", "", title.split(" | ")[0]),
      "itemListElement": [{"@type": "ListItem", "position": i, "url": url + f["slug"] + "/"} for i, f in enumerate(fr, 1)]})}"""
-    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ST_JS + ("\n" + BF_JS if bf else "")})
+    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ST_JS + ("\n" + BF_JS if bf else "") + f'\n<script src="{v["ROOT"]}assets/lista.js?v={ASSET_V}"></script>'})
     v["SUB_SEO"] = sub_seo(lang, path, title, desc, img_url=fr[0]["photos"][0] if fr[0]["photos"] else None)
     return render(SUB_TPL, v)
 
@@ -1730,6 +1731,7 @@ open(OUT + "/assets/logos.svg", "w", encoding="utf-8").write(SPRITE)
 open(OUT + "/assets/favicon.svg", "w", encoding="utf-8").write(fav)
 open(OUT + "/assets/catalog.css", "w", encoding="utf-8").write(CAT_CSS)
 open(OUT + "/assets/catalog.js", "w", encoding="utf-8").write(CAT_JS)
+open(OUT + "/assets/lista.js", "w", encoding="utf-8").write(open(f"{BASE}/lista.js", encoding="utf-8").read())
 open(OUT + "/assets/zoom.js", "w", encoding="utf-8").write(open(f"{BASE}/zoom.js", encoding="utf-8").read())
 open(OUT + "/404.html", "w", encoding="utf-8").write(page_404())
 open(OUT + "/assets/kontakt.js", "w", encoding="utf-8").write(open(f"{BASE}/kontakt.js", encoding="utf-8").read())

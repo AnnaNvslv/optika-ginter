@@ -1,5 +1,8 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-29 (7) — filteri uz listu, strelica «na vrh» (Ana)
+- `lista.js` (katalog i stranice brendova): kad filteri odu sa ekrana, ostaju kao traka u jednom redu ispod zaglavlja; posle izbora lista se vraća na početak. Strelica «na vrh» dole desno. ASSET_V → 54
+
 ## 2026-12-29 (6) — okvir se svuda otvara isto (Ana)
 - Ranije: sa stranice brenda → stranica modela, iz opšteg kataloga → prozor bez putanje i bez «Još modela». Sada kartica u katalogu vodi na stranicu modela (`CAT_CFG.pages`); «nazad» vraća filtere i mesto (`history.state.cat`)
 - Prozor u katalogu ostaje samo za formu rezervacije (`?rez#id`, zatvaranje vraća na stranicu modela) i za nov okvir dok sborka ne napravi stranicu. Stare veze `/okviri/#id` vode na stranicu modela
