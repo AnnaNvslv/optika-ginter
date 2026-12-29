@@ -7,6 +7,7 @@ name: Katalog — obnova stranica
 on:
   schedule:
     - cron: "20 3 * * *"   # 04:20 po beogradskom (zimsko vreme), posle noćnog arrange_frames u 03:15
+    - cron: "20 8,10,12,14,16,18 * * *"   # preko dana — novi okviri brže dobijaju svoju stranicu
   workflow_dispatch:
   push:
     branches: [main]

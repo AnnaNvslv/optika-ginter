@@ -15,7 +15,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "52"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "53"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -1198,8 +1198,10 @@ def build_sub(lang, slug):
         tkeys = [k for k in CAT[lang] if k.startswith(("cat_", "f_", "l_", "s_", "r_", "e_", "o_"))]
         cfg = {"lang": lang, "url": SUPA_URL, "key": SUPA_KEY, "fn": SUPA_URL + "/functions/v1/reserve-frame",
                "phone": PHONE_DISPLAY, "phoneTel": PHONE_TEL, "privacyUrl": "../privatnost/",
-               "t": {k: CAT[lang][k] for k in tkeys}, "dict": VALUE_DICT}
+               "t": {k: CAT[lang][k] for k in tkeys}, "dict": VALUE_DICT,
+               "pages": {f["id"][:6]: f"{bs}/{f['slug'][:-7]}" for bs, fr in FR_BRANDS.items() for f in fr if f["slug"].endswith("-" + f["id"][:6])}}
         script = ("<script>window.CAT_CFG=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + ";</script>\n"
+                  f'<script src="{root}assets/zoom.js?v={ASSET_V}"></script>\n'
                   f'<script src="{root}assets/catalog.js?v={ASSET_V}"></script>')
         v.update({"SUB_TITLE": d["cat_title"], "SUB_DESC": d["cat_desc"], "BODY": body, "SUB_SCRIPT": script})
     elif slug == "stellest":
@@ -1540,6 +1542,17 @@ def build_brand(lang, bslug, fr):
 def frame_text(f, lang):
     return f.get("desc_" + lang) or f.get("desc_sr") or ""
 
+FP_ZOOM = '<span class="fm-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span>'
+FP_JS = """<script>
+(()=>{
+  const im=[...document.querySelectorAll('.fp-ph img')]; if(!im.length) return;
+  const Z=OGZoom(()=>im,n=>{ const s=im[n].closest('.fp-photos'); if(s.scrollWidth>s.clientWidth) s.scrollTo({left:im[n].parentElement.offsetLeft-im[0].parentElement.offsetLeft,behavior:'instant'}); });
+  im.forEach(i=>i.parentElement.addEventListener('click',()=>Z.openZoom(i.src,i.alt)));
+  addEventListener('popstate',()=>{ const s=history.state||{}; if(!s.lb) Z.hideZoom(); else if(!Z.lb.classList.contains('open')) Z.showZoom(s.lb,s.alt); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') Z.closeZoom(); });
+})();
+</script>"""
+
 def build_frame(lang, f, fr):
     t = FS[lang]; T = CAT[lang]; path = f"okviri/{f['bslug']}/{f['slug']}"
     d, v, up = nested_vars(lang, 3, path)
@@ -1552,7 +1565,7 @@ def build_frame(lang, f, fr):
     ph = f["photos"]; alt = H.escape(f"{b} {m}")
     lazy = ['fetchpriority="high"'] + ['loading="lazy"'] * max(0, len(ph) - 1)
     num = lambda i: f" — {i + 1}" if len(ph) > 1 else ""
-    photos = "".join(f'<img src="{H.escape(p)}" alt="{alt}{num(i)}" {lazy[i]} width="1200" height="900">' for i, p in enumerate(ph))
+    photos = "".join(f'<button type="button" class="fp-ph"><img src="{H.escape(p)}" alt="{alt}{num(i)}" {lazy[i]} width="1200" height="900">{FP_ZOOM}</button>' for i, p in enumerate(ph))
     new = f.get("new_until") and str(f["new_until"]) >= TODAY_D
     sold = f["is_sold"]
     more = [x for x in fr if x is not f][:8]
@@ -1588,7 +1601,8 @@ def build_frame(lang, f, fr):
 <div class="fp-bar"><a href="../../?rez#{f['id']}" rel="nofollow" class="fp-bar-r">{H.escape(T['o_btn']) if sold else t['btn_reserve']}</a><a href="{tel}" class="fp-bar-c">{t['btn_call']}</a></div>
 {more_html}
 {ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, DOMAIN + PATH[lang] + 'okviri/' + f['bslug'] + '/'), (m, url)]), frame_schema(f, lang, url, kind))}"""
-    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ""})
+    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body,
+              "SUB_SCRIPT": f'<script src="{v["ROOT"]}assets/zoom.js?v={ASSET_V}"></script>\n' + FP_JS})
     v["SUB_SEO"] = sub_seo(lang, path, title, desc, img_url=ph[0] if ph else None)
     return render(SUB_TPL, v)
 
@@ -1716,6 +1730,7 @@ open(OUT + "/assets/logos.svg", "w", encoding="utf-8").write(SPRITE)
 open(OUT + "/assets/favicon.svg", "w", encoding="utf-8").write(fav)
 open(OUT + "/assets/catalog.css", "w", encoding="utf-8").write(CAT_CSS)
 open(OUT + "/assets/catalog.js", "w", encoding="utf-8").write(CAT_JS)
+open(OUT + "/assets/zoom.js", "w", encoding="utf-8").write(open(f"{BASE}/zoom.js", encoding="utf-8").read())
 open(OUT + "/404.html", "w", encoding="utf-8").write(page_404())
 open(OUT + "/assets/kontakt.js", "w", encoding="utf-8").write(open(f"{BASE}/kontakt.js", encoding="utf-8").read())
 open(OUT + "/assets/recept.js", "w", encoding="utf-8").write(open(f"{BASE}/recept.js", encoding="utf-8").read())

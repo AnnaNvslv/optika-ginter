@@ -1,5 +1,10 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-29 (6) — okvir se svuda otvara isto (Ana)
+- Ranije: sa stranice brenda → stranica modela, iz opšteg kataloga → prozor bez putanje i bez «Još modela». Sada kartica u katalogu vodi na stranicu modela (`CAT_CFG.pages`); «nazad» vraća filtere i mesto (`history.state.cat`)
+- Prozor u katalogu ostaje samo za formu rezervacije (`?rez#id`, zatvaranje vraća na stranicu modela) i za nov okvir dok sborka ne napravi stranicu. Stare veze `/okviri/#id` vode na stranicu modela
+- Uvećanje fotografije izdvojeno u `zoom.js`, radi i na stranici modela. Sborka kataloga više puta dnevno. ASSET_V → 53
+
 ## 2026-12-29 (5) — filter na stranicama brendova (Ana)
 - `/okviri/<brend>/`: iznad okvira dugmad Svi / Ženski / Muški / Dečiji sa brojem modela; «Akcija» samo ako je na akciji deo modela. Uniseks se vidi i u ženskim i u muškim, kao u katalogu
 - Pravi se sam iz CRM-a (`brand_filter()`, `BF_JS` u build.py); prikazuje se od 6 modela i kad postoje bar dve grupe. Izbor ostaje u adresi (`?pol=`, `?akcija=1`), pri povratku sa modela i pri promeni jezika. ASSET_V → 52
