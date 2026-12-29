@@ -248,8 +248,8 @@ for _l in PROMO: PROMO[_l]["e_ax"] = _AX[_l]
 # ── Baneri brendova (Ana, 25.12.2026) — prvi slajdovi na početnoj: isečene fotografije okvira, bez kartica ──
 # until — posle ovog datuma slajd nestaje sam (kad ističe oznaka «Novo»).
 # imgs — (šifra = img/baner/<šifra>-480|1180.webp, klasa položaja u page.html, da li je veliki okvir); redosled opisa u alt je isti
-# Redosled na početnoj: Ray-Ban → cena stakala → dečiji okviri → Stellest → Vogue → sunčane na akciji (dok akcija traje)
-SLIDE_ORDER = ["rayban", "rx", "kids", "st", "vogue", "sale"]
+# Redosled na početnoj: Ray-Ban → Arnette na akciji → cena stakala → dečiji okviri → Stellest → Vogue → sunčane na akciji (dok akcija traje)
+SLIDE_ORDER = ["rayban", "arnette", "rx", "kids", "st", "vogue", "sale"]
 BRAND_BANNERS = [
     dict(key="rayban", brand="Ray-Ban", slug="ray-ban", until="2027-01-24", imgs=[("1163", "a", 0), ("1164", "b", 0), ("1156", "c", 1)], alt=dict(
         sr=("svetlobraon ovalni okvir", "metalni okvir sa zelenim drškama", "havana okvir"),
@@ -280,6 +280,19 @@ _BF = {
     "ru": dict(bf_h=("Новые оправы", "", "от {p}"), bf_p="Примерьте в центре Нови-Сада. Определим диоптрии бесплатно.", bf_alt="Девушка в очках {b}", bf_fr="{b} VO 5728U, чёрная овальная оправа"),
 }
 for _l, _d in _BF.items(): PROMO[_l].update(_d)
+
+# ── Baner brenda na akciji (Ana, 29.12.2026): Arnette −20%. {d} = procenat, {p} = najniža akcijska cena, oba iz CRM-a.
+# Slajd se pojavljuje sam kad je u katalogu bar `min` neprodatih okvira brenda sa akcijskom cenom, i nestaje kad se popust skine.
+# foto: kadar iz Arnette videa (Luxottica FW26), dozvola do 31.03.2027 — until nikad posle tog datuma
+# Materijal: na drškama piše «including bio-nylon» (bio-najlon ≠ reciklirana plastika), deo modela je «recycled» — zato oba; ne pisati da su SVI okviri od reciklirane plastike
+SALE_BANNERS = [dict(key="arnette", brand="Arnette", slug="arnette", until="2027-03-30", photo="arnette-foto", frame="0729", frame_w=889, min=5)]
+_BS = {
+    "sr": dict(bs_h=("{b} okviri", "uz {d}% popusta"), bs_from="Od {p}.", bs_p="Okviri sa bio-najlonom i recikliranom plastikom. Određivanje dioptrije je besplatno.", bs_alt="Mladić u naočarima {b}", bs_fr="{b} 7237U, okvir od plastike"),
+    "hu": dict(bs_h=("{b} keretek", "{d}% kedvezménnyel"), bs_from="Már {p}-tól.", bs_p="Bio-nejlon és újrahasznosított műanyag felhasználásával. A dioptria meghatározása ingyenes.", bs_alt="Fiatal férfi {b} szemüvegben", bs_fr="{b} 7237U, műanyag keret"),
+    "en": dict(bs_h=("{b} frames", "{d}% off"), bs_from="From {p}.", bs_p="Made with bio-nylon and recycled plastic. Determining your prescription is free.", bs_alt="Young man wearing {b} glasses", bs_fr="{b} 7237U, plastic frame"),
+    "ru": dict(bs_h=("Оправы {b}", "со скидкой {d}%"), bs_from="От {p}.", bs_p="С био-нейлоном и переработанным пластиком. Определим диоптрии бесплатно.", bs_alt="Молодой человек в очках {b}", bs_fr="{b} 7237U, пластиковая оправа"),
+}
+for _l, _d in _BS.items(): PROMO[_l].update(_d)
 
 # ── Baner Stellest (Ana, 25.12.2026) — posle baner brendova; cena iz stellest_content.ST_PRICE, uvek −10% ──
 _STB = {

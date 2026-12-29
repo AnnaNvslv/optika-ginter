@@ -8,7 +8,7 @@ from stellest_extra import STX, chart as sx_chart, colors as sx_colors, CSS as S
 from varilux_content import VX, vx_prices
 from info_content import INFO, INFO_SLUGS
 from frames_seo_content import FS, BRAND_NAME, plural
-from promo_content import BRAND_BANNERS, SLIDE_ORDER, PROMO, TELEGRAM, RX_SLUG
+from promo_content import BRAND_BANNERS, SALE_BANNERS, SLIDE_ORDER, PROMO, TELEGRAM, RX_SLUG
 from draft_content import *
 
 DOMAIN = "https://optikaginter.rs"
@@ -954,6 +954,20 @@ def _photo_slide(B, lang, P, root, lp):
             f'<div class="hs-ctas"><a class="hs-cta" href="{lp}okviri/{B["slug"]}/">{P["bb_cta"].format(b=n)} <span aria-hidden="true">→</span></a><span class="rb-addr">{P["bb_addr"]}</span></div>'
             f'<div class="ft-fr"><img src="{fr}-1180.webp" srcset="{fr}-480.webp 480w, {fr}-1180.webp 1180w" sizes="28vw" alt="{P["bf_fr"].format(b=n)}" loading="lazy"></div></div>')
 
+def _sale_slide(B, lang, P, root, lp):
+    """Baner brenda na akciji: foto na modelu, krug sa procentom, isečen okvir. None dok nema dovoljno sniženih okvira."""
+    fs = [f for f in _fr_all() if f["bslug"] == B["slug"] and f["is_sale"]]
+    if len(fs) < B["min"]: return None
+    n = B["brand"]; ph = f'{root}img/baner/{B["photo"]}'; fr = f'{root}img/baner/{B["frame"]}'
+    d = min(round((1 - f["sale_price"] / f["price"]) * 100) for f in fs)
+    p = money(min(f["final"] for f in fs), lang).replace(" ", "\u00a0")
+    l1, l2 = (x.format(b=n, d=d) for x in P["bs_h"])
+    return (f"{l1} {l2}",
+            f'<div class="ft-ph ft-sale"><img src="{ph}-850.webp" srcset="{ph}-600.webp 600w, {ph}-850.webp 850w" sizes="(min-width:900px) 34vw, 100vw" alt="{P["bs_alt"].format(b=n)}"><span class="ft-pct" aria-hidden="true">−{d}%</span></div>'
+            f'<div class="ft-tx"><h2 class="hs-h">{l1.replace(n, f'<span class="rb-n">{n}</span>')}<br><span class="rb-l">{l2}</span></h2><p class="ft-p"><b>{P["bs_from"].format(p=p)}</b> {P["bs_p"]}</p>'
+            f'<div class="hs-ctas"><a class="hs-cta" href="{lp}okviri/{B["slug"]}/">{P["bb_cta"].format(b=n)} <span aria-hidden="true">→</span></a><span class="rb-addr">{P["bb_addr"]}</span></div>'
+            f'<div class="ft-fr"><img src="{fr}-1180.webp" srcset="{fr}-480.webp 480w, {fr}-1180.webp {B.get("frame_w", 1180)}w" sizes="28vw" alt="{P["bs_fr"].format(b=n)}" loading="lazy"></div></div>')
+
 def _stellest_slide(lang, P, root, lp):
     """Baner Stellest: fotografija Essilor, žuta pločica sa cenom jednog stakla (−10%)."""
     a, b, l2 = P["stb_h"]; full = ST_PRICE["clear"]; nb = lambda x: money(x, lang).replace(" ", "\u00a0")
@@ -973,6 +987,9 @@ def hero_slides(lang, root, lp=""):
         if today <= B["until"]:
             bt, bb = (B.get("photo") and _photo_slide(B, lang, P, root, lp)) or _brand_slide(B, lang, P, root, lp)
             slides.append((B["key"], "", "", bt, "", bb, ""))
+    for B in SALE_BANNERS:
+        r = _sale_slide(B, lang, P, root, lp) if today <= B["until"] else None
+        if r: slides.append((B["key"], "", "", r[0], "", r[1], ""))
     bt, bb = _stellest_slide(lang, P, root, lp)
     slides.append(("st", "", "", bt, "", bb, ""))
     sun = [f for f in allf if f.get("category") == "suncani" and f["is_sale"]]
@@ -1000,7 +1017,7 @@ def hero_slides(lang, root, lp=""):
         h, lead = nb(h), nb(lead)
         hid = "" if not i else ' aria-hidden="true"'
         if k == "st" or not bg:
-            k = "st" if k == "st" else "ft" if 'class="ft-ph"' in body else "rb"
+            k = "st" if k == "st" else "ft" if 'class="ft-ph' in body else "rb"
             out.append(f'<div class="hs-slide hs-lt hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>{body}</div>')
             continue
         out.append(f'<div class="hs-slide hs-s-{k}{" is-on" if not i else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} / {len(slides)}"{hid}>'
