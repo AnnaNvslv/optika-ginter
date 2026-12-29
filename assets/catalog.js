@@ -4,6 +4,8 @@ const $ = s => document.querySelector(s);
 const grid = $('#catGrid'), countEl = $('#catCount'), fm = $('#fm'), fmBody = $('#fmBody');
 const state = { cat:'opticki', gender:'', sale:false, brand:'', price:'', sort:'', frames:[] };
 
+// Stranica modela (/okviri/<brend>/<model>-<id6>/). Nov okvir je dobija pri sledećoj sborci; do tada — kartica u prozoru.
+const pageOf = f => { const k = f.id.slice(0, 6), p = (C.pages || {})[k]; return p ? `${p}-${k}/` : ''; };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // isti zapis cene kao na ostalim stranicama: sr 3.900 · en 3,900 · hu/ru 3 900
 const SEP = { sr: '.', en: ',', hu: '\u00a0', ru: '\u00a0' }[L] || '.';
@@ -71,7 +73,8 @@ async function load(){
     return;
   }
   // posle promene jezika — vrati filtere kao što su bili
-  const keep = window.LANG_POS && window.LANG_POS.st;
+  const back = !window.LANG_POS && history.state && history.state.cat;
+  const keep = window.LANG_POS ? window.LANG_POS.st : back && back.st;
   if (keep) {
     ['cat', 'gender', 'price', 'sort', 'brand'].forEach(k => { if (typeof keep[k] === 'string') state[k] = keep[k]; });
     state.sale = !!keep.sale;
@@ -112,6 +115,7 @@ async function load(){
   $('#fBrand').classList.toggle('is-on', !!state.brand);
   render();
   if (window.langScroll) langScroll();
+  if (back) backScroll(back);
   openFromHash();
 }
 
@@ -144,14 +148,15 @@ function render(){
   }
   grid.innerHTML = rows.map(f => {
     const ph = f.photos && f.photos[0];
-    return `<button type="button" class="fcard${f.is_sold ? ' fcard-sold' : ''}" data-id="${esc(f.id)}">
+    const to = pageOf(f), tag = to ? 'a' : 'button';
+    return `<${tag} ${to ? `href="${esc(to)}"` : 'type="button"'} class="fcard${f.is_sold ? ' fcard-sold' : ''}" data-id="${esc(f.id)}">
       <span class="fcard-ph">${ph ? `<img src="${esc(thumbSrc(f.id, ph, 480))}" srcset="${esc(thumbSrc(f.id, ph, 480))} 480w, ${esc(thumbSrc(f.id, ph, 960))} 960w" sizes="(max-width: 760px) 94vw, 300px" data-orig="${esc(ph)}" alt="${esc(f.brand + ' ' + f.model)}" loading="lazy">` : ''}${labelsHtml(f)}</span>
       <span class="fcard-txt">${kidsTag(f)}
         <span class="fcard-brand">${esc(f.brand)}</span>
         <span class="fcard-model">${esc(f.model)}${f.has_clip_on ? ' · ' + esc(T.l_clip) : ''}</span>
         <span class="price">${priceHtml(f)}</span>
       </span>
-    </button>`;
+    </${tag}>`;
   }).join('');
   // sličica sa servera (build.py → /img/k/); ako je još nema (nov okvir do noćne sborke) — original, smanjen u pregledaču
   grid.querySelectorAll('.fcard-ph img').forEach(img => img.addEventListener('error', () => {
@@ -223,7 +228,19 @@ $('#fBrand').addEventListener('change', e => {
   const el = $(sel);
   el.addEventListener('change', () => { state[k] = el.value; el.classList.toggle('is-on', !!el.value); render(); });
 });
-grid.addEventListener('click', e => { const c = e.target.closest('.fcard'); if (c) openFrame(c.dataset.id); });
+grid.addEventListener('click', e => { const c = e.target.closest('.fcard'); if (!c) return;
+  if (c.tagName !== 'A') return openFrame(c.dataset.id);
+  // «nazad» sa stranice modela: isti filteri i isto mesto u katalogu
+  history.replaceState({ ...(history.state || {}), cat: { st: window.CAT_STATE(), id: c.dataset.id, t: c.getBoundingClientRect().top } }, '', location.href);
+});
+function backScroll(b){
+  const c = b && [...grid.querySelectorAll('.fcard')].find(x => x.dataset.id === b.id);
+  if (!c) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  let i = 0, off = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(n => addEventListener(n, () => { off = true; }, { once: true, passive: true }));
+  (function fit(){ if (off) return; const d = c.getBoundingClientRect().top - b.t; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }); if (++i < 12) requestAnimationFrame(fit); })();
+}
 
 // ── detalj ──
 function specRows(f){
@@ -314,7 +331,15 @@ function closeFrame(){
   if (!fm.classList.contains('open')) return;
   hideFrame();
   if (history.state && history.state.fm) history.back();   // kartica otvorena iz kataloga — skida svoj korak iz istorije
-  else history.replaceState(null, '', location.pathname + location.search);
+  else {
+    const q = new URLSearchParams(location.search), f = state.frames.find(x => x.id === location.hash.slice(1)), to = f && pageOf(f);
+    if (q.has('rez') && to) {   // forma otvorena sa stranice modela — vraća na nju
+      if (document.referrer.split(/[?#]/)[0].endsWith('/okviri/' + to)) history.back(); else location.replace(to);
+      return;
+    }
+    q.delete('rez');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+  }
 }
 // «Nazad» (dugme telefona / pregledača): uvećana fotografija → kartica → katalog, korak po korak
 function syncHistory(){
@@ -340,132 +365,15 @@ document.addEventListener('keydown', e => {
 });
 function openFromHash(){ const id = location.hash.slice(1); if (/^[0-9a-f-]{36}$/i.test(id)) {
   const q = new URLSearchParams(location.search), rez = q.has('rez');
-  if (rez) { q.delete('rez'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+  // stara veza /okviri/#id → stranica modela; prozor ostaje za formu rezervacije (?rez)
+  const f = state.frames.find(x => x.id === id), to = f && pageOf(f);
+  if (to && !rez) return location.replace(to);
   openFrame(id, false, rez);
   if (history.state && history.state.lb) syncHistory();
 } }
 
-// ── uvećanje fotografije ──
-const lb = document.createElement('div');
-lb.className = 'lb';
-lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
-lb.innerHTML = '<img alt="" draggable="false"><button type="button" class="lb-close" aria-label="Close">&times;</button>'
-  + '<button type="button" class="fm-arr prev" aria-label="‹"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button>'
-  + '<button type="button" class="fm-arr next" aria-label="›"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button><span class="lb-n"></span>';
-document.body.appendChild(lb);
-const lbImg = lb.querySelector('img');
-let z = 1, tx = 0, ty = 0;
-const pts = new Map();
-let gest = null;
-const MAXZ = 5;
-function clampT(){
-  const w = lbImg.offsetWidth, h = lbImg.offsetHeight;
-  const mx = Math.max(0, (w * z - innerWidth) / 2), my = Math.max(0, (h * z - innerHeight) / 2);
-  tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
-}
-function apply(anim){
-  clampT();
-  lbImg.style.transition = anim ? 'transform .25s ease' : 'none';
-  lbImg.style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
-  lb.classList.toggle('zoomed', z > 1.01);
-}
-// zum oko tačke (px,py) ekrana
-function zoomAt(nz, px, py, anim){
-  nz = Math.min(MAXZ, Math.max(1, nz));
-  const sx = px - innerWidth / 2, sy = py - innerHeight / 2;
-  tx = sx - (sx - tx) * nz / z; ty = sy - (sy - ty) * nz / z;
-  z = nz; if (z === 1) { tx = 0; ty = 0; }
-  apply(anim);
-}
-function openZoom(src, alt){
-  showZoom(src, alt);
-  history.pushState({ ...(history.state || {}), lb: src, alt: alt || '' }, '', location.href);
-}
-// ── listanje uvećanih fotografija istog okvira: prst, strelice, tastatura ──
-let list = [], li = 0;
-const lbPrev = lb.querySelector('.prev'), lbNext = lb.querySelector('.next'), lbN = lb.querySelector('.lb-n');
-function lbMark(){
-  lbPrev.disabled = li <= 0; lbNext.disabled = li >= list.length - 1;
-  lbN.textContent = list.length > 1 ? `${li + 1} / ${list.length}` : '';
-}
-function lbGo(d){
-  const n = li + d;
-  if (n < 0 || n >= list.length) { apply(true); return; }
-  li = n; lbImg.src = list[n].src; lbImg.alt = list[n].alt;
-  z = 1; tx = 0; ty = 0; apply(); lbMark();
-  lbImg.animate([{ opacity: .3, transform: `translateX(${d * 60}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
-  if (fm._carTo) fm._carTo(n);   // i kartica ispod ostaje na istoj fotografiji
-  if (history.state && history.state.lb) history.replaceState({ ...history.state, lb: list[n].src, alt: list[n].alt }, '', location.href);
-}
-lbPrev.addEventListener('click', () => lbGo(-1));
-lbNext.addEventListener('click', () => lbGo(1));
-document.addEventListener('keydown', e => {
-  if (!lb.classList.contains('open')) return;
-  if (e.key === 'ArrowLeft') lbGo(-1); else if (e.key === 'ArrowRight') lbGo(1);
-});
-function showZoom(src, alt){
-  list = [...fmBody.querySelectorAll('.fm-track img')].map(im => ({ src: im.src, alt: im.alt }));
-  li = Math.max(0, list.findIndex(x => x.src === src)); lbMark();
-  list.forEach(x => { new Image().src = x.src; });
-  lbImg.src = src; lbImg.alt = alt || '';
-  z = 1; tx = 0; ty = 0; apply();
-  lb.classList.add('open');
-  lb.querySelector('.lb-close').focus();
-}
-function hideZoom(){ lb.classList.remove('open'); pts.clear(); gest = null; }
-function closeZoom(){
-  if (!lb.classList.contains('open')) return;
-  hideZoom();
-  if (history.state && history.state.lb) history.back();
-}
-lb.querySelector('.lb-close').addEventListener('click', closeZoom);
-lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(z * Math.exp(-e.deltaY * 0.0025), e.clientX, e.clientY); }, { passive: false });
-lb.addEventListener('pointerdown', e => {
-  if (e.target.closest('button')) return;
-  lb.setPointerCapture(e.pointerId);
-  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (pts.size === 1) gest = { mode: 'pan', x: e.clientX, y: e.clientY, tx, ty, moved: false, onImg: e.target === lbImg };
-  else if (pts.size === 2) {
-    const [a, b] = [...pts.values()];
-    gest = { mode: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), z, moved: true };
-  }
-});
-lb.addEventListener('pointermove', e => {
-  if (!pts.has(e.pointerId) || !gest) return;
-  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (gest.mode === 'pinch' && pts.size >= 2) {
-    const [a, b] = [...pts.values()];
-    const d = Math.hypot(a.x - b.x, a.y - b.y);
-    zoomAt(gest.z * d / gest.d, (a.x + b.x) / 2, (a.y + b.y) / 2);
-    gest.d = d; gest.z = z;
-  } else if (gest.mode === 'pan') {
-    const dx = e.clientX - gest.x, dy = e.clientY - gest.y;
-    if (Math.abs(dx) + Math.abs(dy) > 6) gest.moved = true;
-    if (gest.moved && z > 1) { tx = gest.tx + dx; ty = gest.ty + dy; apply(); }
-    else if (gest.moved && list.length > 1 && !gest.after) {   // bez uvećanja: fotografija prati prst
-      gest.dx = dx; lbImg.style.transition = 'none'; lbImg.style.transform = `translateX(${dx}px)`;
-    }
-  }
-});
-function endPtr(e){
-  if (!pts.has(e.pointerId)) return;
-  pts.delete(e.pointerId);
-  if (gest && gest.mode === 'pan' && gest.dx != null && !pts.size) {
-    const dx = gest.dx; gest = null;
-    if (e.type === 'pointerup' && Math.abs(dx) > 45) lbGo(dx < 0 ? 1 : -1); else apply(true);
-    return;
-  }
-  if (gest && gest.mode === 'pan' && !gest.moved && e.type === 'pointerup') {
-    if (z > 1.01) zoomAt(1, e.clientX, e.clientY, true);
-    else if (gest.onImg) zoomAt(2.5, e.clientX, e.clientY, true);
-    else closeZoom();
-  }
-  if (pts.size === 1) { const [p] = [...pts.values()]; gest = { mode: 'pan', x: p.x, y: p.y, tx, ty, moved: true, after: true }; }
-  else if (!pts.size) gest = null;
-}
-lb.addEventListener('pointerup', endPtr);
-lb.addEventListener('pointercancel', endPtr);
-addEventListener('resize', () => { if (lb.classList.contains('open')) apply(); });
+// ── uvećanje fotografije (zoom.js) ──
+const { lb, openZoom, showZoom, hideZoom, closeZoom } = window.OGZoom(() => [...fmBody.querySelectorAll('.fm-track img')], n => fm._carTo && fm._carTo(n));
 
 // ── rezervacija ──
 function formHtml(f){
