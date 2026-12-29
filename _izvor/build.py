@@ -4,6 +4,7 @@ from content import *
 from catalog_content import CAT, PRIV, VALUE_DICT
 from kontaktna_content import KS, KS_LENSES, KS_SLUG, KS_DRAFT, KS_PREVIEW, E404, sph_values
 from stellest_content import ST, st_prices, ST_PRICE
+from stellest_extra import STX, chart as sx_chart, colors as sx_colors, CSS as SX_CSS
 from varilux_content import VX, vx_prices
 from info_content import INFO, INFO_SLUGS
 from frames_seo_content import FS, BRAND_NAME, plural
@@ -374,7 +375,7 @@ def stellest_schema(lang, t, pr):
     return "\n".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in (prod, faq, crumbs))
 
 def stellest_page(lang, d, v, root):
-    t = ST[lang]; pr = st_prices(lang); img = root + "img/"
+    t = ST[lang]; x = STX[lang]; t = dict(t, faq=x["faq_add"] + t["faq"]); pr = st_prices(lang); img = root + "img/"
     tel = f"tel:{PHONE_TEL}"
     btns = (f'<div class="st-btns"><a href="{tel}" class="btn dark"><span>{t["btn_call"]}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a>'
             f'<a href="../okviri/" class="btn"><span>{t["btn_frames"]}</span></a></div>')
@@ -400,12 +401,15 @@ def stellest_page(lang, d, v, root):
 <section class="st-panel"><div class="wrap st-stat st-why">
   <div class="st-text">
     <h2 class="h-sec">{t['why_h']}</h2>
-    {''.join(f'<p>{p}</p>' for p in t['why_p'])}
+    {''.join(f'<p>{p}</p>' for p in t['why_p'] + [x['risk']])}
   </div>
-  <div class="st-why-v">
-    <div class="st-frame"><img src="{img}stellest-boy-900.webp" srcset="{img}stellest-boy-600.webp 600w, {img}stellest-boy-900.webp 900w" sizes="(min-width:960px) 40vw, 100vw" width="900" height="900" alt="{t['img2_alt']}" loading="lazy"></div>
-    <div class="st-why-stat"><div class="st-num">{t['stat_b']}</div><p class="st-num-t">{t['stat']}</p></div>
-  </div>
+  <div class="sx-chart"><h3>{x['ch_h']}</h3>{sx_chart(x)}<p>{x['ch_note']}</p></div>
+</div></section>
+<section><div class="wrap">
+  <span class="kicker">{t['how_kicker']}</span><h2 class="h-sec">{t['how_h']}</h2>
+  <div class="sx-eyes">{''.join(f'<div class="sx-eye"><div class="sx-pic"><img src="{img}{f}" width="1048" height="890" alt="{h}: {lb}" loading="lazy"><span class="{c}">{lb}</span></div><h3>{h}</h3><p>{p}</p></div>' for f, c, h, lb, p in x['eyes'])}</div>
+  <span class="kicker" style="margin-top:88px">{x['res_k']}</span><h2 class="h-sec sx-h2">{x['res_h']}</h2>
+  <div class="sx-res">{''.join(f'<div><b>{n}</b><p>{p}</p></div>' for n, p in x['res'])}</div>
 </div></section>
 <section class="st-panel"><div class="wrap">
   <span class="kicker">{t['steps_kicker']}</span><h2 class="h-sec">{t['steps_h']}</h2>
@@ -415,9 +419,14 @@ def stellest_page(lang, d, v, root):
 <section id="cena"><div class="wrap">
   <span class="kicker">{t['price_kicker']}</span><h2 class="h-sec">{t['price_h']}</h2>
   <div class="st-price">{rows}</div>
+  <div class="sx-cols"><h3>{x['col_h']}</h3><ul>{sx_colors(x)}</ul><p class="st-note">{x['col_note']}</p></div>
   <p class="st-note">{t['price_note']}</p>
-  <span class="kicker" style="margin-top:72px">{t['guar_kicker']}</span><h2 class="h-sec" style="font-size:clamp(30px,4vw,48px)">{t['guar_h']}</h2>
+  <span class="kicker" style="margin-top:72px">{t['guar_kicker']}</span><h2 class="h-sec sx-h2">{t['guar_h']}</h2>
   <p class="lead" style="max-width:760px">{t['guar_p']}</p>
+</div></section>
+<section class="st-panel"><div class="wrap sx-two">
+  <div class="st-frame"><img src="{img}stellest-boy-900.webp" srcset="{img}stellest-boy-600.webp 600w, {img}stellest-boy-900.webp 900w" sizes="(min-width:960px) 40vw, 100vw" width="900" height="900" alt="{t['img2_alt']}" loading="lazy"></div>
+  <div><span class="kicker">{t['tips_kicker']}</span><h2 class="h-sec">{t['tips_h']}</h2><ul class="st-list">{li(t['tips'][:3])}</ul></div>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
@@ -427,11 +436,11 @@ def stellest_page(lang, d, v, root):
   <h2 class="h-sec">{t['cta_h']}</h2><p>{t['cta_p']}</p>
   <div class="st-btns"><a href="{tel}" class="btn"><span>{t['btn_call']}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a><a href="../okviri/" class="btn"><span>{t['btn_frames']}</span></a></div>
 </div></section>
-<div class="st-notes"><div class="wrap"><span class="kicker">{t['notes_h']}</span>{''.join(f'<p>{n}</p>' for n in t['notes'])}</div></div>
+<div class="st-notes"><div class="wrap"><span class="kicker">{t['notes_h']}</span>{''.join(f'<p>{n}</p>' for n in [t['notes'][0], x['n2'], x['n3'], x['n4']])}</div></div>
 {stellest_schema(lang, t, pr)}"""
     v.update({"SUB_TITLE": t["title"], "SUB_DESC": t["desc"], "BODY": body,
               "SUB_SCRIPT": ST_JS, "OG_IMG": "og-stellest.jpg",
-              "SUB_CSS_LINK": ST_CSS})
+              "SUB_CSS_LINK": ST_CSS + SX_CSS})
 
 VX_FMT = {"sr": ("od {} RSD", "par od {} RSD"), "hu": ("{} RSD-tól", "pár {} RSD-tól"),
           "en": ("from {} RSD", "pair from {} RSD"), "ru": ("от {} RSD", "пара от {} RSD")}
