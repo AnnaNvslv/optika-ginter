@@ -297,6 +297,14 @@
 .sv-a{ position:absolute; top:20px; right:20px; color:var(--gold-deep); font-size:18px; }
 .br-strip{ margin-top:44px; display:flex; flex-direction:column; gap:12px; }
 .br-lbl{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); }
+.br-h{ font-family:var(--serif); font-weight:400; font-size:clamp(28px,3vw,38px); line-height:1.15; color:var(--ink); margin:0 0 6px; }
+.br-h em{ font-style:normal; color:var(--gold-deep); }
+.br-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.br-grid .brand-tile{ min-width:0; min-height:84px; padding:8px 6px; font-size:clamp(16px,4.8vw,20px); line-height:1.15; }
+.br-grid .brand-tile img{ width:74px; max-width:90%; max-height:none; filter:none; opacity:1; }
+.br-grid .bl-ralph-lauren img{ width:86px; } .br-grid .bl-armani-exchange img{ width:52px; }
+@media(min-width:700px){ .br-grid .brand-tile{ min-height:120px; font-size:24px; } .br-grid .brand-tile img{ width:112px; } .br-grid .bl-ralph-lauren img{ width:136px; } .br-grid .bl-armani-exchange img{ width:78px; } }
+@media(min-width:1100px){ .br-grid{ grid-template-columns:repeat(9,minmax(0,1fr)); } .br-grid .brand-tile{ min-height:104px; font-size:18px; } .br-grid .brand-tile img{ width:84px; } .br-grid .bl-ralph-lauren img{ width:100px; } .br-grid .bl-armani-exchange img{ width:58px; } }
 .br-row{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:thin; }
 .br-row .brand-tile{ flex:0 0 auto; min-width:120px; min-height:56px; font-size:17px; padding:8px 16px; }
 .about-why{ list-style:none; padding:0; margin:24px 0 0; display:grid; gap:12px; }
@@ -386,7 +394,7 @@
     </div>
     <div class="sv-grid reveal">{{SVC_CARDS}}</div>
     <p class="pay reveal">{{pay}}</p>
-    <div class="br-strip reveal"><span class="br-lbl">{{BRANDS_LBL}}</span><div class="br-row">{{FRAMES}}{{LENSES}}</div></div>
+    <div class="br-strip reveal"><h3 class="br-h">{{BRANDS_LBL}}</h3><div class="br-grid">{{FRAMES}}</div><div class="br-row">{{LENSES}}</div></div>
   </div>
 </section>
 

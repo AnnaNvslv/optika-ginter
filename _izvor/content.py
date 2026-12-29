@@ -12,6 +12,8 @@ PIB = "111512445"
 MB = "65466635"
 
 FRAMES = ["Ray-Ban", "Armani Exchange", "Calvin Klein", "Guess", "Gant", "Timberland", "Vogue", "INVU", "Romeo"]
+# pločice okvira na početnoj (3×3); logo: img/brands/<slug>.webp, bez fajla — naziv tekstom
+HOME_FRAMES = ["Ray-Ban", "Guess", "Timberland", "Vogue", "Gant", "Ralph Lauren", "Calvin Klein", "Liu Jo", "Armani Exchange"]
 LENSES = ["Essilor", "Pol Optic", "Alcon", "Bausch + Lomb", "Johnson & Johnson", "CooperVision"]
 
 C = {}

@@ -227,7 +227,7 @@ def brand_tile(b, root, href=None):
     for ext in ("svg", "png", "webp"):
         if os.path.exists(os.path.join(BRAND_DIR, f"{slug}.{ext}")):
             inner = f'<img src="{root}img/brands/{slug}.{ext}?v={IMG_V}" alt="{H.escape(b)}" loading="lazy">'
-            cls += " has-logo"; break
+            cls += f" has-logo bl-{slug}"; break
     if href:
         return f'<a class="{cls}" href="{href}">{inner}</a>'
     return f'<span class="{cls}">{inner}</span>'
@@ -239,14 +239,14 @@ def build(lang):
         "HEAD_SEO": head_seo(lang, d), "SCHEMA": schema(lang, d) + (site_schema() if lang == "sr" else ""), "FAQ_SCHEMA": faq_schema(d),
         "LANG_SWITCH": lang_switch(lang, root),
         "SERVICES": services(d, [stellest_service(lang), vx_service(lang)], KS_SLUG + "/", KS[lang]["svc_more"]), "KS_URL": KS_SLUG + "/", "STELLEST_URL": "stellest/", "VX_URL": "progresivne-naocare/", "KIDS_URL": "decije-naocare/", "RX_URL": RX_SLUG + "/", "MAKE_URL": "izrada-naocara/", "SUN_URL": "suncane-naocare-sa-dioptrijom/", "FAQ": faq(d), "WHY": why(d), "TEAM": team(d, root, ALT[lang][1]),
-        "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in FRAMES),
+        "FRAMES": "".join(brand_tile(b, root, f"okviri/{brand_slug(b)}/" if brand_slug(b) in BRAND_PAGES else "okviri/?brend=" + urllib.parse.quote(b)) for b in HOME_FRAMES),
         "LENSES": "".join(brand_tile(b, root, KS_SLUG + "/" if b in CL_BRANDS else None) for b in LENSES),
         "alt_salon": ALT[lang][0], "H1": d["title"].split(" | ")[0],
         "HERO_SLIDES": hero_slides(lang, root), "REVIEWS": reviews_block(lang)
     })
     svc_nav(lang, v, "")
     v["SVC_CARDS"] = svc_cards(lang, v)
-    v["WHY_LIST"] = "".join(f'<li><b>{a}</b> — {b}</li>' for a, b in d["why"]); v["BRANDS_LBL"] = BRANDS_LBL[lang]
+    v["WHY_LIST"] = "".join(f'<li><b>{a}</b> — {b}</li>' for a, b in d["why"]); v["BRANDS_LBL"] = "{} <em>{}</em>".format(*BRANDS_LBL[lang].rsplit(" ", 1))
     return render(TPL, v)
 
 def stellest_service(lang):
