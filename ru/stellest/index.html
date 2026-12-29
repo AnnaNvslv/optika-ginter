@@ -19,11 +19,11 @@
 <meta property="og:image" content="https://optikaginter.rs/img/og-stellest.jpg?v=9">
 <meta property="og:locale" content="ru_RU">
 <meta name="theme-color" content="#12100D">
-<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=49">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=50">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cabin:wght@400;500;600&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=49">
+<link rel="stylesheet" href="../../assets/site.css?v=50">
 <style>
 .st-why .st-text p{ font-size:16px; }
 .st-why-v{ display:grid; gap:22px; }
@@ -38,19 +38,19 @@
 .lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
 .lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
 .lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
-.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp{ margin-top:var(--sp-h); border-top:1px solid var(--gold); max-width:820px; }
 .lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
 .lp-r span{ color:var(--ink-soft); font-size:15.5px; }
 .lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
 .link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
 .lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
 @media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
-.st-top{ padding-bottom:72px; }
-.st-hero{ display:grid; gap:48px; align-items:center; }
+.st-hero{ display:grid; gap:var(--sp-h); align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
 .st-hero .lead{ max-width:560px; }
-.st-badge{ display:inline-block; margin-top:28px; padding:9px 18px; border:1px solid var(--gold); color:var(--gold-deep); font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:500; }
-.st-btns{ display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+.st-badge{ display:inline-block; margin-top:var(--sp-btn); padding:9px 18px; border:1px solid var(--gold); color:var(--gold-deep); font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:500; }
+.st-btns{ display:flex; flex-wrap:wrap; gap:14px; margin-top:var(--sp-btn); }
+@media(max-width:959px){ .st-btns.only-pc{ display:none; } }
 .st-btns .btn.dark{ background:var(--black); color:var(--gold-light); border-color:var(--black); }
 .st-btns .btn.dark::before{ background:var(--gold-light); }
 .st-btns .btn.dark:hover{ color:var(--black); }
@@ -58,17 +58,17 @@
 .st-frame::before{ content:''; position:absolute; inset:18px -18px -18px 18px; border:1px solid var(--gold); z-index:0; }
 .st-frame img,.st-frame video{ position:relative; z-index:1; display:block; width:100%; height:auto; }
 .st-text{ max-width:760px; }
-.st-text p{ color:var(--ink-soft); font-size:17px; margin-top:22px; }
+.st-text p{ color:var(--ink-soft); font-size:17px; margin-top:var(--sp-t); }
 .st-panel{ background:var(--panel); }
-.st-stat{ display:grid; gap:56px; align-items:center; }
+.st-stat{ display:grid; gap:var(--sp-h); align-items:center; }
 @media(min-width:960px){ .st-stat{ grid-template-columns:.9fr 1.1fr; gap:90px; } }
 .st-num{ font-family:var(--serif); font-size:clamp(84px,12vw,150px); line-height:1; color:var(--gold-deep); }
 .st-num-t{ color:var(--ink-soft); font-size:17px; max-width:460px; margin-top:14px; }
-.st-list{ list-style:none; margin-top:34px; border-top:1px solid var(--gold); }
-.st-list li{ position:relative; padding:20px 0; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+.st-list{ list-style:none; margin-top:var(--sp-h); border-top:1px solid var(--gold); }
+.st-list li{ position:relative; padding:var(--sp-row) 0; border-bottom:1px solid var(--line); color:var(--ink-soft); }
 .st-list li b{ display:block; font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); margin-bottom:4px; }
-.st-price{ margin-top:40px; border-top:1px solid var(--gold); }
-.st-prow{ display:grid; gap:14px 40px; padding:30px 0; border-bottom:1px solid var(--line); }
+.st-price{ margin-top:var(--sp-h); border-top:1px solid var(--gold); }
+.st-prow{ display:grid; gap:14px 40px; padding:var(--sp-row) 0; border-bottom:1px solid var(--line); }
 @media(min-width:900px){ .st-prow{ grid-template-columns:1.3fr 1fr 1fr; align-items:baseline; } }
 .st-prow h3{ font-size:28px; }
 .st-prow p{ color:var(--ink-faint); font-size:14px; margin-top:6px; }
@@ -76,57 +76,59 @@
 .st-old{ font-family:var(--serif); font-size:24px; color:var(--ink-faint); text-decoration:line-through; text-decoration-thickness:1px; }
 .st-new{ font-family:var(--serif); font-size:34px; color:var(--gold-deep); line-height:1.1; }
 .st-pair{ display:block; color:var(--ink-soft); font-size:14px; margin-top:4px; }
-.st-note{ color:var(--ink-faint); font-size:14px; margin-top:24px; max-width:760px; }
-.st-tips{ display:grid; gap:0; margin-top:40px; border-top:1px solid var(--gold); }
+.st-note{ color:var(--ink-faint); font-size:14px; margin-top:var(--sp-t); max-width:760px; }
+.st-h2{ margin-top:var(--sp-sub); }
+.st-tips{ display:grid; gap:0; margin-top:var(--sp-h); border-top:1px solid var(--gold); }
 @media(min-width:760px){ .st-tips{ grid-template-columns:repeat(2,1fr); } }
 @media(min-width:1100px){ .st-tips{ grid-template-columns:repeat(4,1fr); } }
-.st-tip{ padding:30px 28px 34px 0; border-bottom:1px solid var(--line); }
+.st-tip{ padding:var(--sp-row) 28px var(--sp-row) 0; border-bottom:1px solid var(--line); }
 .st-tip .why-mark{ width:40px; height:1px; background:var(--gold); margin-bottom:22px; }
 .st-tip h3{ font-size:24px; margin-bottom:10px; }
 .st-tip p{ color:var(--ink-soft); font-size:15px; }
-.st-video{ max-width:980px; margin:44px auto 0; }
-.st-faq .accordion{ margin-top:40px; }
+.st-video{ max-width:980px; margin:var(--sp-h) auto 18px; }
+.st-faq .accordion{ margin-top:var(--sp-h); }
 .st-faq .acc-title{ font-size:clamp(20px,2.4vw,28px); }
 .st-cta{ background:var(--black); color:var(--white); text-align:center; }
 .st-cta .h-sec em{ color:var(--gold-light); }
-.st-cta p{ color:rgba(255,255,255,.75); max-width:620px; margin:24px auto 0; }
+.st-cta p{ color:rgba(255,255,255,.75); max-width:620px; margin:var(--sp-t) auto 0; }
 .st-cta .st-btns{ justify-content:center; }
 .st-cta .btn{ color:var(--gold-light); }
 .st-cta .btn::before{ background:var(--gold-light); }
 .st-cta .btn:hover{ color:var(--black); }
-.st-notes{ padding:48px 0 72px; }
+.st-notes{ padding:var(--sp-sec) 0; }
 .st-notes p{ font-size:12px; color:var(--ink-faint); max-width:900px; margin-top:8px; line-height:1.6; }
 .why .why-mark.dash{ width:40px; height:1px; background:var(--gold-light); }
+@media(max-width:759px){ .st-frame{ margin:0 18px 18px 0; } .st-video.st-frame{ margin-top:var(--sp-h); } .why-item{ padding:var(--sp-row) 0; } }
 </style><style>
-.sx-h2{ font-size:clamp(30px,4vw,48px)!important; margin-top:72px; }
-@media(max-width:599px){ .sx-h2{ margin-top:44px; } }
+.sx-h2{ font-size:clamp(28px,4vw,48px)!important; margin-top:var(--sp-sub); }
 .sx-chart{ background:var(--white); padding:26px 26px 20px; border:1px solid var(--line); }
 .sx-chart h3{ font-size:24px; margin-bottom:14px; } .sx-chart svg{ width:100%; height:auto; display:block; }
 .sx-chart text{ font-family:Cabin,Commissioner,sans-serif; font-size:14px; fill:#6d6656; } .sx-chart text.v{ font-size:24px; font-family:var(--serif); } .sx-chart text.s{ font-size:15px; font-weight:600; }
 @media(max-width:599px){ .sx-chart{ padding:20px 16px 16px; } .sx-chart text{ font-size:21px; } .sx-chart text.s{ font-size:22px; } .sx-chart text.v{ font-size:32px; } }
 .sx-chart text[fill="#C9431F"]{ fill:#C9431F; } .sx-chart text[fill="#93713D"]{ fill:#93713D; }
 .sx-chart p{ font-size:13.5px; color:var(--ink-soft); margin-top:12px; }
-.sx-how{ display:grid; gap:44px; align-items:center; margin-top:44px; } @media(min-width:960px){ .sx-how{ grid-template-columns:1.1fr .9fr; gap:84px; } }
+.sx-how{ display:grid; gap:44px; align-items:center; margin-top:var(--sp-h); } @media(min-width:960px){ .sx-how{ grid-template-columns:1.1fr .9fr; gap:84px; } }
 .sx-how .st-list{ margin-top:0; }
 .sx-how .st-list li b,.sx-two .st-list li b{ font-size:22px; }
-.sx-eyes{ display:grid; gap:24px; margin-top:44px; } @media(min-width:760px){ .sx-eyes{ grid-template-columns:1fr 1fr; gap:32px; } }
+.sx-eyes{ display:grid; gap:24px; margin-top:var(--sp-h); } @media(min-width:760px){ .sx-eyes{ grid-template-columns:1fr 1fr; gap:32px; } }
 .sx-eye{ background:#fff; border:1px solid var(--line); padding:28px; } .sx-eye h3{ font-size:28px; margin:18px 0 8px; } .sx-eye p{ color:var(--ink-soft); font-size:16px; }
 .sx-pic{ position:relative; } .sx-pic img{ width:100%; height:auto; display:block; } .sx-pic span{ position:absolute; right:26.5%; width:34%; text-align:right; font-weight:600; font-size:clamp(11.5px,1.15vw,15px); line-height:1.25; color:var(--ink); } .sx-pic .a{ top:12%; } .sx-pic .b{ top:13.5%; }
-.sx-res{ display:grid; margin-top:40px; border-top:1px solid var(--gold); } .sx-res div{ padding:26px 0; border-bottom:1px solid var(--line); }
+.sx-res{ display:grid; margin-top:var(--sp-h); border-top:1px solid var(--gold); } .sx-res div{ padding:var(--sp-row) 0; border-bottom:1px solid var(--line); }
 @media(min-width:760px){ .sx-res{ grid-template-columns:repeat(3,1fr); } .sx-res div{ padding:34px 36px 10px 0; border-bottom:none; } .sx-res div+div{ padding-left:36px; border-left:1px solid var(--line); } }
 .sx-res b{ display:block; font-family:var(--serif); font-weight:400; font-size:clamp(48px,6vw,76px); line-height:1.05; color:var(--gold-deep); } .sx-res p{ color:var(--ink-soft); font-size:16px; margin-top:10px; }
-.sx-two{ display:grid; gap:40px; align-items:center; } @media(min-width:960px){ .sx-two{ grid-template-columns:.8fr 1.2fr; gap:90px; } }
-.sx-two .st-list{ margin-top:28px; }
-.sx-cols{ margin-top:34px; } .sx-cols h3{ font-size:24px; } .sx-cols ul{ list-style:none; display:flex; flex-wrap:wrap; gap:20px 34px; margin:20px 0 0; padding:0; } .sx-cols li{ width:92px; text-align:center; font-size:13.5px; color:var(--ink-soft); } .sx-cols svg{ width:76px; display:block; margin:0 auto 8px; }
+.sx-two{ display:grid; gap:var(--sp-h); align-items:center; } @media(min-width:960px){ .sx-two{ grid-template-columns:.8fr 1.2fr; gap:90px; } }
+.sx-two .st-list{ margin-top:var(--sp-h); }
+.sx-cols{ margin-top:var(--sp-h); } .sx-cols h3{ font-size:24px; } .sx-cols ul{ list-style:none; display:flex; flex-wrap:wrap; gap:20px 34px; margin:var(--sp-t) 0 0; padding:0; } .sx-cols li{ width:92px; text-align:center; font-size:13.5px; color:var(--ink-soft); } .sx-cols svg{ width:76px; display:block; margin:0 auto 8px; }
+@media(max-width:759px){ .sx-eye{ padding:20px; } }
 @media(max-width:599px){ .sx-cols ul{ gap:16px 10px; } .sx-cols li{ width:30%; } }
 </style>
 <style>
 .hide-sm{ display:none; } @media(min-width:560px){ .hide-sm{ display:inline; } }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .main-nav a.active{ color:var(--gold-light); border-color:var(--gold-light); }
-.sub-top{ padding:150px 0 40px; }
-@media(min-width:900px){ .sub-top{ padding:170px 0 48px; } }
-@media(max-width:759px){ .sub-top{ padding:104px 0 26px; } }
+.sub-top{ padding:calc(76px + 64px) 0 var(--sp-sec); }
+@media(max-width:759px){ .sub-top{ padding-top:calc(76px + 28px); } }
+.sub-top:has(+ .cat-grid-sec),.sub-top:has(+ .priv){ padding-bottom:0; }
 .f-legal{ font-size:13px; line-height:1.9; opacity:.7; }
 .f-legal a{ border-bottom:1px solid rgba(210,180,126,.5); }
 </style>
@@ -137,8 +139,8 @@
 <header class="site-head" id="siteHead">
   <div class="wrap">
     <a href="../" class="head-brand" aria-label="Optika Ginter">
-      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=49#lg-og"/></svg>
-      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=49#lg-hz"/></svg>
+      <svg class="logo logo-og" style="aspect-ratio:287.46/117.21"><use href="../../assets/logos.svg?v=50#lg-og"/></svg>
+      <svg class="logo logo-hz" style="aspect-ratio:570.93/37.24"><use href="../../assets/logos.svg?v=50#lg-hz"/></svg>
     </a>
     <div class="head-right">
       <nav class="main-nav" aria-label="Меню">
@@ -174,8 +176,7 @@
     <span class="kicker">Essilor Stellest · контроль миопии</span>
     <h1 class="h-sec">Очки Stellest для детей в <em>Нови-Саде</em></h1>
     <p class="lead">Линзы Stellest корригируют миопию и одновременно замедляют её прогрессирование — в среднем на 67% по сравнению с обычными однофокальными линзами при ношении 12 часов в день.¹ Optika Ginter работает с линзами Essilor и изготавливает Stellest с постоянной скидкой 10%.</p>
-    <span class="st-badge">Всегда скидка 10%</span>
-    <div class="st-btns"><a href="tel:+381213832131" class="btn dark"><span>Записаться<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Детские оправы</span></a></div>
+    <div class="st-btns only-pc"><a href="tel:+381213832131" class="btn dark"><span>Позвонить нам<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Детские оправы</span></a></div>
   </div>
   <div class="st-frame"><img src="../../img/stellest-hero-1200.webp?v=9" srcset="../../img/stellest-hero-800.webp?v=9 800w, ../../img/stellest-hero-1200.webp?v=9 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="630" alt="Девочка в очках с линзами Essilor Stellest"></div>
 </div></section>
@@ -194,7 +195,7 @@
 <section><div class="wrap">
   <span class="kicker">Как это работает</span><h2 class="h-sec">Две зоны в <em>одной линзе</em></h2>
   <div class="sx-eyes"><div class="sx-eye"><div class="sx-pic"><img src="../../img/stellest-korekcija.webp?v=9" width="1048" height="890" alt="Коррекция: Фокус на сетчатке: чёткое зрение" loading="lazy"><span class="a">Фокус на сетчатке: чёткое зрение</span></div><h3>Коррекция</h3><p>Центральная зона с диоптриями ребёнка фокусирует свет точно на сетчатке. Ребёнок видит так же чётко, как в обычных очках.</p></div><div class="sx-eye"><div class="sx-pic"><img src="../../img/stellest-kontrola.webp?v=9" width="1048" height="890" alt="Контроль: Объём сигнала" loading="lazy"><span class="b">Объём сигнала</span></div><h3>Контроль</h3><p>Вокруг центра 1021 микролинза в 11 кольцах (технология H.A.L.T.). Они создают сигнал перед сетчаткой, который замедляет удлинение глаза, а значит, и рост миопии.</p></div></div>
-  <span class="kicker" style="margin-top:88px">Результаты</span><h2 class="h-sec sx-h2">Что показало <em>исследование</em></h2>
+  <h2 class="h-sec sx-h2">Что показало <em>исследование</em></h2>
   <div class="sx-res"><div><b>67%</b><p>в среднем настолько медленнее растёт миопия, за 2 года.¹</p></div><div><b>9 из 10</b><p>детей: после первого года глаз рос так же или медленнее, чем у детей без миопии.²</p></div><div><b>7 дней</b><p>максимум столько понадобилось детям, чтобы полностью привыкнуть.²</p></div></div>
 </div></section>
 <section class="st-panel"><div class="wrap">
@@ -211,7 +212,7 @@
   <div><span class="st-pl">В Optika Ginter · −10%</span><span class="st-new">18 810 RSD</span><span class="st-pair">за линзу · 37 620 RSD пара линз</span></div></div></div>
   <div class="sx-cols"><h3>Цвета для солнца, категория 3</h3><ul><li><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M8 34C10 10 32 4 54 4c26 0 40 12 40 34 0 28-18 50-44 50C24 88 5 62 8 34Z" fill="#5A4034"/><path d="M20 30C26 16 40 12 54 12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg><span>Коричневый</span></li><li><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M8 34C10 10 32 4 54 4c26 0 40 12 40 34 0 28-18 50-44 50C24 88 5 62 8 34Z" fill="#50535C"/><path d="M20 30C26 16 40 12 54 12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg><span>Серый</span></li><li><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M8 34C10 10 32 4 54 4c26 0 40 12 40 34 0 28-18 50-44 50C24 88 5 62 8 34Z" fill="#4F3E49"/><path d="M20 30C26 16 40 12 54 12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg><span>Серо-фиолетовый</span></li><li><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M8 34C10 10 32 4 54 4c26 0 40 12 40 34 0 28-18 50-44 50C24 88 5 62 8 34Z" fill="#3B2C66"/><path d="M20 30C26 16 40 12 54 12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg><span>Сине-фиолетовый</span></li><li><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M8 34C10 10 32 4 54 4c26 0 40 12 40 34 0 28-18 50-44 50C24 88 5 62 8 34Z" fill="#57365A"/><path d="M20 30C26 16 40 12 54 12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg><span>Фиолетовый</span></li></ul><p class="st-note">Солнцезащитные Stellest делают до −6,00 D, с цилиндром до 4,00 D.</p></div>
   <p class="st-note">Цены указаны за линзы, оправа оплачивается отдельно (детские оправы от 3 900 RSD). Гарантия Essilor Premium включена в цену. Оплата: наличные, карта, чеки, в рассрочку.</p>
-  <span class="kicker" style="margin-top:72px">Гарантия</span><h2 class="h-sec sx-h2">Гарантия <em>Stellest</em></h2>
+  <h2 class="h-sec sx-h2">Гарантия <em>Stellest</em></h2>
   <p class="lead" style="max-width:760px">На линзы Stellest действует гарантия Essilor Premium. Кроме того, действует гарантия Stellest: если за первый год ношения рефракция ребёнка изменится более чем на 0,50 D, линзы один раз бесплатно заменят на новые Stellest — при условии, что ребёнок носил очки не меньше 12 часов в день, прошёл все контрольные осмотры (через 2 недели и каждые 6 месяцев) и предъявлен паспорт Stellest.</p>
 </div></section>
 <section class="st-panel"><div class="wrap sx-two">
@@ -228,8 +229,8 @@
 <div class="acc-item"><button class="acc-btn" aria-expanded="false"><h3 class="acc-title">Сколько часов в день носить очки?</h3><span class="acc-icon"></span></button><div class="acc-panel"><div class="acc-panel-in">Не меньше 12 часов в день, каждый день. Чем дольше, тем лучше эффект.</div></div></div></div>
 </div></section>
 <section class="st-cta"><div class="wrap">
-  <h2 class="h-sec">Запишитесь <em>на приём</em></h2><p>Позвоните нам или приходите в оптику на Trg Republike 25 с рецептом офтальмолога — поможем выбрать оправу и всё точно измерим.</p>
-  <div class="st-btns"><a href="tel:+381213832131" class="btn"><span>Записаться<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Детские оправы</span></a></div>
+  <h2 class="h-sec">Закажите <em>очки Stellest</em></h2><p>Позвоните нам или приходите в оптику на Trg Republike 25 с рецептом офтальмолога — поможем выбрать оправу и всё точно измерим.</p>
+  <div class="st-btns"><a href="tel:+381213832131" class="btn"><span>Позвонить нам<span class="hide-sm"> · 021 383 2131</span></span></a><a href="../okviri/" class="btn"><span>Детские оправы</span></a></div>
 </div></section>
 <div class="st-notes"><div class="wrap"><span class="kicker">Источники</span><p>¹ По сравнению с однофокальными линзами той же силы при ношении детьми не менее 12 часов в день каждый день. Bao J. et al. Spectacle Lenses With Aspherical Lenslets for Myopia Control vs Single-Vision Spectacle Lenses: A Randomized Clinical Trial. JAMA Ophthalmol. 2022;140(5):472–478. doi:10.1001/jamaophthalmol.2022.0401</p><p>² Двухлетнее клиническое исследование: 54 ребёнка с миопией в линзах Stellest и 50 в однофокальных. Результаты основаны на 32 детях, которые носили Stellest не менее 12 часов в день каждый день. Bao J. et al. Br J Ophthalmol. 2021. doi:10.1136/bjophthalmol-2020-318367. Essilor® и Stellest® — товарные знаки Essilor International.</p><p>³ Beijing Eye Study, Ophthalmology 117, 1763–1768; Vongphanit J. et al. Ophthalmology 2002;109:704–711.</p><p>⁴ A less myopic future: what are the prospects? Clin Exp Optom 98(6), 494–496.</p></div></div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Essilor Stellest", "brand": {"@type": "Brand", "name": "Essilor"}, "description": "Линзы Essilor Stellest для детей с миопией в Нови-Саде. Всегда скидка 10%. Замедляют прогрессирование миопии в среднем на 67%.", "image": "https://optikaginter.rs/img/og-stellest.jpg?v=9", "url": "https://optikaginter.rs/ru/stellest/", "offers": [{"@type": "Offer", "name": "Stellest · Crizal® Rock", "price": "17640", "priceCurrency": "RSD", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "url": "https://optikaginter.rs/ru/stellest/", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}, {"@type": "Offer", "name": "Stellest · Xperio® Tinted", "price": "18810", "priceCurrency": "RSD", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "RS", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}, "availability": "https://schema.org/InStock", "url": "https://optikaginter.rs/ru/stellest/", "seller": {"@type": "Optician", "name": "Optika Ginter", "url": "https://optikaginter.rs/"}}]}</script>
@@ -240,7 +241,7 @@
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=49#lg-full"/></svg>
+      <svg class="logo f-logo" style="aspect-ratio:429.19/132.70" role="img" aria-label="Optika Ginter"><use href="../../assets/logos.svg?v=50#lg-full"/></svg>
       <div class="f-col">
         <span class="kicker">Навигация</span>
         <ul>

@@ -16,9 +16,9 @@
 .hide-sm{ display:none; } @media(min-width:560px){ .hide-sm{ display:inline; } }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .main-nav a.active{ color:var(--gold-light); border-color:var(--gold-light); }
-.sub-top{ padding:150px 0 40px; }
-@media(min-width:900px){ .sub-top{ padding:170px 0 48px; } }
-@media(max-width:759px){ .sub-top{ padding:104px 0 26px; } }
+.sub-top{ padding:calc(76px + 64px) 0 var(--sp-sec); }
+@media(max-width:759px){ .sub-top{ padding-top:calc(76px + 28px); } }
+.sub-top:has(+ .cat-grid-sec),.sub-top:has(+ .priv){ padding-bottom:0; }
 .f-legal{ font-size:13px; line-height:1.9; opacity:.7; }
 .f-legal a{ border-bottom:1px solid rgba(210,180,126,.5); }
 </style>

@@ -23,7 +23,7 @@
 /* ===== services price ===== */
 .acc-price{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:500; color:var(--ink-soft); white-space:nowrap; margin-left:12px; }
 @media(max-width:620px){ .acc-btn{ flex-wrap:wrap; row-gap:6px; } .acc-price{ order:3; flex-basis:100%; margin-left:60px; } }
-.pay{ margin-top:30px; color:var(--ink-soft); font-size:14px; }
+.pay{ margin-top:var(--sp-t); color:var(--ink-soft); font-size:14px; }
 
 /* ===== team ===== */
 .team-grid{ display:grid; gap:56px; }
@@ -57,7 +57,7 @@
   .hero-links .hero-cat{ margin:0; min-height:44px; align-items:center; justify-content:center; text-align:center; gap:6px; padding:4px 8px; font-size:11px; line-height:1.3; letter-spacing:.08em; border:1px solid var(--gold-light); }
 }
 .brand-group .link-gold{ margin-top:28px; }
-.btn-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:38px; }
+.btn-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:var(--sp-btn); }
 .btn-row .btn{ margin-top:0; }
 .c-note{ margin-top:16px; font-size:13.5px; color:var(--ink-faint); }
 
@@ -68,13 +68,12 @@
 .rv-g b{ font-family:var(--serif); font-weight:400; font-size:56px; line-height:1; grid-row:1/3; }
 .rv-s{ display:flex; gap:2px; } .rv-s svg{ width:20px; height:20px; fill:var(--gold); }
 .rv-g small{ font-size:14px; color:var(--ink-soft); }
-.rv-grid{ display:grid; gap:0 40px; margin-top:36px; border-top:1px solid var(--gold); }
-.rv figure{ margin:0; padding:26px 0; border-bottom:1px solid var(--line); }
+.rv-grid{ display:grid; gap:0 40px; margin-top:var(--sp-h); border-top:1px solid var(--gold); }
+.rv figure{ margin:0; padding:var(--sp-row) 0; border-bottom:1px solid var(--line); }
 .rv blockquote{ margin:0; font-family:var(--serif); font-size:23px; line-height:1.35; color:var(--ink); }
 .rv figcaption{ margin-top:12px; font-size:14px; color:var(--ink-soft); }
-.rv .link-gold{ margin-top:30px; }
 @media(min-width:900px){ .rv-grid{ grid-template-columns:repeat(3,1fr); } }
-@media(max-width:899px){ .rv figure{ padding:18px 0; } .rv blockquote{ font-size:20px; } .rv-g b{ font-size:46px; } }
+@media(max-width:899px){ .rv blockquote{ font-size:20px; } .rv-g b{ font-size:46px; } }
 .f-legal{ font-size:13px; line-height:1.9; opacity:.7; }
 @media(max-width:759px){
   .team-grid{ gap:22px; }
@@ -82,8 +81,6 @@
   .member > *{ grid-column:2; }
   .member > .ph{ grid-column:1; grid-row:1/span 6; margin:0; align-self:start; }
   .member h3{ font-size:23px; } .member .owner-role{ margin-top:4px; } .member p{ margin-top:8px; font-size:14.5px; line-height:1.5; }
-  .btn-row{ margin-top:24px; }
-  .pay{ margin-top:18px; }
 }
 
 /* ===== slajder akcija (hero, desno) ===== */
@@ -295,9 +292,9 @@
 .sv-s{ font-size:13.5px; color:var(--ink-faint); }
 .sv-p{ margin-top:auto; padding-top:6px; font-size:14px; font-weight:600; color:var(--gold-deep); }
 .sv-a{ position:absolute; top:20px; right:20px; color:var(--gold-deep); font-size:18px; }
-.br-strip{ margin-top:44px; display:flex; flex-direction:column; gap:12px; }
+.br-strip{ margin-top:var(--sp-sub); display:flex; flex-direction:column; gap:12px; }
 .br-lbl{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); }
-.br-h{ font-family:var(--serif); font-weight:400; font-size:clamp(28px,3vw,38px); line-height:1.15; color:var(--ink); margin:0 0 6px; }
+.br-h{ font-family:var(--serif); font-weight:400; font-size:clamp(28px,3vw,38px); line-height:1.15; color:var(--ink); margin:0 0 calc(var(--sp-h) - 12px); }
 .br-h em{ font-style:normal; color:var(--gold-deep); }
 .br-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .br-grid .brand-tile{ min-width:0; min-height:84px; padding:8px 6px; font-size:clamp(16px,4.8vw,20px); line-height:1.15; }
@@ -305,9 +302,9 @@
 .br-grid .bl-ralph-lauren img{ width:86px; } .br-grid .bl-armani-exchange img{ width:52px; }
 @media(min-width:700px){ .br-grid .brand-tile{ min-height:120px; font-size:24px; } .br-grid .brand-tile img{ width:112px; } .br-grid .bl-ralph-lauren img{ width:136px; } .br-grid .bl-armani-exchange img{ width:78px; } }
 @media(min-width:1100px){ .br-grid{ grid-template-columns:repeat(9,minmax(0,1fr)); } .br-grid .brand-tile{ min-height:104px; font-size:18px; } .br-grid .brand-tile img{ width:84px; } .br-grid .bl-ralph-lauren img{ width:100px; } .br-grid .bl-armani-exchange img{ width:58px; } }
-.br-row{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; scrollbar-width:thin; }
+.br-row{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:-6px; scrollbar-width:thin; }
 .br-row .brand-tile{ flex:0 0 auto; min-width:120px; min-height:56px; font-size:17px; padding:8px 16px; }
-.about-why{ list-style:none; padding:0; margin:24px 0 0; display:grid; gap:12px; }
+.about-why{ list-style:none; padding:0; margin:var(--sp-h) 0 0; display:grid; gap:12px; }
 .about-why li{ color:var(--ink-soft); font-size:15.5px; line-height:1.5; padding-left:18px; position:relative; }
 .about-why li::before{ content:''; position:absolute; left:0; top:.7em; width:6px; height:6px; background:var(--gold); }
 .about-why b{ color:var(--ink); font-weight:600; }
@@ -322,8 +319,8 @@
 }
 @media(max-width:359px){ .sv-p{ max-width:92px; } }
 @media(max-width:759px){
-  .br-strip{ margin-top:24px; } .br-row{ margin-right:-24px; padding-right:24px; } .br-row .brand-tile{ min-width:0; min-height:46px; }
-  .about-why{ margin-top:16px; gap:8px; }
+  .br-row{ margin-right:-24px; padding-right:24px; } .br-row .brand-tile{ min-width:0; min-height:46px; }
+  .about-why{ gap:8px; }
   .contacts-grid{ grid-template-columns:minmax(0,1fr); }
   .btn-row{ gap:8px; flex-wrap:nowrap; } .btn-row .btn{ flex:1 1 auto; padding:14px 10px; font-size:11px; letter-spacing:.1em; text-align:center; display:inline-flex; align-items:center; justify-content:center; }
   .member .ph-corners{ display:none; }
@@ -446,7 +443,7 @@
   <div class="wrap contacts-grid">
     <div class="reveal">
       <span class="kicker">{{c_kicker}}</span>
-      <h2 class="h-sec" style="margin-bottom:44px">{{c_h}}</h2>
+      <h2 class="h-sec" style="margin-bottom:var(--sp-h)">{{c_h}}</h2>
       <div class="c-row"><span class="kicker">{{c_addr}}</span><div class="c-val">{{ADDRESS}}</div><div class="c-sub">{{CITY}} · {{c_entry}}</div></div>
       <div class="c-row"><span class="kicker">{{c_phone}}</span><div class="c-val"><a href="tel:{{PHONE_TEL}}">{{PHONE_DISPLAY}}</a></div></div>
       <div class="c-row"><span class="kicker">{{c_hours}}</span><div class="c-val">{{hours_wd}}</div><div class="c-sub">{{hours_we}}</div></div>

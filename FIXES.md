@@ -1,5 +1,11 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-29 (2) — jedan sistem razmaka, tekst se ne označava na dodir, Stellest na telefonu (Ana)
+- Razmaci: promenljive `--sp-sec/--sp-sub/--sp-h/--sp-t/--sp-btn/--sp-row` u `:root` (base.css), telefon i računar. Nove blokove praviti SAMO sa njima, bez brojeva u px. Susedne sekcije iste boje ne udvostručuju razmak. Stranice modela na telefonu ostaju zbijene
+- Telefon/tablet: `user-select:none` (dodir više ne označava reč i ne otvara Google traku); polja, telefon i e-mail se kopiraju
+- /stellest/: bez pločice «Uvek 10% popusta»; na telefonu bez dugmadi pre informacija (`.only-pc`); «Zakažite termin» → «Pozovite nas», dole «Poručite Stellest naočare»; razmak pre «Garancija»
+- `</style>` usred base.css gasio je `.callbar{display:none}`: na računaru se ispod podnožja videla traka «Pozovite». ASSET_V → 50
+
 ## 2026-12-28 (2) — utisci niže na početnoj, novi video na strani progresivnih (Ana odobrila)
 - Početna: blok sa Google utiscima je posle tima, pre pitanja
 - /progresivne-naocare/: novi Varilux video (`varilux-video-2.mp4`, bez zvuka, natpisi na engleskom) umesto starog, premešten iz koraka gore, u blok «kada su potrebne progresivne»; tekst pored: `video_h`/`video_p` u varilux_content.py

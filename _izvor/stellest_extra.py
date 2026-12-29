@@ -41,26 +41,26 @@ LC = ["#5A4034","#50535C","#4F3E49","#3B2C66","#57365A"]
 def colors(x):
     return "".join(f'<li><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M8 34C10 10 32 4 54 4c26 0 40 12 40 34 0 28-18 50-44 50C24 88 5 62 8 34Z" fill="{c}"/><path d="M20 30C26 16 40 12 54 12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/></svg><span>{n}</span></li>' for c, n in zip(LC, x["cols"]))
 CSS = """<style>
-.sx-h2{ font-size:clamp(30px,4vw,48px)!important; margin-top:72px; }
-@media(max-width:599px){ .sx-h2{ margin-top:44px; } }
+.sx-h2{ font-size:clamp(28px,4vw,48px)!important; margin-top:var(--sp-sub); }
 .sx-chart{ background:var(--white); padding:26px 26px 20px; border:1px solid var(--line); }
 .sx-chart h3{ font-size:24px; margin-bottom:14px; } .sx-chart svg{ width:100%; height:auto; display:block; }
 .sx-chart text{ font-family:Cabin,Commissioner,sans-serif; font-size:14px; fill:#6d6656; } .sx-chart text.v{ font-size:24px; font-family:var(--serif); } .sx-chart text.s{ font-size:15px; font-weight:600; }
 @media(max-width:599px){ .sx-chart{ padding:20px 16px 16px; } .sx-chart text{ font-size:21px; } .sx-chart text.s{ font-size:22px; } .sx-chart text.v{ font-size:32px; } }
 .sx-chart text[fill="#C9431F"]{ fill:#C9431F; } .sx-chart text[fill="#93713D"]{ fill:#93713D; }
 .sx-chart p{ font-size:13.5px; color:var(--ink-soft); margin-top:12px; }
-.sx-how{ display:grid; gap:44px; align-items:center; margin-top:44px; } @media(min-width:960px){ .sx-how{ grid-template-columns:1.1fr .9fr; gap:84px; } }
+.sx-how{ display:grid; gap:44px; align-items:center; margin-top:var(--sp-h); } @media(min-width:960px){ .sx-how{ grid-template-columns:1.1fr .9fr; gap:84px; } }
 .sx-how .st-list{ margin-top:0; }
 .sx-how .st-list li b,.sx-two .st-list li b{ font-size:22px; }
-.sx-eyes{ display:grid; gap:24px; margin-top:44px; } @media(min-width:760px){ .sx-eyes{ grid-template-columns:1fr 1fr; gap:32px; } }
+.sx-eyes{ display:grid; gap:24px; margin-top:var(--sp-h); } @media(min-width:760px){ .sx-eyes{ grid-template-columns:1fr 1fr; gap:32px; } }
 .sx-eye{ background:#fff; border:1px solid var(--line); padding:28px; } .sx-eye h3{ font-size:28px; margin:18px 0 8px; } .sx-eye p{ color:var(--ink-soft); font-size:16px; }
 .sx-pic{ position:relative; } .sx-pic img{ width:100%; height:auto; display:block; } .sx-pic span{ position:absolute; right:26.5%; width:34%; text-align:right; font-weight:600; font-size:clamp(11.5px,1.15vw,15px); line-height:1.25; color:var(--ink); } .sx-pic .a{ top:12%; } .sx-pic .b{ top:13.5%; }
-.sx-res{ display:grid; margin-top:40px; border-top:1px solid var(--gold); } .sx-res div{ padding:26px 0; border-bottom:1px solid var(--line); }
+.sx-res{ display:grid; margin-top:var(--sp-h); border-top:1px solid var(--gold); } .sx-res div{ padding:var(--sp-row) 0; border-bottom:1px solid var(--line); }
 @media(min-width:760px){ .sx-res{ grid-template-columns:repeat(3,1fr); } .sx-res div{ padding:34px 36px 10px 0; border-bottom:none; } .sx-res div+div{ padding-left:36px; border-left:1px solid var(--line); } }
 .sx-res b{ display:block; font-family:var(--serif); font-weight:400; font-size:clamp(48px,6vw,76px); line-height:1.05; color:var(--gold-deep); } .sx-res p{ color:var(--ink-soft); font-size:16px; margin-top:10px; }
-.sx-two{ display:grid; gap:40px; align-items:center; } @media(min-width:960px){ .sx-two{ grid-template-columns:.8fr 1.2fr; gap:90px; } }
-.sx-two .st-list{ margin-top:28px; }
-.sx-cols{ margin-top:34px; } .sx-cols h3{ font-size:24px; } .sx-cols ul{ list-style:none; display:flex; flex-wrap:wrap; gap:20px 34px; margin:20px 0 0; padding:0; } .sx-cols li{ width:92px; text-align:center; font-size:13.5px; color:var(--ink-soft); } .sx-cols svg{ width:76px; display:block; margin:0 auto 8px; }
+.sx-two{ display:grid; gap:var(--sp-h); align-items:center; } @media(min-width:960px){ .sx-two{ grid-template-columns:.8fr 1.2fr; gap:90px; } }
+.sx-two .st-list{ margin-top:var(--sp-h); }
+.sx-cols{ margin-top:var(--sp-h); } .sx-cols h3{ font-size:24px; } .sx-cols ul{ list-style:none; display:flex; flex-wrap:wrap; gap:20px 34px; margin:var(--sp-t) 0 0; padding:0; } .sx-cols li{ width:92px; text-align:center; font-size:13.5px; color:var(--ink-soft); } .sx-cols svg{ width:76px; display:block; margin:0 auto 8px; }
+@media(max-width:759px){ .sx-eye{ padding:20px; } }
 @media(max-width:599px){ .sx-cols ul{ gap:16px 10px; } .sx-cols li{ width:30%; } }
 </style>"""
 

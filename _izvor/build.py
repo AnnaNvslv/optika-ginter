@@ -15,7 +15,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "49"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "50"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -283,19 +283,19 @@ ST_CSS = """<style>
 .lz-0{ background:linear-gradient(180deg,#F8F5EF,#F3ECDF); }
 .lz-1{ background:linear-gradient(180deg,#F0E6D2,#EADCC2); }
 .lz-2{ background:linear-gradient(180deg,#E6D4B2,#DCC59C); }
-.lp{ margin-top:32px; border-top:1px solid var(--gold); max-width:820px; }
+.lp{ margin-top:var(--sp-h); border-top:1px solid var(--gold); max-width:820px; }
 .lp-r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); }
 .lp-r span{ color:var(--ink-soft); font-size:15.5px; }
 .lp-r b{ font-family:var(--serif); font-weight:400; font-size:21px; color:var(--ink); text-align:right; }
 .link-in{ color:var(--gold-deep); border-bottom:1px solid var(--gold); }
 .lp-note{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:820px; }
 @media(max-width:599px){ .lp-r{ flex-direction:column; gap:2px; padding:12px 0; } .lp-r b{ text-align:left; font-size:19px; } }
-.st-top{ padding-bottom:72px; }
-.st-hero{ display:grid; gap:48px; align-items:center; }
+.st-hero{ display:grid; gap:var(--sp-h); align-items:center; }
 @media(min-width:960px){ .st-hero{ grid-template-columns:1fr 1fr; gap:80px; } }
 .st-hero .lead{ max-width:560px; }
-.st-badge{ display:inline-block; margin-top:28px; padding:9px 18px; border:1px solid var(--gold); color:var(--gold-deep); font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:500; }
-.st-btns{ display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+.st-badge{ display:inline-block; margin-top:var(--sp-btn); padding:9px 18px; border:1px solid var(--gold); color:var(--gold-deep); font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:500; }
+.st-btns{ display:flex; flex-wrap:wrap; gap:14px; margin-top:var(--sp-btn); }
+@media(max-width:959px){ .st-btns.only-pc{ display:none; } }
 .st-btns .btn.dark{ background:var(--black); color:var(--gold-light); border-color:var(--black); }
 .st-btns .btn.dark::before{ background:var(--gold-light); }
 .st-btns .btn.dark:hover{ color:var(--black); }
@@ -303,17 +303,17 @@ ST_CSS = """<style>
 .st-frame::before{ content:''; position:absolute; inset:18px -18px -18px 18px; border:1px solid var(--gold); z-index:0; }
 .st-frame img,.st-frame video{ position:relative; z-index:1; display:block; width:100%; height:auto; }
 .st-text{ max-width:760px; }
-.st-text p{ color:var(--ink-soft); font-size:17px; margin-top:22px; }
+.st-text p{ color:var(--ink-soft); font-size:17px; margin-top:var(--sp-t); }
 .st-panel{ background:var(--panel); }
-.st-stat{ display:grid; gap:56px; align-items:center; }
+.st-stat{ display:grid; gap:var(--sp-h); align-items:center; }
 @media(min-width:960px){ .st-stat{ grid-template-columns:.9fr 1.1fr; gap:90px; } }
 .st-num{ font-family:var(--serif); font-size:clamp(84px,12vw,150px); line-height:1; color:var(--gold-deep); }
 .st-num-t{ color:var(--ink-soft); font-size:17px; max-width:460px; margin-top:14px; }
-.st-list{ list-style:none; margin-top:34px; border-top:1px solid var(--gold); }
-.st-list li{ position:relative; padding:20px 0; border-bottom:1px solid var(--line); color:var(--ink-soft); }
+.st-list{ list-style:none; margin-top:var(--sp-h); border-top:1px solid var(--gold); }
+.st-list li{ position:relative; padding:var(--sp-row) 0; border-bottom:1px solid var(--line); color:var(--ink-soft); }
 .st-list li b{ display:block; font-family:var(--serif); font-weight:400; font-size:24px; color:var(--ink); margin-bottom:4px; }
-.st-price{ margin-top:40px; border-top:1px solid var(--gold); }
-.st-prow{ display:grid; gap:14px 40px; padding:30px 0; border-bottom:1px solid var(--line); }
+.st-price{ margin-top:var(--sp-h); border-top:1px solid var(--gold); }
+.st-prow{ display:grid; gap:14px 40px; padding:var(--sp-row) 0; border-bottom:1px solid var(--line); }
 @media(min-width:900px){ .st-prow{ grid-template-columns:1.3fr 1fr 1fr; align-items:baseline; } }
 .st-prow h3{ font-size:28px; }
 .st-prow p{ color:var(--ink-faint); font-size:14px; margin-top:6px; }
@@ -321,27 +321,29 @@ ST_CSS = """<style>
 .st-old{ font-family:var(--serif); font-size:24px; color:var(--ink-faint); text-decoration:line-through; text-decoration-thickness:1px; }
 .st-new{ font-family:var(--serif); font-size:34px; color:var(--gold-deep); line-height:1.1; }
 .st-pair{ display:block; color:var(--ink-soft); font-size:14px; margin-top:4px; }
-.st-note{ color:var(--ink-faint); font-size:14px; margin-top:24px; max-width:760px; }
-.st-tips{ display:grid; gap:0; margin-top:40px; border-top:1px solid var(--gold); }
+.st-note{ color:var(--ink-faint); font-size:14px; margin-top:var(--sp-t); max-width:760px; }
+.st-h2{ margin-top:var(--sp-sub); }
+.st-tips{ display:grid; gap:0; margin-top:var(--sp-h); border-top:1px solid var(--gold); }
 @media(min-width:760px){ .st-tips{ grid-template-columns:repeat(2,1fr); } }
 @media(min-width:1100px){ .st-tips{ grid-template-columns:repeat(4,1fr); } }
-.st-tip{ padding:30px 28px 34px 0; border-bottom:1px solid var(--line); }
+.st-tip{ padding:var(--sp-row) 28px var(--sp-row) 0; border-bottom:1px solid var(--line); }
 .st-tip .why-mark{ width:40px; height:1px; background:var(--gold); margin-bottom:22px; }
 .st-tip h3{ font-size:24px; margin-bottom:10px; }
 .st-tip p{ color:var(--ink-soft); font-size:15px; }
-.st-video{ max-width:980px; margin:44px auto 0; }
-.st-faq .accordion{ margin-top:40px; }
+.st-video{ max-width:980px; margin:var(--sp-h) auto 18px; }
+.st-faq .accordion{ margin-top:var(--sp-h); }
 .st-faq .acc-title{ font-size:clamp(20px,2.4vw,28px); }
 .st-cta{ background:var(--black); color:var(--white); text-align:center; }
 .st-cta .h-sec em{ color:var(--gold-light); }
-.st-cta p{ color:rgba(255,255,255,.75); max-width:620px; margin:24px auto 0; }
+.st-cta p{ color:rgba(255,255,255,.75); max-width:620px; margin:var(--sp-t) auto 0; }
 .st-cta .st-btns{ justify-content:center; }
 .st-cta .btn{ color:var(--gold-light); }
 .st-cta .btn::before{ background:var(--gold-light); }
 .st-cta .btn:hover{ color:var(--black); }
-.st-notes{ padding:48px 0 72px; }
+.st-notes{ padding:var(--sp-sec) 0; }
 .st-notes p{ font-size:12px; color:var(--ink-faint); max-width:900px; margin-top:8px; line-height:1.6; }
 .why .why-mark.dash{ width:40px; height:1px; background:var(--gold-light); }
+@media(max-width:759px){ .st-frame{ margin:0 18px 18px 0; } .st-video.st-frame{ margin-top:var(--sp-h); } .why-item{ padding:var(--sp-row) 0; } }
 </style>"""
 
 ST_JS = """<script>
@@ -377,7 +379,7 @@ def stellest_schema(lang, t, pr):
 def stellest_page(lang, d, v, root):
     t = ST[lang]; x = STX[lang]; t = dict(t, faq=x["faq_add"] + t["faq"]); pr = st_prices(lang); img = root + "img/"
     tel = f"tel:{PHONE_TEL}"
-    btns = (f'<div class="st-btns"><a href="{tel}" class="btn dark"><span>{t["btn_call"]}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a>'
+    btns = (f'<div class="st-btns only-pc"><a href="{tel}" class="btn dark"><span>{t["btn_call"]}<span class="hide-sm"> · {PHONE_DISPLAY}</span></span></a>'
             f'<a href="../okviri/" class="btn"><span>{t["btn_frames"]}</span></a></div>')
     li = lambda items: "".join(f"<li><b>{a}</b>{b}</li>" if isinstance(items[0], tuple) else f"<li>{a}</li>"
                                for a, b in (items if isinstance(items[0], tuple) else [(x, "") for x in items]))
@@ -393,7 +395,6 @@ def stellest_page(lang, d, v, root):
     <span class="kicker">{t['kicker']}</span>
     <h1 class="h-sec">{t['h1']}</h1>
     <p class="lead">{t['lead']}</p>
-    <span class="st-badge">{t['badge']}</span>
     {btns}
   </div>
   <div class="st-frame"><img src="{img}stellest-hero-1200.webp" srcset="{img}stellest-hero-800.webp 800w, {img}stellest-hero-1200.webp 1200w" sizes="(min-width:960px) 50vw, 100vw" width="1200" height="630" alt="{t['img_alt']}"></div>
@@ -408,7 +409,7 @@ def stellest_page(lang, d, v, root):
 <section><div class="wrap">
   <span class="kicker">{t['how_kicker']}</span><h2 class="h-sec">{t['how_h']}</h2>
   <div class="sx-eyes">{''.join(f'<div class="sx-eye"><div class="sx-pic"><img src="{img}{f}" width="1048" height="890" alt="{h}: {lb}" loading="lazy"><span class="{c}">{lb}</span></div><h3>{h}</h3><p>{p}</p></div>' for f, c, h, lb, p in x['eyes'])}</div>
-  <span class="kicker" style="margin-top:88px">{x['res_k']}</span><h2 class="h-sec sx-h2">{x['res_h']}</h2>
+  <h2 class="h-sec sx-h2">{x['res_h']}</h2>
   <div class="sx-res">{''.join(f'<div><b>{n}</b><p>{p}</p></div>' for n, p in x['res'])}</div>
 </div></section>
 <section class="st-panel"><div class="wrap">
@@ -421,7 +422,7 @@ def stellest_page(lang, d, v, root):
   <div class="st-price">{rows}</div>
   <div class="sx-cols"><h3>{x['col_h']}</h3><ul>{sx_colors(x)}</ul><p class="st-note">{x['col_note']}</p></div>
   <p class="st-note">{t['price_note']}</p>
-  <span class="kicker" style="margin-top:72px">{t['guar_kicker']}</span><h2 class="h-sec sx-h2">{t['guar_h']}</h2>
+  <h2 class="h-sec sx-h2">{t['guar_h']}</h2>
   <p class="lead" style="max-width:760px">{t['guar_p']}</p>
 </div></section>
 <section class="st-panel"><div class="wrap sx-two">
@@ -523,9 +524,9 @@ def vx_page(lang, d, v, root):
 <div class="st-notes"><div class="wrap"><span class="kicker">{t['notes_h']}</span>{''.join(f'<p>{n}</p>' for n in t['notes'])}</div></div>
 {vx_schema(lang, t, pr)}"""
     css = ST_CSS.replace("</style>", """.vx-tag{ color:var(--gold-deep); }
-.vx-vid{ margin-top:clamp(40px,6vw,72px); display:grid; gap:34px; align-items:center; }
+.vx-vid{ margin-top:var(--sp-sub); display:grid; gap:calc(var(--sp-h) + 18px); align-items:center; }
 .vx-vid h3{ font-size:clamp(26px,2.6vw,38px); line-height:1.15; }
-.vx-vid p{ margin-top:16px; color:var(--ink-soft); font-size:17px; }
+.vx-vid p{ margin-top:var(--sp-t); color:var(--ink-soft); font-size:17px; }
 @media(min-width:960px){ .vx-vid{ grid-template-columns:1.5fr 1fr; gap:72px; } }
 .vx-txt{ color:var(--ink-soft) !important; font-size:15px !important; margin-top:0 !important; }
 .vx-rec h3{ color:var(--ink); }
@@ -538,7 +539,7 @@ def vx_page(lang, d, v, root):
 
 KS_CSS = """<style>
 .ks-draft{ background:var(--black); color:var(--gold-light); text-align:center; font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:10px 16px; margin-top:72px; }
-.ks-grid{ display:grid; gap:0; margin-top:40px; border-top:1px solid var(--gold); }
+.ks-grid{ display:grid; gap:0; margin-top:var(--sp-h); border-top:1px solid var(--gold); }
 @media(min-width:700px){ .ks-grid{ grid-template-columns:repeat(2,1fr); column-gap:40px; } }
 @media(min-width:1100px){ .ks-grid{ grid-template-columns:repeat(3,1fr); } }
 .ks-card{ display:flex; flex-direction:column; padding:28px 0 30px; border-bottom:1px solid var(--line); }
@@ -573,11 +574,11 @@ KS_CSS = """<style>
 @media(max-width:599px){ .ks-form{ padding:20px 16px; } .ks-form .rrow{ grid-template-columns:1fr; gap:0; } }
 .ks-toric{ border-left:2px solid var(--gold); padding:10px 14px; background:var(--white); font-size:14px; color:var(--ink); margin:6px 0 18px; }
 .ks-terms{ border-top:1px solid var(--gold); }
-.ks-term{ padding:22px 0; border-bottom:1px solid var(--line); }
+.ks-term{ padding:var(--sp-row) 0; border-bottom:1px solid var(--line); }
 .ks-term .why-mark{ display:block; width:40px; height:1px; background:var(--gold); margin-bottom:16px; }
 .ks-term h3{ font-size:24px; margin-bottom:6px; }
 .ks-term p{ color:var(--ink-soft); font-size:15px; }
-.ks-steps{ list-style:none; margin:48px 0 0; padding:0; display:grid; gap:0; position:relative; }
+.ks-steps{ list-style:none; margin:var(--sp-h) 0 0; padding:0; display:grid; gap:0; position:relative; }
 .ks-step{ position:relative; padding:0 0 34px 40px; }
 .ks-step::before{ content:''; position:absolute; left:6px; top:14px; bottom:-14px; width:1px; background:var(--gold); }
 .ks-step:last-child::before{ display:none; }
@@ -591,19 +592,19 @@ KS_CSS = """<style>
   .ks-steps:not(.ks-steps-v) .ks-step::before{ left:14px; right:-36px; top:6px; bottom:auto; width:auto; height:1px; }
   .ks-steps:not(.ks-steps-v) .ks-dot{ top:0; }
 }
-.ks-pay-k{ margin:56px 0 18px; }
+.ks-pay-k{ margin:var(--sp-sub) 0 var(--sp-t); }
 .ks-pays{ display:grid; gap:16px; }
 @media(min-width:760px){ .ks-pays{ grid-template-columns:1fr 1fr; } .ks-steps-v ~ .ks-pays{ grid-template-columns:1fr; } }
 .ks-pay{ background:var(--bg); border:1px solid var(--line); padding:26px 28px; }
 .ks-pay.is-alt{ border-color:var(--gold); }
 .ks-pay h3{ font-size:24px; margin-bottom:8px; }
 .ks-pay p{ color:var(--ink-soft); font-size:15px; }
-.ks-pay-note{ color:var(--ink-faint); font-size:14px; margin-top:18px; max-width:760px; }
+.ks-pay-note{ color:var(--ink-faint); font-size:14px; margin-top:var(--sp-t); max-width:760px; }
 @media(min-width:1100px){ .st-tips.vx-3{ grid-template-columns:repeat(3,1fr); } }
 .ks-soon{ background:var(--black); color:var(--white); }
 .ks-soon .kicker{ color:var(--gold-light); }
 .ks-soon .h-sec em{ color:var(--gold-light); }
-.ks-soon p{ color:rgba(255,255,255,.75); max-width:640px; margin-top:22px; font-size:17px; }
+.ks-soon p{ color:rgba(255,255,255,.75); max-width:640px; margin-top:var(--sp-t); font-size:17px; }
 .ks-soon .btn{ color:var(--gold-light); border-color:var(--gold-light); }
 .ks-soon .btn::before{ background:var(--gold-light); }
 .ks-soon .btn:hover{ color:var(--black); }
@@ -702,7 +703,7 @@ def ks_page(lang, d, v, root, preview=False):
 <section class="st-panel" id="porudzbina"><div class="wrap ks-order">
   <div>
     <span class="kicker">{t['form_kicker']}</span><h2 class="h-sec">{t['form_h']}</h2>
-    <div id="ksBox" style="margin-top:36px"><form id="ksForm" class="rform ks-form" novalidate>
+    <div id="ksBox" style="margin-top:var(--sp-h)"><form id="ksForm" class="rform ks-form" novalidate>
       <div class="rfield"><label class="f" for="ksLens">{t['f_lens']}</label><select id="ksLens" name="lens">{lens_opts}</select></div>
       <p class="ks-hint">{t['hint']}</p>
       <p class="ks-toric" id="ksToric" hidden>{t['toric_note']}</p>
@@ -832,7 +833,7 @@ def kids_frames_section(lang):
     cards = "".join(fcard(f, lang, f'../okviri/{f["bslug"]}/{f["slug"]}/') for f in pick)
     return f"""<section><div class="wrap">
   <span class="kicker">{k}</span><h2 class="h-sec">{h}</h2>
-  <div class="cat-grid" style="margin-top:40px">{cards}</div>
+  <div class="cat-grid" style="margin-top:var(--sp-h)">{cards}</div>
   <p class="fp-all"><a class="link-gold" href="../okviri/?pol=deciji">{more.format(n=len(kids))}</a></p>
 </div></section>"""
 
@@ -885,9 +886,9 @@ def info_page(lang, slug, d, v, root):
 {kids_frames_section(lang) if slug == "decije-naocare" else ""}
 <section class="st-panel" id="recept"><div class="wrap">
   <span class="kicker">{t['price_kicker']}</span><h2 class="h-sec">{t['price_h']}</h2>
-  {price_short(lang, slug) if slug in ("decije-naocare", "izrada-naocara") else f'<div class="why-grid" style="margin-top:48px">{prices}</div>'}
+  {price_short(lang, slug) if slug in ("decije-naocare", "izrada-naocara") else f'<div class="why-grid" style="margin-top:var(--sp-h)">{prices}</div>'}
   {f'<p class="ks-pay-note">{t["price_note"]}</p>' if t['price_note'] else ''}
-  <p style="margin-top:20px"><a class="link-gold" href="{link}">{t['link_txt']}</a></p>
+  <p class="fp-all"><a class="link-gold" href="{link}">{t['link_txt']}</a></p>
 </div></section>
 <section class="st-faq"><div class="wrap" style="max-width:1000px">
   <span class="kicker">{t['faq_kicker']}</span><h2 class="h-sec">{t['faq_h']}</h2>
@@ -1026,8 +1027,8 @@ def ast_block(lang):
     rows = "".join(f'<div class="why-item"><span class="why-mark dash"></span><h3>{a}</h3><p>{b}</p></div>' for a, b in P["ast_rows"])
     return f"""<section id="astigmatizam"><div class="wrap">
   <span class="kicker">{P['ast_k']}</span><h2 class="h-sec">{P['ast_h']}</h2>
-  <p class="lead" style="max-width:760px;margin-top:22px">{P['ast_p']}</p>
-  <div class="why-grid" style="margin-top:40px">{rows}</div>
+  <p class="lead" style="max-width:760px">{P['ast_p']}</p>
+  <div class="why-grid" style="margin-top:var(--sp-h)">{rows}</div>
   <p style="margin-top:30px"><a class="btn dark" href="#recept"><span>{P['ast_cta']}</span></a></p>
 </div></section>"""
 
@@ -1048,7 +1049,7 @@ def rx_form(lang, who=""):
     return f"""<section class="st-panel rx-sec" id="recept"><div class="wrap ks-order">
   <div>
     <span class="kicker">{P['rx_form_k']}</span><h2 class="h-sec">{P['rx_form_h']}</h2>
-    <div id="rxBox" style="margin-top:28px"><form id="rxForm" class="rform ks-form" novalidate>
+    <div id="rxBox" style="margin-top:var(--sp-h)"><form id="rxForm" class="rform ks-form" novalidate>
       <div class="rrow">
         <div class="rfield"><label class="f" for="rxWho">{P['rx_who']}</label><select id="rxWho" name="who">{opt(P['rx_who_o'], who)}</select></div>
         <div class="rfield"><label class="f" for="rxType">{P['rx_type']}</label><select id="rxType" name="glasses">{opt(P['rx_type_o'], 'ne_znam')}</select></div>
@@ -1094,15 +1095,11 @@ RX_CSS = """<style>
 .rx-ok h3{ font-size:30px; }
 .rx-ok p{ margin-top:10px; color:var(--ink-soft); }
 .rx-ok .btn{ margin-top:22px; }
-.rx-help{ margin-top:24px; border-top:1px solid var(--gold); }
+.rx-help{ margin-top:var(--sp-h); border-top:1px solid var(--gold); }
 .rx-help-i{ padding:14px 0; border-bottom:1px solid var(--line); }
 .rx-help-i h3{ font-size:21px; margin-bottom:4px; }
 .rx-help-i p{ color:var(--ink-soft); font-size:14.5px; }
-.rx-sec{ padding:64px 0; }
 #recept, #cene{ scroll-margin-top:76px; }
-.rx-page .sub-top{ padding-bottom:24px; }
-.rx-page + .rx-sec, .rx-tight{ padding:56px 0; }
-@media(min-width:900px){ .rx-sec{ padding:80px 0; } }
 </style>"""
 
 def rx_script(lang, root, page):
