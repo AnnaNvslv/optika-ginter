@@ -1,5 +1,9 @@
 # FIXES.md — Optika Ginter (sajt)
 
+## 2026-12-29 (5) — filter na stranicama brendova (Ana)
+- `/okviri/<brend>/`: iznad okvira dugmad Svi / Ženski / Muški / Dečiji sa brojem modela; «Akcija» samo ako je na akciji deo modela. Uniseks se vidi i u ženskim i u muškim, kao u katalogu
+- Pravi se sam iz CRM-a (`brand_filter()`, `BF_JS` u build.py); prikazuje se od 6 modela i kad postoje bar dve grupe. Izbor ostaje u adresi (`?pol=`, `?akcija=1`), pri povratku sa modela i pri promeni jezika. ASSET_V → 52
+
 ## 2026-12-29 (4) — baner Arnette: tri okvira, crni krug sa popustom (Ana odobrila)
 - Tri isečena okvira (0722, 0729, 0727): računar ispod teksta (`.ft-fr3`), telefon levo od lica (`.ft-m3`). Spisak: `frames` u `SALE_BANNERS`, slike `img/baner/<šifra>-ar-480/-880.webp`
 - Krug sa procentom: crn sa zlatnim ciframa, bez nagiba, u gornjem levom uglu fotografije (ne uz lice). Isto i krug −10% na baneru Stellest. Koralnu #C9431F na banerima više ne koristiti. ASSET_V → 51

@@ -15,7 +15,7 @@ DOMAIN = "https://optikaginter.rs"
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(BASE)  # корень репозитория
 IMG_V = "9"  # менять при замене фото, чтобы браузер не брал старые
-ASSET_V = "51"  # менять при изменении base.css или логотипов (папка assets/)
+ASSET_V = "52"  # менять при изменении base.css или логотипов (папка assets/)
 LANGS = ["sr", "hu", "en", "ru"]
 PATH = {"sr": "/", "hu": "/hu/", "en": "/en/", "ru": "/ru/"}
 ROOT = {"sr": "", "hu": "../", "en": "../", "ru": "../"}
@@ -1389,14 +1389,15 @@ def price_html(f, lang):
         return f'<s>{money(f["price"], lang)}</s>{money(f["sale_price"], lang)}<span class="pct">−{pct}%</span>'
     return money(f["price"], lang)
 
-def fcard(f, lang, href):
+def fcard(f, lang, href, data=False):
     ph = f["photos"][0] if f["photos"] else ""
     alt = H.escape(f"{f['bname']} {f['model']}")
     img = f'<img {thumb_attrs(f)} alt="{alt}" loading="lazy" width="400" height="300">' if ph else ""
     if f.get("is_sold"): img += f'<span class="flabels-b"><span class="flabel flabel-sold">{H.escape(CAT[lang]["l_sold"])}</span></span>'
     kids = f'<span class="flabel flabel-kids">{H.escape(CAT[lang]["l_kids"])}</span>' if f.get("gender") == "deciji" else ""
     clip = " · " + H.escape(CAT[lang]["l_clip"]) if f.get("has_clip_on") and CAT[lang].get("l_clip") else ""
-    return (f'<a class="fcard{" fcard-sold" if f.get("is_sold") else ""}" href="{href}"><span class="fcard-ph">{img}</span><span class="fcard-txt">{kids}'
+    flt = f' data-g="{H.escape(f.get("gender") or "")}"{" data-sale" if f["is_sale"] else ""}' if data else ""  # za filter na stranici brenda
+    return (f'<a class="fcard{" fcard-sold" if f.get("is_sold") else ""}"{flt} href="{href}"><span class="fcard-ph">{img}</span><span class="fcard-txt">{kids}'
             f'<span class="fcard-brand">{H.escape(f["bname"])}</span> <span class="fcard-model">{H.escape(f["model"])}{clip}</span>'
             f'<span class="price">{price_html(f, lang)}</span></span></a>')
 
@@ -1457,6 +1458,55 @@ def brand_links(lang, cur, up=""):
     head = t["other_brands"] if cur else t["brands_h"]
     return f'<section class="fp-brands"><div class="wrap"><span class="kicker">{head}</span><div class="fp-chips">{items}</div></div></section>'
 
+# Filter na stranici brenda (Ana, 29.12.2026): za koga + akcija. Uniseks ulazi i u ženske i u muške, kao u katalogu.
+BF_MIN = 6   # kod manjih brendova filter nije potreban
+BF_GROUPS = (("zenski", "f_women", ("zenski", "uniseks")), ("muski", "f_men", ("muski", "uniseks")), ("deciji", "f_kids", ("deciji",)))
+
+def brand_filter(lang, fr):
+    T = CAT[lang]
+    if len(fr) < BF_MIN: return ""
+    opts = [(k, T[l], sum(f.get("gender") in g for f in fr)) for k, l, g in BF_GROUPS]
+    opts = [o for o in opts if o[2]]
+    n_sale = sum(f["is_sale"] for f in fr)
+    chip = lambda a, txt, n, on=False: f'<button type="button" class="chip" {a} aria-pressed="{"true" if on else "false"}">{txt} <small>{n}</small></button>'
+    html = ""
+    if len(opts) > 1:
+        html += chip('data-bf=""', T["f_all"], len(fr), True) + "".join(chip(f'data-bf="{k}"', l, n) for k, l, n in opts)
+    if 0 < n_sale < len(fr):
+        html += chip("data-bsale", T["f_sale"], n_sale)
+    return f'\n  <div class="bf bf-{len(opts) + 1}" role="group" aria-label="{T["f_gender_all"]}">{html}</div>' if html else ""
+
+BF_JS = """<script>
+(()=>{
+  const box=document.querySelector('.bf'); if(!box) return;
+  const cards=[...document.querySelectorAll('.cat-grid .fcard')], none=document.getElementById('bfNone');
+  const G={zenski:['zenski','uniseks'],muski:['muski','uniseks'],deciji:['deciji']};
+  const tabs=[...box.querySelectorAll('[data-bf]')], sb=box.querySelector('[data-bsale]');
+  const q=new URLSearchParams(location.search), keep=window.LANG_POS&&LANG_POS.st;
+  let g=keep?keep.gender:q.get('pol'), sale=keep?keep.sale:q.get('akcija')==='1';
+  if(!tabs.some(b=>b.dataset.bf===g)) g='';
+  sale=!!(sale&&sb);
+  const show=()=>{
+    let n=0;
+    cards.forEach(c=>{ const ok=(!g||G[g].includes(c.dataset.g))&&(!sale||'sale' in c.dataset); c.hidden=!ok; n+=ok; });
+    none.hidden=n>0;
+    tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.bf===g)); if(sb) sb.setAttribute('aria-pressed',sale);
+  };
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    if(b===sb) sale=!sale; else g=b.dataset.bf;
+    show();
+    // izbor ostaje u adresi — «nazad» sa stranice modela vraća isti filter
+    const u=new URL(location.href);
+    g?u.searchParams.set('pol',g):u.searchParams.delete('pol');
+    sale?u.searchParams.set('akcija','1'):u.searchParams.delete('akcija');
+    history.replaceState(null,'',u.pathname+u.search+u.hash);
+  });
+  window.CAT_STATE=()=>({gender:g,sale});
+  show();
+})();
+</script>"""
+
 def build_brand(lang, bslug, fr):
     t = FS[lang]; path = f"okviri/{bslug}"
     d, v, up = nested_vars(lang, 2, path)
@@ -1468,12 +1518,14 @@ def build_brand(lang, bslug, fr):
     desc = t["b_desc"].format(**raw)
     url = f"{DOMAIN}{PATH[lang]}{path}/"
     cr = [(t["crumb_home"], up), (t["crumb_cat"], "../"), (b, None)]
-    cards = "".join(fcard(f, lang, f'{f["slug"]}/') for f in fr)
+    cards = "".join(fcard(f, lang, f'{f["slug"]}/', True) for f in fr)
+    bf = brand_filter(lang, fr)
+    if bf: cards += f'<p class="cat-msg" id="bfNone" hidden>{CAT[lang]["cat_empty"]}</p>'
     body = f"""<section class="sub-top"><div class="wrap">
   {crumbs_html(cr)}
   <span class="kicker">{t['crumb_cat']}</span>
   <h1 class="h-sec">{t['b_h_sun' if sun else 'b_h_opt'].format(**fmt)}</h1>
-  <p class="lead fp-lead">{t['b_lead_sun' if sun else 'b_lead_opt'].format(**fmt)}</p>
+  <p class="lead fp-lead">{t['b_lead_sun' if sun else 'b_lead_opt'].format(**fmt)}</p>{bf}
 </div></section>
 <section class="cat-grid-sec"><div class="wrap"><div class="cat-grid">{cards}</div>
   <p class="fp-all"><a class="link-gold" href="../">{t['all_cat']}</a></p></div></section>
@@ -1481,7 +1533,7 @@ def build_brand(lang, bslug, fr):
 {ld(crumbs_ld([(t['crumb_home'], DOMAIN + PATH[lang]), (t['crumb_cat'], DOMAIN + PATH[lang] + 'okviri/'), (b, url)]),
     {"@context": "https://schema.org", "@type": "ItemList", "name": re.sub(r"<[^>]+>", "", title.split(" | ")[0]),
      "itemListElement": [{"@type": "ListItem", "position": i, "url": url + f["slug"] + "/"} for i, f in enumerate(fr, 1)]})}"""
-    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ST_JS})
+    v.update({"SUB_TITLE": H.escape(title, quote=False), "SUB_DESC": H.escape(desc), "BODY": body, "SUB_SCRIPT": ST_JS + ("\n" + BF_JS if bf else "")})
     v["SUB_SEO"] = sub_seo(lang, path, title, desc, img_url=fr[0]["photos"][0] if fr[0]["photos"] else None)
     return render(SUB_TPL, v)
 
