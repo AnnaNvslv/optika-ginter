@@ -6,6 +6,15 @@
 <item><g:id>0739-a269c8</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>10200 RSD</g:price></item>
 <item><g:id>0707-d664ed</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>9700 RSD</g:price></item>
 <item><g:id>0705-a3a99a</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>9700 RSD</g:price></item>
+<item><g:id>0733-ccbb0c</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8000 RSD</g:price><g:sale_price>6400 RSD</g:sale_price></item>
+<item><g:id>0735-a0d4f1</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>5700 RSD</g:price><g:sale_price>4560 RSD</g:sale_price></item>
+<item><g:id>0846-214346</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>6000 RSD</g:price><g:sale_price>4800 RSD</g:sale_price></item>
+<item><g:id>0734-ff030c</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>5700 RSD</g:price><g:sale_price>4560 RSD</g:sale_price></item>
+<item><g:id>0730-a3f3e4</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>7000 RSD</g:price><g:sale_price>5600 RSD</g:sale_price></item>
+<item><g:id>0732-c80e90</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8000 RSD</g:price><g:sale_price>6400 RSD</g:sale_price></item>
+<item><g:id>0841-24d0bc</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8000 RSD</g:price><g:sale_price>6400 RSD</g:sale_price></item>
+<item><g:id>0724-f35745</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8600 RSD</g:price><g:sale_price>6880 RSD</g:sale_price></item>
+<item><g:id>0723-ea4a2b</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8600 RSD</g:price><g:sale_price>6880 RSD</g:sale_price></item>
 <item><g:id>0722-9ee788</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>9000 RSD</g:price><g:sale_price>7200 RSD</g:sale_price></item>
 <item><g:id>0727-eb9083</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8000 RSD</g:price><g:sale_price>6400 RSD</g:sale_price></item>
 <item><g:id>0729-99747c</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8000 RSD</g:price><g:sale_price>6400 RSD</g:sale_price></item>
@@ -148,7 +157,6 @@
 <item><g:id>1088-730d71</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>12400 RSD</g:price></item>
 <item><g:id>0007-9ebccb</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>11900 RSD</g:price></item>
 <item><g:id>0529-358569</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>10400 RSD</g:price></item>
-<item><g:id>0812-950bce</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8400 RSD</g:price></item>
 <item><g:id>0641-421cf6</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8400 RSD</g:price></item>
 <item><g:id>0811-67b701</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8400 RSD</g:price></item>
 <item><g:id>0910-ae93e6</g:id><g:store_code>GINTER1</g:store_code><g:availability>in_stock</g:availability><g:price>8400 RSD</g:price></item>
